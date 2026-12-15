@@ -2,7 +2,7 @@
 
 One poster per paper, made to revisit before and during NeurIPS 2026 (Atlanta). Each covers the essence, the core idea, the limitations, how to apply it at work, and questions to ask the authors.
 
-**Reading list → [`index.html`](index.html)**
+All posters, this set included, are on the one posters page: **[`../index.html`](../index.html)**, grouped by topic with a list view. This folder's `index.html` forwards there.
 
 | # | Paper | Poster |
 |---|---|---|

@@ -15,16 +15,14 @@ Built while preparing for NeurIPS 2026 (Atlanta) workshops on agent evaluation, 
 The home page (`index.html`) splits the site into two kinds of pages that share nothing but that home page:
 
 - **Learning tracks**: long, bilingual study maps, one folder per track, switched from the track menu at the top of every track page (`tracks.js`, the only file tracks share).
-- **Paper posters**: one-page summaries of single papers, grouped in sets under `posters/`. They are not tracks and never appear in the track menu.
+- **Paper posters**: one-page summaries of single papers, all on one page, `posters/index.html`, grouped by topic. They are not tracks and never appear in the track menu.
 
 | Kind | Name | Folder | Status |
 |---|---|---|---|
 | Track | LLMs & agents | [`llm/`](llm/) · [LEARNING_PATH.md](llm/LEARNING_PATH.md) | ongoing |
 | Track | Image models | `images/` | in progress on branch `track/image-models` |
 | Track | Human–agent teaming | `hci/` | planned |
-| Posters | NeurIPS 2026 agent trust | [`posters/neurips-2026/`](posters/neurips-2026/) | 4 of 8 posters |
-| Posters | NeurIPS 2026 from the poster hall | [`posters/neurips-2026-hall/`](posters/neurips-2026-hall/) | 38 posters, complete |
-| Posters | All sets in one gallery | [`posters/index.html`](posters/index.html) | 42 posters |
+| Posters | NeurIPS 2026 paper posters, one page | [`posters/index.html`](posters/index.html) | 42 posters, 4 papers to read |
 
 Old links to the LLM track (`/ai-papers-to-product/#…`) still work: the home page forwards any `#hash` to `llm/`.
 
@@ -98,11 +96,9 @@ Items still being verified are listed in the site footer.
 
 ## Posters
 
-**[NeurIPS 2026 agent trust posters](https://mengxuebi-mush.github.io/ai-papers-to-product/posters/neurips-2026/)** ([`posters/neurips-2026/`](posters/neurips-2026/)): one poster per paper from eight agent-trust papers, covering the essence, core idea, limitations, how to apply it, and questions for the authors. A new set of posters gets its own folder under `posters/` and a row on the home page.
+**[Paper posters](https://mengxuebi-mush.github.io/ai-papers-to-product/posters/)** ([`posters/index.html`](posters/index.html)): one poster per NeurIPS 2026 paper, covering the essence, core idea, limitations, how to apply it, and questions for the authors. Every poster is on this one page, grouped by topic, with a Covers / List switch; the list carries each paper's authors, link and one-line takeaway. Unwritten posters stay as dashed "to read" placeholders.
 
-**[NeurIPS 2026 from the poster hall](https://mengxuebi-mush.github.io/ai-papers-to-product/posters/neurips-2026-hall/)** ([`posters/neurips-2026-hall/`](posters/neurips-2026-hall/)): 38 papers I stopped at in the NeurIPS 2026 poster sessions, one poster each, ranked by relevance to designing enterprise AI agents. Read from the authors’ posters at the session, so check the paper before citing a number.
-
-**[All posters](https://mengxuebi-mush.github.io/ai-papers-to-product/posters/)** ([`posters/index.html`](posters/index.html)): every poster from every set on one page, filterable by set and topic.
+The poster files live in two folders by where I found the paper: [`posters/neurips-2026/`](posters/neurips-2026/) (eight agent-trust papers picked before the conference) and [`posters/neurips-2026-hall/`](posters/neurips-2026-hall/) (38 papers from the poster sessions, read from the authors’ posters, so check the paper before citing a number). Their old `index.html` reading lists now forward to the posters page, so existing links still work. A new poster goes in a folder and gets a cover and list row on the posters page.
 
 ## Coming next
 
