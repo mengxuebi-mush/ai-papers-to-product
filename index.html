@@ -15,7 +15,7 @@ try{if(localStorage.getItem('aem-lang')==='en')document.documentElement.lang='en
 <style>
 /* Site home: learning tracks and paper posters, which share nothing but this page.
    Same pixel / terminal look as the NeurIPS agenda (ai-conferences repo): committed dark, dot grid, one peach accent.
-   When a track launches, flip it here and in tracks.js. New poster set = new a.card in the posters section. */
+   When a track launches, flip it here and in tracks.js. New posters go on the posters page (posters/index.html); the hub shelf shows four picks. */
 :root{
   color-scheme:dark;
   --bg:#121614;--surface:#1A1F1D;--line:#2F3733;--dot:#1F2623;
@@ -71,11 +71,10 @@ a.card b::after,.set-head b::after{content:"→";color:var(--accent);flex:none}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.wip::before{animation:none}}
 .shelf{display:flex;gap:8px;align-items:stretch;margin-top:20px}
-.cover{flex:1 1 0;min-width:0;max-width:172px;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:12px 12px 14px;
+.cover{flex:1 1 0;min-width:0;max-width:172px;aspect-ratio:2/3;display:flex;flex-direction:column;padding:12px 12px 14px;border-top:4px solid #111;
   background:#f3f0e8;color:#111;text-decoration:none;box-shadow:3px 3px 0 #0A0D0C;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   transition:transform .15s ease-out,box-shadow .15s ease-out}
-.cover .no{font:800 15px/1 system-ui,-apple-system,sans-serif;color:#e0301e;font-variant-numeric:tabular-nums;border-top:2px solid #111;padding-top:8px}
 .cover .hl{font-size:19px;line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .cover em{font-style:normal;color:#e0301e}
 .cover:active{transform:scale(.96)}
@@ -86,15 +85,10 @@ a.card b::after,.set-head b::after{content:"→";color:var(--accent);flex:none}
   .cover:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #0A0D0C}
 }
 .set-head b::after{transition:transform .15s ease-out}
-/* A set with more posters than the shelf holds: a dashed tile, like a spine but a link, opens the set's list. */
+/* More posters than the shelf holds: a dashed tile, like a spine but a link, opens the posters page. */
 .more{flex:0 0 64px;border:1px dashed var(--faint);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;
   font:500 18px/1 var(--f-pixel);color:var(--accent);font-variant-numeric:tabular-nums;transition:border-color .15s ease-out}
 .more small{font:500 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-/* Link to the consolidated gallery, sitting beside the section heading. */
-.h2-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 16px}
-.h2-row h2{margin:0}
-.all{flex:none;font:500 14px/1.4 var(--f-pixel);text-decoration:none;color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
-.all::after{content:" →";white-space:pre}
 /* Event that has happened: same tag shape, no blinking dot, muted. */
 .wip.past{color:var(--muted)}
 .wip.past::before{display:none}
@@ -145,35 +139,22 @@ footer{margin-top:40px;padding-top:4px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <!-- Paper posters: one card per set, newest set first. The "All posters" link opens the consolidated gallery (posters/index.html). -->
+  <!-- Paper posters: one card for the one posters page (posters/index.html), which holds every poster grouped by topic.
+       The shelf shows four picks; the dashed tile counts the rest. -->
   <section aria-labelledby="h-posters">
-    <div class="h2-row"><h2 id="h-posters"><span class="zh">论文海报</span><span class="en">Paper posters</span></h2><a class="all" href="posters/"><span class="zh">全部 42 张</span><span class="en">All 42 posters</span></a></div>
+    <h2 id="h-posters"><span class="zh">论文海报</span><span class="en">Paper posters</span></h2>
     <div class="cards">
       <div class="card">
-        <a class="set-head" href="posters/neurips-2026-hall/">
-          <b><span><abbr title="Conference on Neural Information Processing Systems">NeurIPS</abbr> 2026 · <span class="zh">海报厅</span><span class="en">From the poster hall</span></span></b>
-          <p><span class="zh">在会场海报区停下来看的 38 篇论文，一篇一张海报，按和企业 AI agent 设计的相关度排序。</span><span class="en">38 papers I stopped at in the poster sessions, one poster each, ranked by relevance to designing enterprise AI agents.</span></p>
+        <a class="set-head" href="posters/">
+          <b><span><abbr title="Conference on Neural Information Processing Systems">NeurIPS</abbr> 2026<span class="wip"><span class="zh">42 张 · 4 篇待读</span><span class="en">42 up · 4 to read</span></span></span></b>
+          <p><span class="zh">一篇论文一张海报：核心发现、局限、怎么用到工作里。按主题分组，可切换列表。</span><span class="en">One poster per paper: the finding, its limits, and how to use it at work. Grouped by topic, with a list view.</span></p>
         </a>
         <div class="shelf">
-          <a class="cover" href="posters/neurips-2026-hall/01-hyve-hybrid-views.html"><span class="no">01</span><span class="hl">Show the model less. <em>Keep every value.</em></span></a>
-          <a class="cover" href="posters/neurips-2026-hall/02-recast-dynamic-replay.html"><span class="no">02</span><span class="hl">Old logs become <em>honest test worlds.</em></span></a>
-          <a class="cover" href="posters/neurips-2026-hall/03-coding-with-the-enemy.html"><span class="no">03</span><span class="hl">People don’t catch <em>agent sabotage.</em></span></a>
-          <a class="cover" href="posters/neurips-2026-hall/04-exploitgym.html"><span class="no">04</span><span class="hl">Frontier agents now write <em>working exploits.</em></span></a>
-          <a class="more" href="posters/neurips-2026-hall/" aria-label="All 38 posters in this set">+34<small><span class="zh">更多</span><span class="en">more</span></small></a>
-        </div>
-      </div>
-      <div class="card">
-        <a class="set-head" href="posters/neurips-2026/">
-          <b><span><abbr title="Conference on Neural Information Processing Systems">NeurIPS</abbr> 2026 · <span class="zh">Agent 信任</span><span class="en">Agent trust</span><span class="wip"><span class="zh">4/8 · 更新中</span><span class="en">4/8 · in progress</span></span></span></b>
-          <p><span class="zh">八篇论文，一篇一张海报。已完成四张，其余陆续更新。</span><span class="en">Eight papers, one poster each. Four are up; the rest are on the way.</span></p>
-        </a>
-        <div class="shelf">
-          <a class="cover" href="posters/neurips-2026/01-dont-just-trust-your-memory.html"><span class="no">01</span><span class="hl">Memory can make an agent <em>worse.</em></span></a>
-          <span class="spine" aria-hidden="true">02</span>
-          <a class="cover" href="posters/neurips-2026/03-attack-surface-to-defense.html"><span class="no">03</span><span class="hl">Don’t let the model <em>judge its own safety.</em></span></a>
-          <a class="cover" href="posters/neurips-2026/04-do-they-do-as-told.html"><span class="no">04</span><span class="hl">Agents follow a rule <em>always, or never.</em></span></a>
-          <a class="cover" href="posters/neurips-2026/05-trustworthy-self-improvement.html"><span class="no">05</span><span class="hl">Nearly half the upgrades <em>made it worse.</em></span></a>
-          <span class="spine" aria-hidden="true">06</span><span class="spine" aria-hidden="true">07</span><span class="spine" aria-hidden="true">08</span>
+          <a class="cover" href="posters/neurips-2026-hall/01-hyve-hybrid-views.html"><span class="hl">Show the model less. <em>Keep every value.</em></span></a>
+          <a class="cover" href="posters/neurips-2026/04-do-they-do-as-told.html"><span class="hl">Agents follow a rule <em>always, or never.</em></span></a>
+          <a class="cover" href="posters/neurips-2026-hall/03-coding-with-the-enemy.html"><span class="hl">People don’t catch <em>agent sabotage.</em></span></a>
+          <a class="cover" href="posters/neurips-2026/01-dont-just-trust-your-memory.html"><span class="hl">Memory can make an agent <em>worse.</em></span></a>
+          <a class="more" href="posters/" aria-label="All 42 posters">+38<small><span class="zh">更多</span><span class="en">more</span></small></a>
         </div>
       </div>
     </div>

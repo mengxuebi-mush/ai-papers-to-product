@@ -1,8 +1,6 @@
 # Posters · NeurIPS 2026, from the poster hall
 
-38 papers I stopped at in the NeurIPS 2026 (Atlanta) poster sessions, one poster each. Ranked by relevance to designing enterprise AI agents: 01 matters most.
-
-**Reading list → [`index.html`](index.html)** · **All poster sets → [`../index.html`](../index.html)**
+38 papers I stopped at in the NeurIPS 2026 (Atlanta) poster sessions, one poster each, numbered by relevance to designing enterprise AI agents (01 matters most). They appear with every other poster on the one posters page: **[`../index.html`](../index.html)**.
 
 | # | Paper | Who | Link | Topic |
 |---|---|---|---|---|
@@ -51,6 +49,6 @@ These posters were made from photos of the authors’ own posters at the session
 
 ## How the posters are built
 
-- `poster.css` is the same shared base as the Agent trust set: the 2:3 sheet, top bar, headline, numerals and the dark question band.
+- `poster.css` is the same shared base as the Agent trust posters: the 2:3 sheet, top bar, headline, numerals and the dark question band.
 - Each poster lays itself out in its own `<style>` block, shaped by that paper's main finding.
 - Every poster was fit-checked at 560, 870 and 1165px poster widths, so nothing is cut off on a laptop.

@@ -56,3 +56,16 @@
 - *One merged folder for both sets*: both number from 01, so merging would renumber the published posters and break their links.
 - *Live iframe thumbnails in the gallery*: true previews, but 40+ full pages loading at once, and unreadable at card size anyway.
 - *Every poster-hall cover on the hub*: 38 covers made the hub a gallery; the gallery page does that job.
+
+## One posters page instead of set pages (2026-12-15)
+
+**Decided:** the two NeurIPS 2026 sets (agent trust, poster hall) are no longer separate pages. `posters/index.html` is the one posters page: every poster grouped by topic, the four unwritten agent-trust papers as dashed "to read" placeholders in their topics, and a Covers / List switch. The hub has one Paper posters card with four picks and a "+38" tile.
+
+**Why:** both sets are NeurIPS 2026 papers on the same subjects, so splitting by where I found the paper made two pages that answered the same question. Topic is how I look for a paper again.
+
+**How:**
+- Covers drop their number: 01–08 and 01–38 would collide on one page. The rule at the top of the cover stays, and the paper name sits at the bottom.
+- The List view replaces the per-set reading lists (title, authors, paper link, one-line takeaway), so nothing they held is lost.
+- The poster files stay in their folders and keep their URLs and their own top-bar numbering. The old set `index.html` pages are meta-refresh stubs to `../`.
+
+**Rejected:** keeping set sections inside the gallery (still two collections, which is what the change removes); renumbering all posters 01–46 (it breaks the numbers printed in each poster's top bar and in old links).
