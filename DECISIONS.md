@@ -107,3 +107,16 @@
 - All 42 pass a strict fit check, where no section may shrink, with at most about 5% of the width left empty at the bottom.
 
 **Rejected:** a light core block with a heavier hero (the eye went to the chart first), and keeping the mechanism diagrams under the core block (they said the same thing twice).
+
+## Stars follow a re-tiered review (2026-12-15)
+
+**Decided:** the ★ now marks Tier 1 of a re-tiered poster review, 14 papers in two groups:
+- **1A, design process and decisions:** the three synthetic-user papers, SkillsBench, Loyalty Capture, AISPA, Coding with the Enemy, and the instruction-files paper.
+- **1B, Splunk business:** HYVE, RECAST, ExploitGym, Persuadable Agents, Best-Laid SCHEMEs, and the defense-architecture paper.
+
+Selective Prediction, KEEL and Don't Just Trust Your Memory lost their stars. The hub shelf swaps Don't Just Trust Your Memory for LLM-SAA.
+
+**Why:** the reader is a design org. Papers that improve design decisions and the design process come first, then papers that matter to Splunk's business. Foundational agent-orchestration papers are Tier 2. Within a tier, work from big companies and well-known labs ranks higher.
+
+**Kept:** the posters' printed numbers (01–38, from the earlier ranking), because changing them would break links.
+
