@@ -15,8 +15,10 @@
     count) beside a model strip where the small model gets worse (red).
     The +21.7 gain is shown once, in the model strip; the ladder carries
     absolute pass rates.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The charts below are the evidence for it.
+  - Round 2: headline states the problem and the fix concretely. The lifecycle
+    state diagram was cut: "What this paper is about" now says the mechanism in
+    words and is the only dark block; evidence below is toned down (tint bars,
+    smaller numbers, grey labels). Red is kept only for Haiku's loss.
   Left off on purpose: Table 1's GPT-5.6 Sol and GPT-5.4 rows and all
   SkillFlow deltas (the ladder shows SkillFlow once), the cost-vs-pass-rate
   and task-position charts (exact values unreadable on the photo), and the
@@ -25,65 +27,39 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
-
-  /* Hero: lifecycle state diagram */
-  .lc-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
-  .lc-head span:last-child { color: var(--ink-3); }
-  .lc { display: grid; grid-template-columns: 1fr 11cqw 1fr 11cqw 1fr; grid-template-rows: auto 5.4cqw auto; align-items: center; }
-  .st { padding: 1.1cqw 1.5cqw; font-size: 2.6cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1; display: flex; flex-direction: column; gap: .5cqw; }
-  .st small { font-size: 1.4cqw; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); }
-  .st.draft { border: .2cqw dashed var(--ink); }
-  .st.prov { background: #e8e4da; }
-  .st.conf { background: var(--ink); color: var(--paper); }
-  .st.conf small { color: rgba(243,240,232,.7); }
-  .st.contra { background: var(--accent); color: var(--paper); }
-  .st.contra small { color: rgba(255,255,255,.85); }
-  .st.ret { border: .2cqw solid var(--ink-3); color: var(--ink-3); }
-  .st.ret s { text-decoration-thickness: .25cqw; }
-    .ar { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 1.4cqw; line-height: 1.25; color: var(--ink-2); padding: 0 .6cqw; }
-  .ar i { font-style: normal; font-size: 2.6cqw; font-weight: 800; color: var(--ink); line-height: 1; }
-  .down { grid-column: 3 / 6; grid-row: 2; display: flex; align-items: center; justify-content: center; gap: 1.2cqw; color: var(--accent); font-size: 1.45cqw; font-weight: 700; }
-  .down span { display: flex; align-items: center; gap: 1.2cqw; }
-  .down i { font-style: normal; font-size: 2.8cqw; font-weight: 800; line-height: 1; }
-  .ar.back i { color: var(--ink-3); }
-  .lc .contra { grid-column: 3 / 6; grid-row: 3; flex-direction: row; justify-content: space-between; align-items: baseline; }
-  .lc .ret { grid-column: 1; grid-row: 3; }
-  .lc .back { grid-column: 2; grid-row: 3; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 3.2cqw 0 2cqw; }
+  .lede { max-width: 100%; margin-bottom: 3cqw; }
+  .gist { margin-bottom: 4cqw; padding-top: 3.6cqw; padding-bottom: 3.4cqw; }
 
   /* Mid: ladder | model strip */
-  .mid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--ink-3); }
-  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1cqw; text-wrap: balance; }
-  .rung { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .7cqw 0 .6cqw; border-bottom: .12cqw solid var(--rule); }
+  .mid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 4cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
+  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
+  .rung { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .95cqw 0 .85cqw; border-bottom: .12cqw solid var(--rule); }
   .rung h3 { font-size: 1.75cqw; font-weight: 700; letter-spacing: -.01em; }
-  .rung .num { font-size: 2.9cqw; }
-  .rung .num small { font-size: 1.8cqw; }
+  .rung .num { font-size: 2.4cqw; }
+  .rung .num small { font-size: 1.5cqw; }
   .rung .bar { grid-column: 1 / -1; height: .6cqw; background: rgba(17,17,17,.08); margin-top: .6cqw; }
-  .rung .bar i { display: block; height: 100%; background: var(--ink); }
+  .rung .bar i { display: block; height: 100%; background: var(--ink-2); }
   .rung.base h3, .rung.base .num { color: var(--ink-3); }
   .rung.base .bar i { background: var(--ink-3); }
-  .mdl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .75cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .mdl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 1.1cqw 0; border-bottom: .12cqw solid var(--rule); }
   .mdl b { font-size: 1.85cqw; font-weight: 800; letter-spacing: -.01em; }
   .mdl b small { display: block; font-size: 1.4cqw; font-weight: 500; color: var(--ink-3); margin-top: .3cqw; }
-  .mdl .num { font-size: 3.8cqw; }
-  .mdl .num small { font-size: 2.2cqw; }
+  .mdl .num { font-size: 2.7cqw; }
+  .mdl .num small { font-size: 1.6cqw; }
   .mdl.bad b, .mdl.bad .num { color: var(--accent); }
   .mid .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.1cqw; text-wrap: pretty; }
 
   /* Apply */
-  .apply { margin-top: 2.4cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 4cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .5cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 1.8cqw; }
+  .limits { margin-top: 3.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -97,30 +73,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UIC &amp; Microsoft</span><span>09 / 38 · Workshop: Test-Time Continual Learning</span></div>
 
-    <h1>Agent knowledge must <em>earn trust.</em></h1>
+    <h1>AI agents keep reusing bad lessons. <em>Trust a lesson only after later tasks confirm it.</em></h1>
     <p class="lede"><strong>KEEL: Holding a Steady Course.</strong> Big gains on strong models, a loss on small ones.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Agents that learn from past tasks can save bad habits and keep trusting them. KEEL treats every saved tip as unproven until later tasks back it up, and retires it once evidence turns against it.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">KEEL gives every skill or lesson an agent saves a status, like a claim. It starts as a draft, is trusted only once later tasks back it up, and is retired when evidence turns against it.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build agents that save playbooks or lessons from past runs.</p>
         <p><span class="label">Skip it if you</span>run one-off agents that keep no memory between tasks.</p>
       </div>
     </section>
 
-    <div class="lc-head label"><span>The life of one claim</span><span>Moved only by verifier evidence</span></div>
-    <div class="lc" role="img" aria-label="Claim lifecycle: draft to provisional with independent support from another task; provisional to confirmed when later use passes checks; provisional or confirmed to contradicted on direct counter-evidence; contradicted to retired when a grounded replacement is accepted.">
-      <div class="st draft">Draft<small>new skill or lesson</small></div>
-      <div class="ar"><i>→</i>another task agrees</div>
-      <div class="st prov">Provisional<small>usable, watched</small></div>
-      <div class="ar"><i>→</i>later use passes</div>
-      <div class="st conf">Confirmed<small>trusted</small></div>
-      <div class="down"><span><i>↓</i>direct counter-evidence from a later task<i>↓</i></span></div>
-      <div class="st ret"><s>Retired</s><small>replaced under a new ID</small></div>
-      <div class="ar back"><i>←</i>a fix is accepted</div>
-      <div class="st contra">Contradicted<small>quarantined</small></div>
-    </div>
+    <p class="ev label">The evidence</p>
 
     <div class="mid">
       <section>

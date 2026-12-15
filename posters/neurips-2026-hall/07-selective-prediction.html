@@ -15,36 +15,40 @@
     the win isn't oversold.
   - The core idea is "calibration is not selection": two rewards compared on
     the same metrics. So the body is a face-off (RLCR vs RLSR), metrics as
-    rows, the better cell filled black. RLCR keeps its calibration win.
+    rows, the better cell shaded. RLCR keeps its calibration win.
   - Apply actions are product moves for an assistant that can abstain.
   Left off on purpose: the BigMath block and the BASE / RLVR rows of the
   results table (the face-off needs only the two rewards), the per-dataset
   risk-coverage curves (unreadable on the photo), the reward formulas, and
-  the 57–59% answer-all baseline beyond one axis label.
+  the 57–59% answer-all baseline beyond one axis label. Round 2 also cut
+  the out-of-domain AURC row (same direction as in-domain).
   Source: photo of the poster. No arXiv ID printed; the top bar uses the
   project page.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The target chart and face-off are its evidence.
+  Round 2: headline states problem (abstaining models answer the wrong
+  questions) and fix (train them to rank their answers). Core block is the
+  only dark block; the face-off's better cells use a tint, numbers shrink,
+  heads go thin and grey. Red stays on misses and the coverage catch.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.2cqw; margin: 2.2cqw 0 1.3cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  .gist { margin-bottom: 2.3cqw; }
 
   /* Hero: target chart */
-  .tgt-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.6cqw; }
-  .tgt-head span:last-child { color: var(--accent); }
+  .tgt-head { display: flex; justify-content: space-between; border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; color: var(--ink-3); }
   .chart { position: relative; display: grid; grid-template-columns: 11cqw 1fr; }
-  .chart .names { display: grid; grid-template-rows: repeat(3, 5.6cqw); }
-  .chart .names b { display: flex; align-items: center; font-size: 2.2cqw; font-weight: 800; letter-spacing: -.01em; }
-  .plot { position: relative; height: 16.8cqw; border-bottom: .2cqw solid var(--ink); }
+  .chart .names { display: grid; grid-template-rows: repeat(3, 4.2cqw); }
+  .chart .names b { display: flex; align-items: center; font-size: 2cqw; font-weight: 800; letter-spacing: -.01em; }
+  .plot { position: relative; height: 12.6cqw; border-bottom: .2cqw solid var(--ink); }
   /* axis 55% .. 85% → 0 .. 100% */
   .zone { position: absolute; top: 0; bottom: 0; left: 66.67%; right: 0; background: rgba(17,17,17,.06); }
   .all { position: absolute; top: 0; bottom: 0; left: 6.67%; width: 6.67%; background: #cfcabf; }
   .target { position: absolute; top: -1.2cqw; bottom: 0; left: 66.67%; border-left: .3cqw dashed var(--accent); }
-  .lane { position: absolute; left: 0; right: 0; height: 5.6cqw; }
-  .lane.l1 { top: 0; } .lane.l2 { top: 5.6cqw; } .lane.l3 { top: 11.2cqw; }
+  .lane { position: absolute; left: 0; right: 0; height: 4.2cqw; }
+  .lane.l1 { top: 0; } .lane.l2 { top: 4.2cqw; } .lane.l3 { top: 8.4cqw; }
   .seg { position: absolute; top: 50%; height: .35cqw; transform: translateY(-50%); background: var(--ink-3); }
   .dot { position: absolute; top: 50%; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; transform: translate(-50%, -50%); }
   .dot.hollow { border: .35cqw solid var(--ink-3); background: var(--paper); }
@@ -52,46 +56,45 @@
   .dot.hold { background: var(--ink); box-shadow: 0 0 0 .5cqw var(--paper), 0 0 0 .8cqw var(--ink); }
   .stop { position: absolute; top: 50%; height: 2.6cqw; border-left: .35cqw solid var(--accent); transform: translateY(-50%); }
   .tag { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; display: flex; align-items: baseline; gap: .8cqw; background: var(--paper); padding: 0 .6cqw; }
-  .tag .num { font-size: 3.4cqw; }
+  .tag .num { font-size: 2.5cqw; }
   .tag small { font-size: 1.45cqw; color: var(--ink-2); font-weight: 600; }
   .tag.red .num { color: var(--accent); }
   .tag.dim { background: none; }
-  .tag.dim .num { color: var(--ink-3); font-size: 2.6cqw; }
+  .tag.dim .num { color: var(--ink-3); font-size: 2cqw; }
   .axis { grid-column: 2; position: relative; height: 3cqw; font-size: 1.4cqw; color: var(--ink-3); font-weight: 600; }
   .axis span { position: absolute; top: .7cqw; transform: translateX(-50%); }
   .axis span.t { color: var(--accent); font-weight: 800; }
-  .cost { display: grid; grid-template-columns: auto 1fr; column-gap: 2.4cqw; align-items: center; margin-top: 1cqw; padding: .9cqw 1.6cqw; background: #f6dcd6; }
-  .cost .num { font-size: 3.8cqw; color: var(--accent); }
-  .cost .num small { font-size: 2.6cqw; }
+  .cost { display: grid; grid-template-columns: auto 1fr; column-gap: 2.4cqw; align-items: center; margin-top: 1cqw; padding: .7cqw 1.6cqw; background: #f6dcd6; }
+  .cost .num { font-size: 2.8cqw; color: var(--accent); }
+  .cost .num small { font-size: 1.9cqw; }
   .cost p { font-size: 1.6cqw; line-height: 1.35; color: var(--ink); }
   .cost p b { font-weight: 800; }
 
   /* Face-off */
-  .face { margin-top: 2.4cqw; }
+  .face { margin-top: 2cqw; }
   .face-top { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; align-items: end; margin-bottom: 1.4cqw; }
-  .face-top h2 { font-size: 3.2cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.02; }
+  .face-top h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.02; }
   .face-top p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
-  .ft { display: grid; grid-template-columns: 1fr 17cqw 17cqw; border-top: .35cqw solid var(--ink); }
+  .ft { display: grid; grid-template-columns: 1fr 17cqw 17cqw; border-top: .15cqw solid var(--ink); }
   .ft > div { padding: .6cqw 1.4cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: center; }
   .ft .h { font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; justify-content: center; flex-direction: column; text-align: center; }
   .ft .h small { font-size: 1.35cqw; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: .2cqw; }
   .ft .m { font-size: 1.75cqw; font-weight: 700; letter-spacing: -.01em; padding-left: 0; }
   .ft .m small { font-size: 1.4cqw; font-weight: 500; color: var(--ink-3); margin-left: .8cqw; }
   .ft .v { justify-content: center; }
-  .ft .v .num { font-size: 2.7cqw; }
-  .ft .win { background: var(--ink); color: var(--paper); }
+  .ft .v .num { font-size: 2.2cqw; }
+  .ft .win { background: #e8e4da; }
 
   /* Apply + limits side by side */
-  .lower { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 4cqw; margin-top: 2.4cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .lower { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 4cqw; margin-top: 2cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .limits .sec-head { border-color: var(--rule); color: var(--ink-3); }
   .lower ol { list-style: none; }
-  .apply li { display: grid; grid-template-columns: 4.2cqw 1fr; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
-  .apply li .num { font-size: 2.6cqw; }
+  .apply li { display: grid; grid-template-columns: 4.2cqw 1fr; padding: .45cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .apply li .num { font-size: 2.2cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.85cqw; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; margin-bottom: .3cqw; }
   .apply p { font-size: 1.5cqw; line-height: 1.35; color: var(--ink-2); }
-  .limits li { display: grid; grid-template-columns: 4.2cqw 1fr; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .limits li { display: grid; grid-template-columns: 4.2cqw 1fr; padding: .45cqw 0; border-bottom: .12cqw solid var(--rule); }
   .limits .num { font-size: 2.4cqw; -webkit-text-stroke-width: .16cqw; }
   .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .3cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
@@ -102,19 +105,21 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> U of Minnesota</span><span>07 / 38 · sun-umn.github.io/RLSR</span></div>
 
-    <h1>Abstaining well is <em>its own skill.</em></h1>
+    <h1>Models that say “not sure” skip the wrong questions. <em>Train them to rank answers.</em></h1>
     <p class="lede"><strong>Aligning Language Models with Selective Prediction.</strong> Only RLSR holds its target.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">A model allowed to say “I’m not sure” is only useful if it skips the right questions. This paper trains a model to sort its own answers from surest to shakiest, so it answers only what it can stand behind.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">This paper trains a model to sort its own answers from surest to shakiest, then answer only those that clear an accuracy bar. Rewarding that ranking beats rewarding calibration.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>design assistants that should say “not sure” instead of guessing.</p>
         <p><span class="label">Skip it if you</span>use off-the-shelf models and can’t change how they’re trained.</p>
       </div>
     </section>
 
-    <div class="tgt-head label"><span>MedQA · accuracy on the questions it chooses to answer</span><span>Target 75%</span></div>
+    <p class="ev label">The evidence</p>
+
+    <div class="tgt-head label"><span>MedQA · accuracy on the questions it answers</span><span>Hollow = validation · filled = test</span></div>
     <div class="chart" role="img" aria-label="Against a 75% accuracy target: RLVR peaks at 66.6% and never reaches it. RLCR reaches 81.0% on validation but 72.2% on test. RLSR holds 78.9% on test.">
       <div class="names"><b>RLVR</b><b>RLCR</b><b>RLSR</b></div>
       <div class="plot">
@@ -143,18 +148,14 @@
     </div>
     <div class="cost">
       <span class="num">3.0<small>%</small></span>
-      <p><b>The catch: RLSR holds it by answering only 3.0% of questions.</b> Hollow: threshold set on validation. Filled: test.</p>
+      <p><b>The catch: RLSR holds it by answering only 3.0% of questions.</b></p>
     </div>
 
     <div class="face">
-      <div class="face-top">
-        <h2>Calibration is not selection.</h2>
-        <p>Same training; only the reward differs. Trained on HotPotQA. Better cell in black.</p>
-      </div>
+      <div class="sec-head label"><span>Same training · reward calibration (RLCR) or ranking (RLSR)</span><span>Better cell shaded</span></div>
       <div class="ft">
-        <div class="h"></div><div class="h">RLCR<small>rewards calibration</small></div><div class="h">RLSR<small>rewards ranking</small></div>
-        <div class="m">Ranking error<small>AURC · in-domain</small></div><div class="v"><span class="num">0.51</span></div><div class="v win"><span class="num">0.44</span></div>
-        <div class="m">Ranking error<small>AURC · out-of-domain</small></div><div class="v"><span class="num">0.46</span></div><div class="v win"><span class="num">0.41</span></div>
+        <div class="h"></div><div class="h">RLCR</div><div class="h">RLSR</div>
+        <div class="m">Ranking error<small>AURC · lower is better</small></div><div class="v"><span class="num">0.51</span></div><div class="v win"><span class="num">0.44</span></div>
         <div class="m">Accuracy, top 10% sure<small>in-domain</small></div><div class="v"><span class="num">53.5%</span></div><div class="v win"><span class="num">66.0%</span></div>
         <div class="m">Calibration error<small>ECE · in-domain</small></div><div class="v win"><span class="num">0.05</span></div><div class="v"><span class="num">0.24</span></div>
       </div>
@@ -164,19 +165,19 @@
       <section class="apply">
         <div class="sec-head label"><span>Apply at work</span><span>Saying “not sure”</span></div>
         <ol>
-          <li><span class="num">01</span><div><h3>Design abstain as a real answer.</h3><p>“Not sure, here’s why” with a next step, not an error.</p></div></li>
+          <li><span class="num">01</span><div><h3>Design abstain as a real answer.</h3><p>“Not sure, here’s why,” plus a next step.</p></div></li>
           <li><span class="num">02</span><div><h3>Let admins set the accuracy bar.</h3><p>The agent answers only what clears it.</p></div></li>
           <li><span class="num">03</span><div><h3>Re-check thresholds on live data.</h3><p>RLCR passed validation, then missed on test.</p></div></li>
-          <li><span class="num">04</span><div><h3>Report coverage beside accuracy.</h3><p>A metric pair for PM reviews: answered %, right %.</p></div></li>
+          <li><span class="num">04</span><div><h3>Report coverage beside accuracy.</h3><p>Show answered % next to right %.</p></div></li>
         </ol>
       </section>
       <section class="limits">
         <div class="sec-head label"><span>Limitations</span></div>
         <ol>
-          <li><span class="num out">01</span><div><b>Few answers survive.</b><p>It hits the target by skipping almost all.</p></div></li>
-          <li><span class="num out">02</span><div><b>One 7B model.</b><p>Larger models weren’t shown.</p></div></li>
-          <li><span class="num out">03</span><div><b>QA, not agents.</b><p>Single answers; no tools or multi-step work.</p></div></li>
-          <li><span class="num out">04</span><div><b>Whole curve, not a target.</b><p>Authors note it doesn’t train for a chosen risk.</p></div></li>
+          <li><span class="num out">01</span><div><b>Few answers survive.</b><p>It skips almost every question.</p></div></li>
+          <li><span class="num out">02</span><div><b>One 7B model.</b><p>No larger models shown.</p></div></li>
+          <li><span class="num out">03</span><div><b>QA, not agents.</b><p>No tools, no multi-step work.</p></div></li>
+          <li><span class="num out">04</span><div><b>No chosen risk level.</b><p>It trains the whole curve.</p></div></li>
         </ol>
       </section>
     </div>

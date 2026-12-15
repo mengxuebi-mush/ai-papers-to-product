@@ -69,17 +69,21 @@ h1 em { font-style: normal; color: var(--accent); }
 /* Outlined numerals: stroke first, paper fill on top hides contour overlaps */
 .num.out { color: var(--paper); -webkit-text-stroke: .3cqw var(--ink); paint-order: stroke fill; }
 
-/* "In plain words": the first block under the headline, above any chart.
-   The paper's core argument in everyday language, then who should read it and who can skip it,
-   so a reader who stops at the top third still knows whether the paper matters to them.
-   Everything below it on the poster is the evidence. */
-.gist { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
-.gist > .label { display: block; margin-bottom: 1.1cqw; }
-.gist-text { font-size: 2.5cqw; line-height: 1.32; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
-.fit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4cqw; margin-top: 1.5cqw; }
-.fit p { font-size: 1.65cqw; line-height: 1.35; color: var(--ink-2); border-top: .12cqw solid var(--rule); padding-top: .9cqw; text-wrap: pretty; }
-.fit .label { display: block; margin-bottom: .35cqw; color: var(--ink-3); }
-.fit p:first-child .label { color: var(--accent); }
+/* "What this paper is about": the core of every poster, right under the headline and lede, above any chart.
+   The paper's argument in everyday language, then who should read it and who can skip it, so a reader who stops
+   at the top third still knows whether the paper matters to them. It is the only dark block on the poster;
+   everything after it is "The evidence" and stays quieter (tints, not black fills; grey labels). */
+.gist { background: var(--ink); color: var(--paper); padding: 3cqw 3.2cqw 2.8cqw; }
+.gist > .label { display: block; margin-bottom: 1.3cqw; color: var(--accent-on-dark); }
+.gist-text { font-size: 3cqw; line-height: 1.3; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
+.fit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4cqw; margin-top: 2cqw; }
+.fit p { font-size: 1.7cqw; line-height: 1.35; color: rgba(243,240,232,.8); border-top: .12cqw solid rgba(243,240,232,.25); padding-top: .9cqw; text-wrap: pretty; }
+.fit .label { display: block; margin-bottom: .35cqw; color: rgba(243,240,232,.55); }
+.fit p:first-child .label { color: var(--accent-on-dark); }
+
+/* Divider into the supporting evidence */
+.ev { display: flex; align-items: center; gap: 1.4cqw; color: var(--ink-3); margin-bottom: 1.4cqw; }
+.ev::after { content: ""; flex: 1; border-top: .12cqw solid var(--rule); }
 
 @media print {
   body { background: none; padding: 0; display: block; }

@@ -10,39 +10,43 @@
   - The core finding is a verdict that flips with the yardstick: judged by
     distance to the real distribution, a random baseline looks fine; judged
     by the decision the data leads to, LLM persona data wins. So the hero is
-    two verdict panels with an arrow, the first stamp struck out.
-  - Below: the four prompting families as a list with the winner filled
-    black, beside the shuffle test (three MAE numbers), which shows personas
+    two verdict panels with an arrow, the first tinted red. (Round 2: the
+    Accept / Use this stamps were cut; they repeated the panel titles.)
+  - Below: the four prompting families as a list with the winner tinted
+    (the three runners-up share one row), beside the shuffle test (three MAE numbers), which shows personas
     capture the crowd, not the individual.
   - Apply is written for PM pricing / packaging research.
   Left off on purpose: every bar-chart value (too small to read reliably in
   the photo), the competitive-ratio formulas, and per-model results. The
   only numbers used are the three MAE values printed as labels.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The verdict panels below are its evidence.
+  Round 2: headline states the finding concretely (realism vs. decisions); the core
+  block is the only dark block. The decision panel and winning prompt row are now
+  tints, numbers and rules smaller, labels grey; red kept only on the failing side.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.4cqw; margin: 2.4cqw 0 1.4cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 94%; margin-bottom: 2.2cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: the verdict flip */
   .flip { display: grid; grid-template-columns: 1fr 5cqw 1fr; align-items: stretch; }
   .panel { padding: 1.6cqw 2cqw 1.8cqw; display: flex; flex-direction: column; }
-  .panel.dist { background: #e8e4da; }
-  .panel.dec { background: var(--ink); color: var(--paper); }
-  .panel .label { margin-bottom: 1cqw; }
-  .panel.dec .label { color: var(--accent-on-dark); }
-  .panel h2 { font-size: 3.1cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
+  .panel.dist { background: #f6dcd6; }
+  .panel.dec { background: #e8e4da; }
+  .panel .label { margin-bottom: 1cqw; color: var(--ink-3); }
+  .panel.dist .label { color: var(--accent); }
+  .panel h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
   .panel p { font-size: 1.55cqw; line-height: 1.4; text-wrap: pretty; }
   .panel.dist p { color: var(--ink-2); }
-  .panel.dec p { color: rgba(243,240,232,.78); }
+  .panel.dec p { color: var(--ink-2); }
   .stamp { margin-top: auto; padding-top: 1.6cqw; }
-  .stamp span { display: inline-block; font-size: 2.3cqw; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .5cqw 1.2cqw; border: .3cqw solid currentColor; transform: rotate(-3deg); }
+  .stamp span { display: inline-block; font-size: 1.9cqw; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .5cqw 1.2cqw; border: .3cqw solid currentColor; transform: rotate(-3deg); }
   .dist .stamp span { color: var(--accent); text-decoration: line-through; text-decoration-thickness: .3cqw; }
-  .dec .stamp span { color: var(--paper); }
-  .flip .arrow { display: flex; align-items: center; justify-content: center; font-size: 4cqw; font-weight: 800; color: var(--accent); }
+  .dec .stamp span { color: var(--ink); }
+  .flip .arrow { display: flex; align-items: center; justify-content: center; font-size: 3.2cqw; font-weight: 800; color: var(--ink-3); }
 
   /* Problems strip */
   .probs { display: grid; grid-template-columns: auto 1fr 1fr 1fr; column-gap: 2.6cqw; align-items: baseline; margin-top: 2cqw; padding: 1.2cqw 0; border-top: .12cqw solid var(--rule); border-bottom: .12cqw solid var(--rule); }
@@ -52,15 +56,15 @@
 
   /* Middle */
   .mid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.6cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
-  .mid h3.t { font-size: 2.5cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1.08; margin-bottom: 1.2cqw; text-wrap: balance; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
+  .mid h3.t { font-size: 2.3cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1.08; margin-bottom: 1.2cqw; text-wrap: balance; }
   .methods { list-style: none; display: grid; gap: .45cqw; }
-  .methods li { display: flex; justify-content: space-between; align-items: baseline; padding: .9cqw 1.3cqw; background: #e8e4da; font-size: 1.8cqw; font-weight: 700; }
+  .methods li { display: flex; justify-content: space-between; align-items: baseline; padding: .8cqw 1.3cqw; border-bottom: .12cqw solid var(--rule); font-size: 1.7cqw; font-weight: 700; }
   .methods li span { font-size: 1.4cqw; font-weight: 500; color: var(--ink-2); }
-  .methods li.win { background: var(--ink); color: var(--paper); }
-  .methods li.win span { color: var(--accent-on-dark); font-weight: 700; }
+  .methods li.win { background: #e8e4da; border-bottom-color: transparent; }
+  .methods li.win span { color: var(--ink); font-weight: 700; }
   .mae { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 1.6cqw; align-items: end; }
-  .mae .num { font-size: 4cqw; display: block; }
+  .mae .num { font-size: 3cqw; display: block; }
   .mae .rand .num { color: var(--accent); }
   .mae span.l { display: block; font-size: 1.4cqw; color: var(--ink-2); margin-top: .6cqw; line-height: 1.3; }
   .mae .eq { position: relative; }
@@ -69,9 +73,8 @@
 
   /* Apply */
   .apply { margin-top: 2.6cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -90,31 +93,31 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> NYU Stern · Columbia</span><span>24 / 38 · Conference poster</span></div>
 
-    <h1>Judge persona data by <em>its decisions.</em></h1>
-    <p class="lede"><strong>LLM-SAA: LLM-persona Generated Distributions for Decision-making.</strong> Persona sampling wins.</p>
+    <h1>AI-persona data looks less real than random noise. <em>It&nbsp;still drives better pricing.</em></h1>
+    <p class="lede"><strong>LLM-SAA: LLM-persona Generated Distributions for Decision-making.</strong> Giving each sample its own persona works best.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">When real customer data is missing, you can ask AI-played customers what they’d pay or choose. Judge that stand-in data by whether it leads to good pricing or stocking choices, not by how closely it looks real.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Without real customer data, you can ask AI-played customers what they’d pay or choose. The answers can look unrealistic yet still lead to good pricing choices.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>need early pricing, bundling or demand signals before you can survey real customers.</p>
         <p><span class="label">Skip it if you</span>already have plenty of real purchase or survey data to decide from.</p>
       </div>
     </section>
 
+    <p class="ev label">The evidence</p>
+
     <div class="flip">
       <section class="panel dist">
         <span class="label">Yardstick 1 · distance to real data</span>
         <h2>Random noise looks good enough.</h2>
         <p>In pricing, a random baseline beat LLM data on Kolmogorov distance.</p>
-        <div class="stamp"><span>Accept ✓</span></div>
       </section>
       <span class="arrow">→</span>
       <section class="panel dec">
         <span class="label">Yardstick 2 · quality of the decision</span>
         <h2>LLM data makes better choices.</h2>
         <p>It beats random, and some real-data baselines, on how good the chosen action is.</p>
-        <div class="stamp"><span>Use this</span></div>
       </section>
     </div>
 
@@ -125,20 +128,17 @@
         <h3 class="t">Give each sample a persona.</h3>
         <ol class="methods">
           <li class="win">Persona sampling<span>Best in assortment and pricing</span></li>
-          <li>Sampling<span>± few-shot</span></li>
-          <li>Batch<span>± few-shot</span></li>
-          <li>Description<span>± few-shot</span></li>
+          <li>The other three<span>Sampling, batch, description</span></li>
         </ol>
       </section>
       <section>
-        <div class="sec-head label"><span>Shuffle test</span><span class="accent">Assortment · MAE</span></div>
+        <div class="sec-head label"><span>Shuffle test</span><span>Assortment · MAE</span></div>
         <h3 class="t">Right about the crowd, not the person.</h3>
         <div class="mae">
-          <div><span class="num">0.367</span><span class="l">personas, as matched</span></div>
+          <div><span class="num">0.367</span><span class="l">personas, matched</span></div>
           <div><span class="num">0.369</span><span class="l">personas, shuffled</span></div>
           <div class="rand"><span class="num">0.497</span><span class="l">random baseline</span></div>
         </div>
-        <p class="note"><b>Shuffling barely matters.</b> Spread across personas covers the population, not any one buyer.</p>
       </section>
     </div>
 
@@ -155,8 +155,8 @@
     <div class="limits">
       <div class="label"><span>Limitations</span><span>Read the results with care</span></div>
       <ol>
-        <li><b><span class="num out">01</span>Textbook tasks.</b><p>Three classic operations problems, not live markets.</p></li>
-        <li><b><span class="num out">02</span>Worst case unclear.</b><p>WorstCR is hard to compute in general.</p></li>
+        <li><b><span class="num out">01</span>Textbook tasks.</b><p>Three classic operations problems.</p></li>
+        <li><b><span class="num out">02</span>Worst case.</b><p>WorstCR is hard to compute in general.</p></li>
         <li><b><span class="num out">03</span>Not everywhere.</b><p>Persona sampling won in two of three problems.</p></li>
         <li><b><span class="num out">04</span>No individuals.</b><p>Per-person answers aren’t reliable.</p></li>
       </ol>

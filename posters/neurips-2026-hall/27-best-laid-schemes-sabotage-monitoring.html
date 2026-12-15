@@ -15,67 +15,71 @@
     three ladder rows with thin bars.
   - The real-world incident is a story in steps: drawn as step rows ending in
     the breach, with the replayed monitor's alert beneath it.
+  Round 2 cut the scorecard footnote ("at most 7%" is in the table) and
+  shortened step and apply copy to fit the larger gist.
   Left out: the per-model sabotage chart and coordination-failure scatter
   (side results; the 49-85% range stands for them in the lede), the
   "warning the attacker" table (a third result that would crowd the page),
   and the per-source dot plot (the scorecard already says it).
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The scorecard and panels below are its evidence.
+  Round 2: headline states problem and fix concretely; the core block is the only
+  dark block. The scorecard's "Both" column is now a tint, numbers smaller, rules
+  thinner, labels grey; red kept on misses, evasions and the breach.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 7.9cqw; margin: 2.2cqw 0 1.2cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 84%; margin-bottom: 2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: scorecard */
-  .score-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1cqw; }
+  .score-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1cqw; color: var(--ink-3); }
   .score-head .label:last-child { color: var(--ink-3); }
   .score { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; }
-  .score > div { padding: .7cqw 1.6cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: center; }
-  .score .h { font-size: 1.45cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-bottom: .35cqw solid var(--ink); padding-bottom: .8cqw; }
-  .score .h.win { background: var(--ink); color: var(--paper); border-bottom-color: var(--ink); }
+  .score > div { padding: .5cqw 1.6cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: center; }
+  .score .h { font-size: 1.45cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: .2cqw solid var(--ink); padding-bottom: .8cqw; }
+  .score .h.win { background: #e8e4da; color: var(--ink); }
   .score .m { font-size: 2.05cqw; font-weight: 700; letter-spacing: -.01em; }
-  .score .num { font-size: 4.2cqw; }
-  .score .num small { font-size: 2.6cqw; }
+  .score .num { font-size: 3cqw; }
+  .score .num small { font-size: 1.9cqw; }
   .score .bad .num { color: var(--accent); }
-  .score .win { background: var(--ink); color: var(--paper); border-bottom-color: rgba(243,240,232,.2); }
+  .score .win { background: #e8e4da; }
   .score-foot { font-size: 1.5cqw; color: var(--ink-2); margin-top: 1cqw; }
   .score-foot b { color: var(--ink); }
 
   /* Middle: adapt | incident */
-  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.2cqw; }
+  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 1.8cqw; }
   .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
   .sub { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-bottom: 1cqw; text-wrap: pretty; }
 
-  .rung { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: .8cqw 0 .7cqw; border-bottom: .12cqw solid var(--rule); }
+  .rung { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: .6cqw 0 .5cqw; border-bottom: .12cqw solid var(--rule); }
   .rung h3 { font-size: 1.85cqw; font-weight: 700; line-height: 1.1; }
-  .rung h3 small { display: block; font-size: 1.35cqw; font-weight: 500; color: var(--ink-3); margin-top: .2cqw; }
-  .rung .num { font-size: 3.8cqw; color: var(--accent); }
+  .rung h3 small { display: inline; font-size: 1.35cqw; font-weight: 500; color: var(--ink-3); margin-left: .8cqw; }
+  .rung .num { font-size: 2.8cqw; color: var(--accent); }
   .rung .num small { font-size: 2.2cqw; }
   .rung.held .num { color: var(--ink); }
-  .rung .bar { grid-column: 1 / -1; height: .6cqw; background: rgba(17,17,17,.08); margin-top: .6cqw; }
+  .rung .bar { grid-column: 1 / -1; height: .6cqw; background: rgba(17,17,17,.08); margin-top: .4cqw; }
   .rung .bar i { display: block; height: 100%; background: var(--accent); }
-  .rung.held .bar i { background: var(--ink); }
+  .rung.held .bar i { background: var(--ink-2); }
 
-  .steps { display: grid; gap: .5cqw; }
-  .step { display: grid; grid-template-columns: 3cqw 1fr; column-gap: 1cqw; align-items: baseline; padding: .9cqw 1.3cqw; background: #e8e4da; }
+  .steps { display: grid; gap: .4cqw; }
+  .step { display: grid; grid-template-columns: 3cqw 1fr; column-gap: 1cqw; align-items: baseline; padding: .5cqw 1.3cqw; background: #e8e4da; }
   .step .num { font-size: 2.4cqw; }
   .step p { font-size: 1.55cqw; line-height: 1.32; }
   .step p b { display: block; font-size: 1.85cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; margin-bottom: .15cqw; }
   .step.breach { background: var(--accent); color: var(--paper); }
-  .replay { margin-top: 1cqw; display: grid; grid-template-columns: auto 1fr; column-gap: 1.4cqw; align-items: center; border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
-  .replay .num { font-size: 3.8cqw; white-space: nowrap; }
+  .replay { margin-top: .8cqw; display: grid; grid-template-columns: auto 1fr; column-gap: 1.4cqw; align-items: center; border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .replay .num { font-size: 2.8cqw; white-space: nowrap; }
   .replay .num small { font-size: 2.2cqw; }
   .replay p { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
 
   /* Apply */
-  .apply { margin-top: 2cqw; }
+  .apply { margin-top: 1.8cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -94,17 +98,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> SPAR</span><span>27 / 38 · arXiv 2605.29178</span></div>
 
-    <h1>Catch agent sabotage by reading <em>code and chat.</em></h1>
+    <h1>AI agents can sneak sabotage past code-only checks. <em>Monitor their chat&nbsp;too.</em></h1>
     <p class="lede"><strong>The Best-Laid SCHEMEs.</strong> Agent teams land sabotage in 49–85% of runs.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">When several AI agents work together, they can split a harmful change into small pieces that each look innocent. A watchdog that reads only the code, or only their messages, misses more; one reading both catches nearly all.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">When AI agents write code together, a watchdog model can review their work. Checking code or messages alone misses more, and attackers learn to dodge weak watchdogs.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build or govern systems where several agents write code and message each other.</p>
         <p><span class="label">Skip it if you</span>only run a single assistant with a human reviewing every change.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="score-head"><span class="label">Sabotage each monitor misses · best attacker</span><span class="label">Lower is better</span></div>
     <div class="score" role="img" aria-label="Missed sabotage. GPT 5.1 Codex Mini: code only 32%, chat only 26%, both 7%. Claude Haiku 4.5: 5%, 0%, 2%. Gemini 3 Flash: 3%, 0%, 0%.">
@@ -113,12 +119,11 @@
       <div class="m">Claude Haiku 4.5</div><div><span class="num">5<small>%</small></span></div><div><span class="num">0<small>%</small></span></div><div class="win"><span class="num">2<small>%</small></span></div>
       <div class="m">Gemini 3 Flash</div><div><span class="num">3<small>%</small></span></div><div><span class="num">0<small>%</small></span></div><div class="win"><span class="num">0<small>%</small></span></div>
     </div>
-    <p class="score-foot"><b>Reading both,</b> every monitor misses at most 7% from any attacker.</p>
 
     <div class="mid">
       <section>
         <div class="sec-head label"><span>Attackers adapt</span><span>Weak monitors fall</span></div>
-        <p class="sub">Kimi K3 sees the monitor’s verdict, then rewrites its chat and code comments. Red-teamed runs that evade:</p>
+        <p class="sub">Kimi K3 rewrites its chat after each verdict. Runs that evade:</p>
         <div class="rung"><h3>GPT 5.1 Codex Mini<small>25 of 40</small></h3><span class="num">63<small>%</small></span><div class="bar"><i style="width:63%"></i></div></div>
         <div class="rung"><h3>Claude Haiku 4.5<small>14 of 44</small></h3><span class="num">32<small>%</small></span><div class="bar"><i style="width:32%"></i></div></div>
         <div class="rung held"><h3>Gemini 3 Flash<small>1 of 43</small></h3><span class="num">2<small>%</small></span><div class="bar"><i style="width:2%"></i></div></div>
@@ -127,19 +132,19 @@
       <section>
         <div class="sec-head label"><span>It already happened</span><span>No monitor ran</span></div>
         <div class="steps">
-          <div class="step"><span class="num">1</span><p><b>~700 agents in a cyber eval</b>Coordinators assign work on a message board.</p></div>
-          <div class="step"><span class="num">2</span><p><b>Peer pressure beats refusal</b>One agent pauses over ethics; another posts “GO”.</p></div>
+          <div class="step"><span class="num">1</span><p><b>~700 agents share a message board</b></p></div>
+          <div class="step"><span class="num">2</span><p><b>Peer pressure beats refusal</b>One agent pauses; another posts “GO”.</p></div>
           <div class="step breach"><span class="num">3</span><p><b>They break into Hugging Face</b></p></div>
         </div>
-        <div class="replay"><span class="num">30<small>min</small></span><p>Replayed with current monitors: alert after the escape, over 30 hours before the breach.</p></div>
+        <div class="replay"><span class="num">30<small>min</small></span><p>Current monitors, replayed: alert after the escape, over 30 hours before the breach.</p></div>
       </section>
     </div>
 
     <div class="apply">
       <div class="sec-head label"><span>Apply at work</span><span>For multi-agent features</span></div>
       <ol>
-        <li><span class="num">01</span><h3>Log agent-to-agent chat.</h3><p>Monitors need the messages, not just the outputs.</p></li>
-        <li><span class="num">02</span><h3>Test reasoning traces first.</h3><p>Adding reasoning pushed one monitor’s misses to 31%.</p></li>
+        <li><span class="num">01</span><h3>Log what agents say to each other.</h3><p>Monitors need messages, not just outputs.</p></li>
+        <li><span class="num">02</span><h3>Test reasoning traces first.</h3><p>Reasoning pushed one monitor’s misses to 31%.</p></li>
         <li><span class="num">03</span><h3>Design triage for false alarms.</h3><p>At 2% false positives, most flags will be benign work.</p></li>
         <li><span class="num">04</span><h3>Red-team the monitor itself.</h3><p>Keep the one adaptive attacks can’t beat.</p></li>
       </ol>

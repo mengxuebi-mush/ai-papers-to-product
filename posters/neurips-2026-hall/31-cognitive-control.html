@@ -9,74 +9,64 @@
   Layout built from this paper's content:
   - It's a position paper whose evidence is one collapse: the same model reads
     the word at 92% but names the ink at 15%, below chance (25%), once the list
-    gets long. So the hero is a ladder of three bars against a red chance line.
+    gets long. So the hero is a ladder of three bars against a chance line.
   - The core claim is that five failures share one signature (the stronger
     signal beats the authorized rule). That's a ledger: failure / rule that
     should govern / what wins, with the winner in red.
-  - The proposed fix is a contrast (vote vs veto), drawn as two boxes beside it.
+  - Round 2: headline states the problem and the proposed fix concretely. The
+    vote-vs-veto boxes were cut: the core block now says the fix in words. "What
+    this paper is about" is the only dark block; ladder bars are tints, labels grey.
+    The long-context-drift ledger row and the lede's GPT-4o line were cut for fit.
   Left off: the Claude 3.5 Sonnet series and the other Stroop conditions (one
   model is enough to show the collapse), the 61% -> 10% forged-role result
   (a cited side result), the brain-network figure and the three criteria /
   three predictions (too detailed for a poster; they feed the questions).
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The ladder and ledger below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.3cqw; }
-  .lede { max-width: 92%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  /* The dark core block and the evidence divider come from poster.css. */
+  .gist { margin-bottom: 2.4cqw; }
 
   /* Hero: load-collapse ladder against chance */
-  .hero-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
+  .hero-head { display: flex; justify-content: space-between; color: var(--ink-3); border-top: .15cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: 1.1cqw; }
   .hero-head span:last-child { color: var(--ink-3); }
-  .ladder { position: relative; display: grid; gap: .7cqw; margin-bottom: 2.8cqw; }
-  .rung { display: grid; grid-template-columns: 27cqw 1fr; align-items: center; column-gap: 2cqw; }
+  .ladder { position: relative; display: grid; gap: .6cqw; margin-bottom: 2.8cqw; }
+  .rung { display: grid; grid-template-columns: 31cqw 1fr; align-items: center; column-gap: 2cqw; }
   .rung h3 { font-size: 1.95cqw; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
-  .rung h3 small { display: block; font-size: 1.4cqw; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: .2cqw; }
-  .track { position: relative; height: 4.3cqw; }
-  .bar { height: 100%; background: var(--ink); display: flex; align-items: center; justify-content: flex-end; padding-right: 1.4cqw; }
-  .bar .num { font-size: 3.8cqw; color: var(--paper); }
-  .bar .num small { font-size: 2.6cqw; }
+  .rung h3 small { font-size: 1.4cqw; font-weight: 500; color: var(--ink-3); letter-spacing: 0; margin-left: .5cqw; }
+  .track { position: relative; height: 3cqw; }
+  .bar { height: 100%; background: #e8e4da; display: flex; align-items: center; justify-content: flex-end; padding-right: 1.4cqw; }
+  .bar .num { font-size: 2.7cqw; color: var(--ink); }
+  .bar .num small { font-size: 1.8cqw; }
   .bar.low { background: var(--accent); justify-content: flex-start; padding: 0; overflow: visible; }
   .bar.low .num { color: var(--accent); position: absolute; left: calc(25% + 1.2cqw); top: 50%; transform: translateY(-50%); white-space: nowrap; }
-  .chance { position: absolute; top: -.6cqw; bottom: -.6cqw; left: calc(27cqw + 2cqw + (100% - 29cqw) * .25); border-left: .25cqw dashed var(--accent); pointer-events: none; }
-  .chance span { position: absolute; bottom: -2.6cqw; left: -.1cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .chance { position: absolute; top: -.6cqw; bottom: -.6cqw; left: calc(31cqw + 2cqw + (100% - 33cqw) * .25); border-left: .2cqw dashed var(--ink-2); pointer-events: none; }
+  .chance span { position: absolute; bottom: -2.6cqw; left: -.1cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
 
   /* Body: ledger | vote vs veto */
-  .body { margin-top: 2.2cqw; }
-  .fix { margin-top: 1.6cqw; }
-  .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
-  .body h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
+  .body { margin-top: 1.8cqw; }
+  .sec-head { display: flex; justify-content: space-between; color: var(--ink-3); border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
+
   .ledger { width: 100%; border-collapse: collapse; }
-  .ledger th { text-align: left; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: .7cqw; }
-  .ledger td { font-size: 1.7cqw; line-height: 1.2; padding: .7cqw 1.5cqw .7cqw 0; white-space: nowrap; border-top: .12cqw solid var(--rule); vertical-align: top; }
+  .ledger th { text-align: left; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: .5cqw; }
+  .ledger td { font-size: 1.7cqw; line-height: 1.2; padding: .6cqw 1.5cqw .6cqw 0; white-space: nowrap; border-top: .12cqw solid var(--rule); vertical-align: top; }
   .ledger td:first-child { font-weight: 800; }
   .ledger td:nth-child(2) { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: .12cqw; }
   .ledger td:last-child { color: var(--accent); font-weight: 700; padding-right: 0; }
 
-  .vv { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
-  .vv > div { padding: 1.1cqw 1.5cqw; }
-  .vote { background: #f6dcd6; border-left: .5cqw solid var(--accent); }
-  .veto { background: var(--ink); color: var(--paper); }
-  .vv .label { display: block; margin-bottom: .5cqw; }
-  .vote .label { color: var(--accent); }
-  .veto .label { color: var(--accent-on-dark); }
-  .vv h3 { font-size: 2.1cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; margin-bottom: .5cqw; }
-  .vv p { font-size: 1.5cqw; line-height: 1.38; }
-  .vote p { color: var(--ink-2); }
-  .veto p { color: rgba(243,240,232,.78); }
-
   /* Apply */
-  .apply { margin-top: 2.2cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 1.8cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 1.8cqw; }
+  .limits { margin-top: 1.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -90,17 +80,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> CUNY · Texas A&amp;M</span><span>31 / 38 · OpenReview <span style="text-transform:none;letter-spacing:.02em">2jo7yvaZN4</span></span></div>
 
-    <h1>Models obey the loudest signal, <em>not the rule.</em></h1>
-    <p class="lede"><strong>Why Transformer-Based Language Models Need Explicit Mechanisms of Cognitive Control.</strong> GPT-4o falls below chance once the list gets long.</p>
+    <h1>Long or conflicting text makes LLMs break rules. <em>Store the task apart from the text.</em></h1>
+    <p class="lede"><strong>Why Transformer-Based Language Models Need Explicit Mechanisms of Cognitive Control.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Models often know the rule but obey whatever pulls harder, like earlier chat or orders hidden in a document. The authors argue the model should keep its task separate from what it reads, changeable only by an authorized update.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Models usually know the rule; they just let earlier chat or orders hidden in a document outvote it. The authors argue the task should sit outside what the model reads, changed only by an authorized update.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build agents that read untrusted text or follow rules over long sessions.</p>
         <p><span class="label">Skip it if you</span>want a tested fix today; this is an argument, not a built system.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="hero-head label"><span>Stroop test · GPT-4o · name the ink, not the word</span><span>Incongruent lists</span></div>
     <div class="ladder" role="img" aria-label="GPT-4o reads words at 92%, names ink at 91% on 5-word lists, and at 15% on 40-word lists, below 25% chance">
@@ -111,22 +103,15 @@
     </div>
     
     <div class="body">
-      <div class="sec-head label"><span>One signature across failures</span><span class="accent">The stronger signal wins</span></div>
+      <div class="sec-head label"><span>One signature across failures</span><span>The stronger signal wins</span></div>
       <table class="ledger">
         <thead><tr><th>Failure</th><th>Rule that should govern</th><th>What wins instead</th></tr></thead>
         <tbody>
           <tr><td>Stroop</td><td>Name the ink color</td><td>The word</td></tr>
           <tr><td>Instruction conflict</td><td>New instruction</td><td>Earlier context</td></tr>
           <tr><td>Prompt injection</td><td>System instruction</td><td>Instruction smuggled into content</td></tr>
-          <tr><td>Long-context drift</td><td>System instruction</td><td>Later context</td></tr>
         </tbody>
       </table>
-      <div class="fix">
-        <div class="vv">
-          <div class="vote"><span class="label">Today · the rule gets a vote</span><h3>Rule and noise share one stream.</h3><p>Violations rise as conflict grows.</p></div>
-          <div class="veto"><span class="label">Proposed, not built · a veto</span><h3>Task state kept apart.</h3><p>Only an authorized update changes it.</p></div>
-        </div>
-      </div>
     </div>
 
     <div class="apply">

@@ -20,17 +20,21 @@
   story), the reliability kappas except the 0.38 for hedging (named as a
   limit), the PRISMA exclusion counts, and the in-progress full-text check
   (no results on the poster yet).
-  "In plain words" sits above the hero: the argument without numbers, and who
-  should or shouldn't read on. The odds-ratio tilt and bars below are its evidence.
+  "What this paper is about" sits above the hero: the argument without numbers, and
+  who should or shouldn't read on. The odds-ratio tilt and bars below are its evidence.
+  Round 2: headline states the finding plainly (no fix: it's a measurement). The core
+  block is the only dark block; the tilt values, bars and section heads are toned down.
+  Cut for fit: the "Population" field row and the bar caption (it repeated the headline).
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.3cqw; margin: 2.4cqw 0 1.3cqw; }
-  .lede { max-width: 90%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  /* The dark core block and the evidence divider come from poster.css. */
+  .gist { margin-bottom: 2.4cqw; }
 
   /* Hero: tilt around 1x on a log axis */
-  .tilt-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.6cqw; }
+  .tilt-head { display: flex; justify-content: space-between; color: var(--ink-3); border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
   .tilt-head span:last-child { color: var(--ink-3); }
   .tilt { display: flex; flex-direction: column; gap: 1.2cqw; }
   .trow { display: flex; align-items: center; }
@@ -38,14 +42,14 @@
   .trow .plot, .axis { flex: 1; }
   .axis-row { display: flex; margin-top: -1.2cqw; }
   .axis-row::before { content: ""; flex: 0 0 24cqw; }
-  .tilt h3 { font-size: 2.4cqw; font-weight: 800; line-height: 1.1; letter-spacing: -.015em; align-self: center; }
+  .tilt h3 { font-size: 2cqw; font-weight: 800; line-height: 1.1; letter-spacing: -.015em; align-self: center; }
   .tilt h3 small { display: block; font-size: 1.45cqw; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: .3cqw; }
-  .plot { position: relative; height: 9.6cqw; background: #e8e4da; }
+  .plot { position: relative; height: 5.2cqw; background: #e8e4da; }
   .one { position: absolute; top: 0; bottom: 0; left: 68.5%; border-left: .25cqw dashed var(--ink); }
   .ci { position: absolute; top: 50%; height: .5cqw; transform: translateY(-50%); background: var(--accent); }
-  .dot { position: absolute; top: 50%; width: 2.2cqw; height: 2.2cqw; transform: translate(-50%, -50%); background: var(--accent); border-radius: 50%; }
-  .val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 5.6cqw; color: var(--accent); white-space: nowrap; }
-  .val small { font-size: 3cqw; }
+  .dot { position: absolute; top: 50%; width: 1.8cqw; height: 1.8cqw; transform: translate(-50%, -50%); background: var(--accent); border-radius: 50%; }
+  .val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3.9cqw; color: var(--accent); white-space: nowrap; }
+  .val small { font-size: 2.2cqw; }
   .axis { position: relative; height: 3.2cqw; border-top: .15cqw solid var(--ink); }
   .axis span { position: absolute; top: .6cqw; transform: translateX(-50%); font-size: 1.4cqw; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .axis span.mid { font-weight: 700; color: var(--ink); }
@@ -53,9 +57,9 @@
   .tilt-capx b { color: var(--ink); }
 
   /* Body: one abstract | corpus */
-  .body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 3cqw; }
+  .body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
   .body section { display: flex; flex-direction: column; }
-  .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
+  .sec-head { display: flex; justify-content: space-between; color: var(--ink-3); border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
   .sec-head span:last-child { color: var(--ink-3); }
   .quote { font-size: 2.05cqw; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; margin-bottom: 1.2cqw; text-wrap: balance; }
   .fields { width: 100%; border-collapse: collapse; }
@@ -69,11 +73,12 @@
   .pair { display: grid; gap: 1cqw; }
   .pair .row { display: grid; grid-template-columns: 13.5cqw 1fr; align-items: center; column-gap: 1.4cqw; }
   .pair .row b { font-size: 1.65cqw; font-weight: 700; }
-  .pair .track { height: 5cqw; background: rgba(17,17,17,.06); }
-  .pair .fill { height: 100%; background: var(--ink); display: flex; align-items: center; justify-content: flex-end; padding-right: 1.2cqw; }
+  .pair .track { height: 4cqw; background: rgba(17,17,17,.06); }
+  .pair .fill { height: 100%; background: #e8e4da; display: flex; align-items: center; justify-content: flex-end; padding-right: 1.2cqw; }
   .pair .harm .fill { background: var(--accent); }
-  .pair .fill .num { font-size: 3.4cqw; color: var(--paper); }
-  .pair .fill .num small { font-size: 2cqw; }
+  .pair .fill .num { font-size: 2.6cqw; color: var(--ink); }
+  .pair .harm .fill .num { color: var(--paper); }
+  .pair .fill .num small { font-size: 1.6cqw; }
   .pair-cap { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin: 0 0 1.2cqw; }
   .funnel { display: flex; align-items: baseline; gap: 1cqw; margin-top: auto; padding-top: 1.2cqw; border-top: .12cqw solid var(--rule); flex-wrap: wrap; }
   .funnel .num { font-size: 2.6cqw; }
@@ -81,17 +86,16 @@
   .funnel i { font-style: normal; color: var(--ink-3); font-size: 1.8cqw; }
 
   /* Apply: four actions in a 2x2 */
-  .apply { margin-top: 2.8cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 2.4cqw; }
   .apply ol { list-style: none; display: flex; flex-wrap: wrap; column-gap: 4cqw; row-gap: 1.2cqw; }
   .apply li { display: flex; align-items: baseline; width: calc(50% - 2cqw); }
   .apply li .num { flex: 0 0 4.6cqw; }
-  .apply li .num { font-size: 3cqw; }
+  .apply li .num { font-size: 2.2cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .4cqw; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 2.2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -105,17 +109,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Stanford Medicine</span><span>32 / 38 · HAIC Workshop</span></div>
 
-    <h1>AI’s harms get <em>hedged, not tested.</em></h1>
+    <h1>Papers on AI and learning test harms less than benefits <em>and hedge them more.</em></h1>
     <p class="lede"><strong>Under-reported Harm.</strong> 6,063 abstract claims on AI assistance and learning.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Research on AI and learning reports harms more loosely than benefits. Within the same paper, harms are more often hedged as “may hurt” and less often tested. So the evidence can look rosier than it is.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">In the same abstract, a harm is often phrased as “may hurt” with no test, while a benefit is stated as a result. Read together, the evidence looks rosier than it is.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>cite AI studies in decisions or write readouts on an AI feature’s risks.</p>
         <p><span class="label">Skip it if you</span>need evidence of actual harm; this measures how studies report, not harm.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="tilt-head label"><span>Harm claims vs. benefit claims, same paper</span><span>Odds ratio · 95% CI · log scale</span></div>
     <div class="tilt" role="img" aria-label="Harm claims are marked significant at 0.14 times the odds of benefit claims, and hedged at 2.02 times">
@@ -135,7 +141,6 @@
           <tbody>
             <tr><td>Statistics</td><td class="h">not stated</td><td class="b">significant</td></tr>
             <tr><td>Strength</td><td class="h">hedged</td><td class="b">asserted</td></tr>
-            <tr><td>Population</td><td class="h">not stated</td><td class="b">students</td></tr>
           </tbody>
         </table>
       </section>
@@ -145,7 +150,6 @@
           <div class="row harm"><b>Harm claims</b><div class="track"><div class="fill" style="width:82.1%"><span class="num">82.1<small>%</small></span></div></div></div>
           <div class="row"><b>Benefit claims</b><div class="track"><div class="fill" style="width:70.8%"><span class="num">70.8<small>%</small></span></div></div></div>
         </div>
-        <p class="pair-cap" style="margin-top:1.2cqw">Most claims go untested. Harms go untested more.</p>
         <div class="funnel"><span class="num">12,506</span><span>records</span><i>→</i><span class="num">1,402</span><span>papers</span></div>
       </section>
     </div>

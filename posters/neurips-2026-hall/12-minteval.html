@@ -13,11 +13,13 @@
     method on the Git Commits scenario (the cleanest drop on the poster).
   - Two causes sit under it: the evidence often never makes it into memory
     (one stored-vs-missing bar), and frequent memory writes overwrite facts
-    (drawn as write ticks per chunk size, since the exact bar values in the
-    poster's chunk-size chart can't be read reliably).
+    (said in words; the write-tick schematic was cut in round 2 since the
+    exact chunk-size values can't be read reliably).
   - A thin ceiling strip shows the overall average per method.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The charts below are the evidence for it.
+  - Round 2: headline states the finding plainly (what fails, how badly).
+    "What this paper is about" is the only dark block; evidence is toned down
+    (grey "now" bars, a shorter cliff, tint for the stored bar, smaller
+    numbers, grey labels). Red stays only on the earlier-value failures.
   Left off: the other 18 cells per method (bAbI, Wiki, HorizonBench rows) and
   the per-method evidence/answer-gap bars (values not printed), the
   related-benchmark checklist, and chunk-size accuracies (unreadable).
@@ -25,22 +27,22 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2cqw 0 1.2cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: the cliff */
-  .cliff-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
+  .cliff-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .15cqw solid var(--ink); padding-top: 1cqw; color: var(--ink-3); }
   .key { display: flex; gap: 2.4cqw; }
   .key span { display: flex; align-items: center; gap: .7cqw; }
-  .key i { width: 1.4cqw; height: 1.4cqw; background: var(--ink); display: inline-block; }
+  .key i { width: 1.4cqw; height: 1.4cqw; background: var(--ink-2); display: inline-block; }
   .key .hist i { background: var(--accent); }
   .key .hist { color: var(--accent); }
-  .cliff { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 2cqw; height: 17cqw; margin-top: 3.6cqw; border-bottom: .2cqw solid var(--ink); }
-  .pair { display: flex; gap: .5cqw; align-items: flex-end; height: 17cqw; }
-  .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; background: var(--ink); color: var(--paper); }
+  .cliff { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 2cqw; height: 12.5cqw; margin-top: 3.2cqw; border-bottom: .2cqw solid var(--ink); }
+  .pair { display: flex; gap: .5cqw; align-items: flex-end; height: 12.5cqw; }
+  .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; background: var(--ink-2); color: var(--paper); }
   .col.h { background: var(--accent); }
-  .col .num { font-size: 2.3cqw; letter-spacing: -.03em; margin-top: -3cqw; color: var(--ink); line-height: 1; }
+  .col .num { font-size: 1.9cqw; letter-spacing: -.03em; margin-top: -2.6cqw; color: var(--ink); line-height: 1; }
   .col.h .num { color: var(--accent); }
   .names { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 2cqw; margin-top: .9cqw; }
   .names span { font-size: 1.5cqw; font-weight: 700; text-align: center; }
@@ -49,36 +51,27 @@
   /* Causes */
   .causes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2cqw; }
   .causes section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .causes h2 { font-size: 2.5cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin-bottom: 1.1cqw; text-wrap: balance; }
-  .stored { display: flex; height: 5.2cqw; }
-  .stored .in { flex: 58.3; background: var(--ink); color: var(--paper); display: flex; align-items: center; padding: 0 1.4cqw; }
-  .stored .in .num { font-size: 3.6cqw; }
-  .stored .in .num small { font-size: 2.2cqw; }
+  .stored { display: flex; height: 3.8cqw; }
+  .stored .in { flex: 58.3; background: #e8e4da; color: var(--ink); display: flex; align-items: center; padding: 0 1.4cqw; }
+  .stored .in .num { font-size: 2.7cqw; }
+  .stored .in .num small { font-size: 1.7cqw; }
   .stored .out { flex: 41.7; border: .25cqw dashed var(--accent); border-left: 0; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .causes p.note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1cqw; text-wrap: pretty; }
 
-  .writes { display: grid; gap: .8cqw; }
-  .w { display: grid; grid-template-columns: 10cqw 1fr; align-items: center; column-gap: 1cqw; }
-  .w b { font-size: 1.5cqw; font-weight: 700; }
-  .ticks { height: 2.2cqw; background-image: repeating-linear-gradient(90deg, var(--accent) 0 .3cqw, transparent .3cqw var(--gap)); }
-  .w.c7 .ticks { --gap: 1.3cqw; }
-  .w.c15 .ticks { --gap: 2.8cqw; }
-  .w.c30 .ticks { --gap: 5.6cqw; }
 
   /* Ceiling strip */
-  .ceiling { display: grid; grid-template-columns: 2.2fr repeat(6, 1fr); column-gap: 1.6cqw; align-items: end; margin-top: 2cqw; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
+  .ceiling { display: grid; grid-template-columns: 2.2fr repeat(6, 1fr); column-gap: 1.6cqw; align-items: end; margin-top: 2cqw; border-top: .15cqw solid var(--ink); padding-top: 1cqw; }
   .ceiling h3 { font-size: 2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
   .ceiling h3 span { display: block; font-size: 1.35cqw; font-weight: 600; color: var(--ink-3); letter-spacing: 0; margin-top: .4cqw; }
-  .ceiling div .num { font-size: 3.4cqw; display: block; }
-  .ceiling div.best .num { color: var(--accent); }
+  .ceiling div .num { font-size: 2.5cqw; display: block; }
   .ceiling div span:last-child { display: block; font-size: 1.35cqw; font-weight: 600; margin-top: .4cqw; color: var(--ink-2); }
 
   /* Apply */
   .apply { margin-top: 2cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li { border-left: .35cqw solid var(--ink); padding-left: 1.2cqw; }
+  .apply li { border-left: .15cqw solid var(--ink-3); padding-left: 1.2cqw; }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -95,17 +88,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UNC NLP</span><span>12 / 38 · Memory benchmark</span></div>
 
-    <h1>Memory keeps today’s fact, <em>loses yesterday’s.</em></h1>
-    <p class="lede"><strong>MINTEval: Memory under Multi-Target Interference.</strong> Every system tested slips on past values.</p>
+    <h1>AI memory recalls current values. <em>On earlier ones, accuracy halves or worse.</em></h1>
+    <p class="lede"><strong>MINTEval: Memory under Multi-Target Interference.</strong> Six methods, four domains.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">When a fact changes many times, like a setting edited again and again, AI memory systems keep the latest version but lose the earlier ones. This test shows why: the evidence never gets stored, or later updates overwrite it.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">MINTEval edits the same facts again and again, like a setting or a commit, then asks for past values. It traces each failure: the evidence never got stored, or later updates overwrote it.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build agents that track changing state, like incidents or configs.</p>
         <p><span class="label">Skip it if you</span>only ask agents about the current state, never its history.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="cliff-head label">
       <span>Git Commits · accuracy %</span>
@@ -125,18 +120,13 @@
     <div class="causes">
       <section>
         <div class="sec-head label"><span>Cause 1</span><span>Lost at write time</span></div>
-        <h2>The evidence often never reaches memory.</h2>
+        <h2>Evidence often isn’t stored.</h2>
         <div class="stored"><div class="in"><span class="num">58.3<small>%</small></span></div><div class="out">Missing</div></div>
-        <p class="note">of cases contain the required evidence. Retrieval and memory construction are the bottleneck.</p>
+        <p class="note">of cases store the evidence the answer needs.</p>
       </section>
       <section>
         <div class="sec-head label"><span>Cause 2</span><span>Overwrites</span></div>
-        <h2>Fewer memory updates, better answers.</h2>
-        <div class="writes">
-          <div class="w c7"><b>Chunk 7</b><div class="ticks"></div></div>
-          <div class="w c15"><b>Chunk 15</b><div class="ticks"></div></div>
-          <div class="w c30"><b>Chunk 30</b><div class="ticks"></div></div>
-        </div>
+        <h2>Fewer writes, better answers.</h2>
         <p class="note">Bigger chunks mean fewer writes. Accuracy generally rises: frequent edits overwrite facts.</p>
       </section>
     </div>

@@ -11,12 +11,15 @@
     poster's own motivating example makes that visible: GPT-4.1 alone draws
     a 778-point chart with 40–120 points; with HYVE all 778 come back. So the
     hero is a before/after pair of charts, the "before" in red.
-  - The mechanism is a pipeline with a store underneath: drawn as a flow row
-    sitting on a dark "session datastore" bar.
+  - The mechanism (view → answer → backfill from a store) is now said in words in
+    "What this paper is about", so the pipeline diagram was cut as repetition.
   - The ablation is "only the full system passes both tests": a scorecard,
     full HYVE row in black, failing cells in red.
   - Apply actions are framed for an assistant that reads search results.
-  - "In plain words" sits above the hero: the argument without numbers, and who
+  - Headline states the problem and the fix concretely (no slogan).
+  - "What this paper is about" is the only dark block; the evidence below is toned down
+    (tints instead of black fills, smaller numbers, grey labels) so the eye lands on it first.
+  - That block sits above the hero: the argument without numbers, and who
     should or shouldn't read on. The charts below are the evidence for it.
   Left off: the full results table (12 benchmarks × 3 models × 3 metrics is
   a handout, and its rows are hard to align in the photo). Token cost of the
@@ -25,20 +28,22 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.2cqw; margin: 2.6cqw 0 1.5cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+
+  /* The dark core block and the evidence divider come from poster.css. */
+  .gist { margin-bottom: 2.8cqw; }
 
   /* Hero: two charts, same request */
   .hero { display: grid; grid-template-columns: 1fr 1fr; column-gap: .6cqw; }
-  .panel { padding: 1.5cqw 2.2cqw 1.6cqw; display: grid; grid-template-columns: auto 1fr; column-gap: 2cqw; align-items: end; }
+  .panel { padding: 1.2cqw 2cqw 1.3cqw; display: grid; grid-template-columns: auto 1fr; column-gap: 2cqw; align-items: end; }
   .panel.bad { background: #f6dcd6; }
-  .panel.good { background: var(--ink); color: var(--paper); }
-  .panel .label { grid-column: 1 / -1; margin-bottom: 1cqw; }
+  .panel.good { background: #e8e4da; }
+  .panel .label { grid-column: 1 / -1; margin-bottom: .8cqw; color: var(--ink-3); }
   .panel.bad .label { color: var(--accent); }
-  .panel .num { font-size: 7.4cqw; }
-  .panel.bad .num { color: var(--accent); font-size: 6.2cqw; }
-  .panel svg { width: 100%; height: 6cqw; display: block; }
+  .panel .num { font-size: 4.8cqw; }
+  .panel.bad .num { color: var(--accent); font-size: 4.2cqw; }
+  .panel svg { width: 100%; height: 4.2cqw; display: block; }
   .panel p { grid-column: 1 / -1; font-size: 1.55cqw; line-height: 1.35; margin-top: 1.1cqw; }
   .panel.bad p { color: var(--ink-2); }
   .panel.good p { color: rgba(243,240,232,.75); }
@@ -47,24 +52,10 @@
   .strip .num small { font-size: 2.2cqw; }
   .strip span:last-child { font-size: 1.55cqw; color: var(--ink-2); text-align: right; }
 
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
-
-  /* Pipeline on top of the datastore */
-  .how { margin-top: 2.2cqw; }
-  .flow { display: grid; grid-template-columns: 1fr auto 1.35fr auto 1fr auto 1.2fr; align-items: stretch; column-gap: .9cqw; }
-  .flow .arrow { align-self: center; font-size: 2cqw; color: var(--ink-3); }
-  .step { background: #e8e4da; padding: 1.1cqw 1.3cqw; }
-  .step b { display: block; font-size: 1.85cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; margin-bottom: .4cqw; }
-  .step p { font-size: 1.4cqw; line-height: 1.3; color: var(--ink-2); }
-  .step.back { border: .2cqw solid var(--accent); background: none; }
-  .step.back b { color: var(--accent); }
-  .store { margin-top: .6cqw; background: var(--ink); color: var(--paper); padding: .9cqw 1.3cqw; display: flex; justify-content: space-between; align-items: baseline; }
-  .store b { font-size: 1.7cqw; font-weight: 800; }
-  .store span { font-size: 1.45cqw; color: rgba(243,240,232,.75); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
   /* Ablation scorecard */
-  .abl { margin-top: 2cqw; }
+  .abl { margin-top: 3cqw; }
   .abl h2 { font-size: 2.9cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
   .card { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; }
   .card > div { padding: .55cqw 1.3cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: baseline; }
@@ -74,18 +65,18 @@
   .card .num small { font-size: 1.7cqw; }
   .card .na { font-size: 2.4cqw; color: var(--ink-3); font-weight: 700; }
   .card .red .num { color: var(--accent); }
-  .card .win { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .card .win { background: #e8e4da; }
   .card .note { grid-column: 1 / -1; font-size: 1.4cqw; color: var(--ink-3); border: 0; padding-top: .7cqw; }
 
   /* Apply */
-  .apply { margin-top: 2cqw; }
+  .apply { margin-top: 3.4cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
-  .apply .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 1.8cqw; }
+  .limits { margin-top: 2.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -99,17 +90,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cisco</span><span>01 / 38 · OpenReview <span style="text-transform:none;letter-spacing:.02em">VqKTNdjUqP</span></span></div>
 
-    <h1>Show the model less. <em>Keep every value.</em></h1>
+    <h1>LLMs quietly drop values from large log data. <em>Let code fill them back in.</em></h1>
     <p class="lede"><strong>HYVE: Hybrid Views for LLM Context Engineering over Machine Data.</strong> 50–90% fewer tokens, same or better answers.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
+      <span class="label">What this paper is about</span>
       <p class="gist-text">Logs and metrics are too long to paste into a prompt, so the model quietly drops values. HYVE shows the model a short summary and keeps the full data aside. The system, not the model, fills in the exact numbers.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build an assistant that answers questions over logs, metrics or search results.</p>
         <p><span class="label">Skip it if you</span>only send short text to the model, not large data payloads.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="hero" role="img" aria-label="Same 778-point chart request: GPT-4.1 alone outputs 40 to 120 points per series; with HYVE all 778 are restored">
       <div class="panel bad">
@@ -120,23 +113,9 @@
       <div class="panel good">
         <span class="label">+ HYVE · restored from the store</span>
         <span class="num">778</span>
-        <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,32 4,27 7,30 11,24 14,26 18,21 21,25 25,19 28,22 32,17 35,23 39,18 42,20 46,14 49,19 53,15 56,17 60,12 63,16 67,11 70,15 74,10 77,13 81,8 84,12 88,7 91,10 95,5 100,6" fill="none" stroke="#f3f0e8" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,32 4,27 7,30 11,24 14,26 18,21 21,25 25,19 28,22 32,17 35,23 39,18 42,20 46,14 49,19 53,15 56,17 60,12 63,16 67,11 70,15 74,10 77,13 81,8 84,12 88,7 91,10 95,5 100,6" fill="none" stroke="#111" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
       </div>
     </div>
-
-    <section class="how">
-      <div class="sec-head label"><span>How it works</span><span>The model reasons over a view</span></div>
-      <div class="flow">
-        <div class="step"><b>Parse</b><p>Find records, infer a schema.</p></div>
-        <span class="arrow">→</span>
-        <div class="step"><b>Two views</b><p>Columns for trends. Rows for entities.</p></div>
-        <span class="arrow">→</span>
-        <div class="step"><b>LLM answers</b><p>Over the short view only.</p></div>
-        <span class="arrow">→</span>
-        <div class="step back"><b>Backfill</b><p>Exact values, or a SQL query.</p></div>
-      </div>
-      <div class="store"><b>Session datastore</b><span>keeps the full payload, queryable</span></div>
-    </section>
 
     <section class="abl">
       <div class="sec-head label"><span>Ablation · GPT-4.1 · Bar charts, TOON-QA</span><span>Remove a half, it breaks</span></div>

@@ -8,10 +8,9 @@
 <!--
   Layout built from this paper's content:
   - The finding is about time: agents sit idle while tools run, and SpecHop
-    overlaps that waiting. So the hero is a timeline (two Gantt rows on one
-    clock: wait-at-every-hop vs. guess-and-keep-going), with the headline
-    stats beside it. The bars are an illustration of the idea, as on the
-    photographed poster, not measured data; the caption says so.
+    overlaps that waiting. The hero is now two stat panels (time spent
+    waiting, accuracy lost). Round 2 cut the illustrative Gantt timeline:
+    it only showed the mechanism the core block now explains in words.
   - "Lossless" only holds because guesses are checked. Blind guessing is
     fast but wrong, so the left body column is a face-off: checked vs.
     blind, on one dataset (2Wiki), blind column in red.
@@ -22,78 +21,59 @@
   printed), MuSiQue / DeepResearch values (same pattern as 2Wiki), and the
   latency-vs-compute curve for k threads (axis values too small to read).
   No arXiv / OpenReview id is printed on the photo.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The timeline and tables below are its evidence.
+  - Round 2: headline states problem -> fix concretely; "What this paper is about" is the
+    only dark block. SpecHop column and ladder bars are tints / ink-2, numbers smaller, grey labels.
+  - "What this paper is about" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The stats and tables below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.4cqw; margin: 2.4cqw 0 1.4cqw; }
+  h1 { font-size: 6.4cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2.2cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
-  /* Hero: timeline + stats */
-  .hero { display: grid; grid-template-columns: 1fr 19cqw; column-gap: 3cqw; border-top: .35cqw solid var(--ink); padding-top: 1.4cqw; }
-  .lane-name { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5cqw; display: flex; justify-content: space-between; }
-  .lane-name span:last-child { color: var(--ink-3); letter-spacing: .04em; text-transform: none; font-weight: 600; }
-  .lane { position: relative; height: 2.2cqw; margin-bottom: .45cqw; }
-  .lane i { position: absolute; top: 0; bottom: 0; font-style: normal; font-size: 1.35cqw; font-weight: 700; color: var(--paper); display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
-  .lane .llm { background: var(--ink); }
-  .lane .call { background: var(--accent); }
-  .lane .guess { background: var(--paper); box-shadow: inset 0 0 0 .2cqw var(--ink); }
-  .lane .gone { border: .18cqw dashed var(--ink-3); color: var(--ink-3); font-weight: 600; }
-  .lane .ans { background: var(--ink); }
-  .gap-row { height: 1.4cqw; }
-  .finish { position: relative; height: 2.6cqw; border-top: .12cqw solid var(--rule); margin-top: .3cqw; }
-  .finish b { position: absolute; top: .5cqw; font-size: 1.45cqw; font-weight: 800; white-space: nowrap; }
-  .finish .sooner { left: 63.9%; color: var(--ink); }
-  .finish .later { font-weight: 600; }
-  .finish .later { right: 0; color: var(--ink-3); }
-  .legend { display: flex; gap: 2cqw; font-size: 1.35cqw; color: var(--ink-2); margin-top: .4cqw; flex-wrap: wrap; }
-  .legend span { display: inline-flex; align-items: center; gap: .6cqw; }
-  .legend em { font-style: normal; margin-left: auto; color: var(--ink-3); }
-  .legend span::before { content: ""; width: 1.8cqw; height: 1.1cqw; background: var(--c); box-shadow: var(--s, none); }
-
-  .stats { display: flex; flex-direction: column; justify-content: space-between; border-left: .12cqw solid var(--rule); padding-left: 2.4cqw; }
-  .stat .num { font-size: 6.4cqw; display: block; }
-  .stat .num small { font-size: 3.4cqw; }
-  .stat.wait .num { color: var(--accent); }
-  .stat p { font-size: 1.45cqw; line-height: 1.3; color: var(--ink-2); margin-top: .4cqw; }
+  /* Hero: two stats */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; column-gap: .6cqw; }
+  .panel { display: flex; align-items: center; gap: 2cqw; padding: 1.2cqw 2cqw; background: #e8e4da; }
+  .panel.bad { background: #f6dcd6; }
+  .panel .num { font-size: 4.4cqw; white-space: nowrap; }
+  .panel .num small { font-size: 2.4cqw; }
+  .panel.bad .num { color: var(--accent); }
+  .panel p { font-size: 1.5cqw; line-height: 1.3; color: var(--ink-2); text-wrap: balance; }
 
   /* Body */
   .mid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.2cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--ink-3); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.3cqw; text-wrap: balance; }
 
   .face { display: grid; grid-template-columns: 1fr 1fr 1fr; }
-  .face > span { padding: 1.5cqw 0; border-top: .12cqw solid var(--rule); text-align: right; }
+  .face > span { padding: 1.4cqw 0; border-top: .12cqw solid var(--rule); text-align: right; }
   .face .hd { border-top: 0; padding-top: 0; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
-  .face .hd.on { background: var(--ink); color: var(--paper); padding: .6cqw 1cqw; text-align: right; }
+  .face .hd.on { background: #e8e4da; color: var(--ink-3); padding: .6cqw 1cqw; text-align: right; }
   .face .hd.bad { color: var(--accent); padding: .6cqw 0; }
   .face .row { text-align: left; font-size: 1.7cqw; font-weight: 700; }
-  .face .on { background: var(--ink); color: var(--paper); padding-right: 1cqw; }
-  .face .num { font-size: 3.6cqw; }
-  .face .num small { font-size: 2cqw; }
+  .face .on { background: #e8e4da; padding-right: 1cqw; }
+  .face .num { font-size: 2.8cqw; }
+  .face .num small { font-size: 1.7cqw; }
   .face .bad .num { color: var(--accent); }
   .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.1cqw; text-wrap: pretty; }
   .note b { color: var(--ink); }
 
-  .ladder .rung { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: .4cqw 0 .4cqw; border-bottom: .12cqw solid var(--rule); }
+  .ladder .rung { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: .2cqw 0 .3cqw; border-bottom: .12cqw solid var(--rule); }
   .ladder h3 { font-size: 1.7cqw; font-weight: 700; line-height: 1.15; }
   .ladder h3 span { font-weight: 500; color: var(--ink-3); font-size: 1.4cqw; }
-  .ladder .num { font-size: 2.6cqw; }
+  .ladder .num { font-size: 2.2cqw; }
   .ladder .num small { font-size: 1.8cqw; }
   .ladder .bar { grid-column: 1 / -1; height: .6cqw; background: rgba(17,17,17,.08); margin-top: .4cqw; }
-  .ladder .bar i { display: block; height: 100%; background: var(--ink); }
+  .ladder .bar i { display: block; height: 100%; background: var(--ink-2); }
   .ladder .fast .num, .ladder .fast h3 { color: var(--ink-3); }
   .ladder .fast .bar i { background: var(--ink-3); }
   .ladder .split { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: .9cqw; }
 
   /* Apply */
   .apply { margin-top: 2.2cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -112,35 +92,23 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Univ. of Maryland</span><span>19 / 38 · Agent latency</span></div>
 
-    <h1>Guess the tool’s answer, <em>verify it later.</em></h1>
+    <h1>Research agents sit idle waiting on searches. <em>Guess the results, check them later.</em></h1>
     <p class="lede"><strong>SpecHop: Continuous Speculation for Multi-Hop Retrieval Agents.</strong> Faster, same accuracy.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Research agents spend most of their time waiting on web searches. SpecHop has a quick model guess each result so work goes on, then checks it against the real one. Answers come sooner, just as accurate.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">SpecHop has a quick model guess what each web search will return, so the agent keeps working instead of waiting. When the real result arrives, it checks the guess and redoes any step built on a wrong one.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build agents that chain several slow searches per answer.</p>
         <p><span class="label">Skip it if you</span>make one quick lookup, or call tools that change data.</p>
       </div>
     </section>
 
+    <p class="ev label">The evidence</p>
+
     <div class="hero">
-      <div class="clock" role="img" aria-label="Illustration: the standard agent waits for four sequential tool calls; SpecHop overlaps them using guessed results and finishes sooner">
-        <div class="lane-name"><span>Standard</span><span>waits at every hop</span></div>
-        <div class="lane"><i class="llm" style="left:0.0%;width:4.8%"></i><i class="call" style="left:4.8%;width:19.0%">call 1</i><i class="llm" style="left:23.8%;width:4.8%"></i><i class="call" style="left:28.6%;width:19.0%">call 2</i><i class="llm" style="left:47.6%;width:4.8%"></i><i class="call" style="left:52.4%;width:19.0%">call 3</i><i class="llm" style="left:71.4%;width:4.8%"></i><i class="call" style="left:76.2%;width:19.0%">call 4</i><i class="ans" style="left:95.2%;width:2.9%"></i></div>
-        <div class="gap-row"></div>
-        <div class="lane-name"><span>SpecHop</span><span>guesses, keeps going, checks</span></div>
-        <div class="lane"><i class="llm" style="left:0.0%;width:4.8%"></i><i class="call" style="left:4.8%;width:19.0%">call 1</i></div>
-        <div class="lane"><i class="guess" style="left:4.8%;width:1.9%"></i><i class="llm" style="left:6.7%;width:4.8%"></i><i class="call" style="left:11.4%;width:19.0%">call 2</i></div>
-        <div class="lane"><i class="guess" style="left:11.4%;width:1.9%"></i><i class="gone" style="left:13.3%;width:17.2%">wrong guess</i><i class="llm" style="left:30.5%;width:4.8%"></i><i class="call" style="left:35.2%;width:19.0%">call 3</i></div>
-        <div class="lane"><i class="guess" style="left:35.2%;width:1.9%"></i><i class="llm" style="left:37.1%;width:4.8%"></i><i class="call" style="left:41.9%;width:19.0%">call 4</i><i class="ans" style="left:61.0%;width:2.9%"></i></div>
-        <div class="finish"><b class="sooner">← same answer, sooner</b></div>
-        <div class="legend"><span style="--c:var(--ink)">LLM step</span><span style="--c:var(--accent)">Tool call (slow)</span><span style="--c:var(--paper);--s:inset 0 0 0 .2cqw var(--ink)">Guess (fast)</span><span style="--c:transparent;--s:inset 0 0 0 .18cqw var(--ink-3)">Discarded</span><em>Illustration</em></div>
-      </div>
-      <div class="stats">
-        <div class="stat wait"><span class="num">73<small>%</small></span><p>of a deep-research agent’s time is spent waiting on search</p></div>
-        <div class="stat"><span class="num">0</span><p>accuracy lost: guesses are checked before they count</p></div>
-      </div>
+      <div class="panel bad"><span class="num">73<small>%</small></span><p>of a deep-research agent’s time goes to waiting on search</p></div>
+      <div class="panel good"><span class="num">0</span><p>accuracy lost: every guess is checked before it counts</p></div>
     </div>
 
     <div class="mid">

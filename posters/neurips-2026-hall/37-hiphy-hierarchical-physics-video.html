@@ -15,7 +15,11 @@
     in order). Drawn as three columns right under the steps they test.
   - Results are three before/after pairs on three benchmarks, plus the added
     time, which is what separates HiPhy from the other fixes.
-  - "In plain words" sits above the hero: the argument without numbers, and who
+  - Round 2: headline states the problem and the fix concretely. "What this paper
+    is about" is the only dark block; the "three checks" diagram was cut because
+    the core block now says it in words, and the evidence is toned down (tints,
+    smaller numbers, grey labels).
+  - "What this paper is about" sits above the hero: the argument without numbers, and who
     should or shouldn't read on. The steps and scores below are its evidence.
   Left off on purpose: the reward formulas, the per-baseline score table
   (PnP, PhyT2V, WISA rows; only the base model and HiPhy are kept), the
@@ -23,50 +27,41 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.8cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 84%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: stages, then the two ways they break */
-  .hero-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
-  .hero-head span:last-child { color: var(--ink-3); }
+  .hero-head { display: flex; justify-content: space-between; border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.2cqw; color: var(--ink-3); }
   .run { display: grid; grid-template-columns: 15cqw 1fr; column-gap: 1.6cqw; align-items: center; margin-bottom: .9cqw; }
-  .run .who { font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+  .run .who { color: var(--ink-2); font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
   .run .who small { display: block; font-size: 1.4cqw; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-top: .2cqw; }
   .run.bad .who { color: var(--accent); }
   .steps { display: grid; grid-template-columns: 1fr 2cqw 1fr 2cqw 1fr; align-items: center; }
   .step { font-size: 2cqw; font-weight: 700; padding: 1.3cqw 1.2cqw; background: #e8e4da; text-align: center; white-space: nowrap; }
-  .step.ok { background: var(--ink); color: var(--paper); }
+  .step.ok { background: #e8e4da; color: var(--ink); }
+  .run.bad .step:not(.gone):not(.merged) { background: none; border: .2cqw solid #e8e4da; color: var(--ink-3); }
   .step.gone { background: none; border: .2cqw dashed var(--accent); color: var(--accent); text-decoration: line-through; }
   .step.merged { grid-column: 1 / -1; background: #f6dcd6; color: var(--accent); border-left: .5cqw solid var(--accent); text-align: left; }
   .arr { text-align: center; font-size: 1.8cqw; color: var(--ink-3); font-weight: 800; }
 
-  /* Three checks under the steps */
-  .checks { display: grid; grid-template-columns: 15cqw repeat(3, 1fr); column-gap: 1.6cqw; margin-top: 1.4cqw; }
-  .checks .lab { font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-top: 1.1cqw; line-height: 1.25; }
-  .chk { border-top: .35cqw solid var(--accent); padding-top: 1cqw; }
-  .chk h3 { font-size: 2.2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; margin-bottom: .4cqw; }
-  .chk p { font-size: 1.5cqw; line-height: 1.35; color: var(--ink-2); }
   .hero-cap { font-size: 1.5cqw; color: var(--ink-2); margin-top: 1.2cqw; line-height: 1.35; }
 
   /* Results: three before/after pairs + time */
-  .res { display: grid; grid-template-columns: repeat(3, 1fr) 1.15fr; column-gap: 2.6cqw; margin-top: 2.6cqw; border-top: .35cqw solid var(--ink); padding-top: 1.3cqw; }
+  .res { display: grid; grid-template-columns: repeat(3, 1fr) 1.15fr; column-gap: 2.6cqw; margin-top: 2.6cqw; border-top: .15cqw solid var(--ink); padding-top: 1.1cqw; }
   .res .label { display: block; margin-bottom: .9cqw; color: var(--ink-3); }
-  .res .num { font-size: 5.2cqw; display: block; white-space: nowrap; }
-  .res .num .from { color: var(--ink-3); font-size: 3cqw; letter-spacing: -.02em; }
+  .res .num { font-size: 3.6cqw; display: block; white-space: nowrap; }
+  .res .num .from { color: var(--ink-3); font-size: 2.1cqw; letter-spacing: -.02em; }
   .res p { font-size: 1.45cqw; line-height: 1.3; color: var(--ink-2); margin-top: .7cqw; }
-  .res .time { background: var(--ink); color: var(--paper); padding: 1.2cqw 1.6cqw; margin-top: -1.3cqw; }
-  .res .time .num { font-size: 4.4cqw; }
-  .res .time .label { color: var(--accent-on-dark); }
-  .res .time p { color: rgba(243,240,232,.75); }
+  .res .time { background: #e8e4da; padding: 1.2cqw 1.6cqw; margin-top: -1.3cqw; }
+  .res .time .num { font-size: 3.2cqw; }
   .res-cap { font-size: 1.45cqw; color: var(--ink-3); margin-top: 1cqw; }
 
   /* Apply */
   .apply { margin-top: 2.4cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -85,17 +80,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Virginia Tech · Qualcomm</span><span>37 / 38 · arXiv 2610.02197</span></div>
 
-    <h1>Grade every stage, <em>not just the scene.</em></h1>
-    <p class="lede"><strong>HiPhy: Hierarchical Alignment for Physically-Plausible Multi-Principle Video Generation.</strong> Several events at once? Models cut corners.</p>
+    <h1>Video models skip steps of physical events. <em>Grading each step fixes it.</em></h1>
+    <p class="lede"><strong>HiPhy: Hierarchical Alignment for Physically-Plausible Multi-Principle Video Generation.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Ask a video generator for a chain of physical events and it often skips steps or squashes them into one frame. Checking each step on its own, then training on those checks, makes videos far more realistic at little extra cost.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">A vision-language model checks each stage of each event: is it there, does it look right, is it in order. Training on those checks makes videos far more realistic at little extra cost.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>evaluate multi-step outputs, such as agent runs or generated video.</p>
         <p><span class="label">Skip it if you</span>only judge single, one-shot answers where order doesn’t matter.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="hero-head label"><span>One event, three stages</span><span>“Apple falls into water”</span></div>
     <div class="run">
@@ -111,19 +108,12 @@
       <div class="steps"><span class="step merged">Fall + splash + sink → one frozen snapshot</span></div>
     </div>
 
-    <div class="checks">
-      <span class="lab">The fix: a reward per event</span>
-      <div class="chk"><h3>Complete?</h3><p>Every stage appears</p></div>
-      <div class="chk"><h3>Matches?</h3><p>Each stage looks like its reference</p></div>
-      <div class="chk"><h3>In order?</h3><p>Fall before splash before sink</p></div>
-    </div>
-    <p class="hero-cap">A vision-language model runs the checks; a scene reward adds the rest. Trained with RL.</p>
 
     <div class="res">
       <div><span class="label">MultiPhy</span><span class="num"><span class="from">27.0 →</span> 52.7</span><p>authors’ multi-event test</p></div>
       <div><span class="label">VideoPhy2</span><span class="num"><span class="from">30.5 →</span> 68.8</span><p>public benchmark</p></div>
       <div><span class="label">PhyWorld</span><span class="num"><span class="from">23.7 →</span> 61.6</span><p>public benchmark</p></div>
-      <div class="time"><span class="label">Added time per video</span><span class="num">+2<small style="font-size:3cqw">s</small></span><p>Other fixes: +36 to +175 s</p></div>
+      <div class="time"><span class="label">Added time per video</span><span class="num">+2<small style="font-size:2.1cqw">s</small></span><p>Other fixes: +36 to +175 s</p></div>
     </div>
     <p class="res-cap">Base model Wan → HiPhy. Physics + prompt-match score, 0–100. Base takes ~6 min per video.</p>
 

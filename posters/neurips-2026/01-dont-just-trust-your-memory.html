@@ -13,34 +13,41 @@
     with the bad lesson between them.
   - The fix is a three-layer structure: drawn as a stack you descend.
   - Each "apply" action answers one link in the failure chain.
-  - "In plain words" sits above the hero: the argument without numbers, and who
+  - Round 2: headline states the problem and the fix concretely. "What this paper
+    is about" is the only dark block and explains the fix in words, so the
+    three-layer stack diagram was cut; its results joined the hero row, and the
+    lamp story runs full width in two columns. The evidence is toned
+    down (smaller numbers, thin grey rules, red only on the failures).
+  - "What this paper is about" sits above the hero: the argument without numbers, and who
     should or shouldn't read on. The numbers and diagrams below are its evidence.
   Left out on purpose: the per-benchmark table in the reading notes (its
   baselines repeat across every row and don't match the +3.2 pt average).
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 7.8cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 80%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: visible gain vs hidden cost, one row */
-  .hero { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 3cqw; }
-  .hero > div { border-top: .35cqw solid var(--ink); padding-top: 1.3cqw; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; column-gap: 2.4cqw; }
+  .hero .fixed { background: #e8e4da; border-top-color: transparent; padding: 1cqw 1.4cqw 1.1cqw; }
+  .hero .num .from { font-size: 2.6cqw; color: var(--ink-3); }
+  .hero > div { border-top: .15cqw solid var(--ink); padding-top: 1cqw; }
   .hero .hid { border-color: var(--accent); }
-  .hero .label { display: block; margin-bottom: .9cqw; }
+  .hero .label { display: block; margin-bottom: .9cqw; color: var(--ink-3); }
   .hero .hid .label { color: var(--accent); }
-  .hero .num { font-size: 6.6cqw; display: block; }
-  .hero .num small { font-size: 3.6cqw; }
+  .hero .num { font-size: 4.6cqw; display: block; }
+  .hero .num small { font-size: 2.6cqw; }
   .hero .hid .num { color: var(--accent); }
   .hero p { font-size: 1.55cqw; line-height: 1.35; color: var(--ink-2); margin-top: .6cqw; text-wrap: pretty; }
 
   /* Middle: cause | fix */
-  .mid { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2cqw; }
-  .mid section { display: flex; flex-direction: column; }
-  .mid h2 { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.8cqw; text-wrap: balance; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
-  .fix .sec-head span:last-child { color: var(--accent); }
+  .cause { margin-top: 2.4cqw; }
+  .cause-grid { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 3cqw; align-items: start; }
+  .run-label.second { margin-top: 1.6cqw; }
+  .cause h2 { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
   .run-label { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .8cqw; }
   .steps { display: flex; align-items: center; gap: .9cqw; flex-wrap: nowrap; }
@@ -50,38 +57,18 @@
   .result { font-size: 1.65cqw; font-weight: 800; white-space: nowrap; }
   .result.ok { color: var(--ink); }
   .result.bad { color: var(--accent); }
-  .lesson { margin: 1.4cqw 0; padding: 1.2cqw 1.6cqw; border-left: .5cqw solid var(--accent); background: #f6dcd6; }
+  .lesson { margin: 0; padding: 1.2cqw 1.6cqw; border-left: .5cqw solid var(--accent); background: #f6dcd6; }
   .lesson span { display: block; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .5cqw; }
   .lesson q { font-size: 2cqw; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; quotes: "“" "”"; }
   .lesson p { font-size: 1.5cqw; color: var(--ink-2); margin-top: .6cqw; line-height: 1.35; }
 
-  .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.4cqw; text-wrap: pretty; }
+  .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1cqw; text-wrap: pretty; }
   .note b { color: var(--accent); }
-  .stack { display: grid; grid-template-columns: 1fr 5cqw; column-gap: 1.4cqw; }
-  .layers { display: grid; gap: .4cqw; }
-  .layer { padding: .5cqw 1.4cqw; display: grid; grid-template-columns: 3.6cqw 1fr; column-gap: 1cqw; align-items: baseline; }
-  .layer .num { font-size: 3.2cqw; }
-  .layer p { font-size: 1.55cqw; line-height: 1.35; }
-  .layer p b { display: block; font-size: 2cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; margin-bottom: .2cqw; }
-  .l1 { background: #e8e4da; }
-  .l1 p { color: var(--ink-2); }
-  .l2 { background: #8f8a80; color: var(--paper); }
-  .l3 { background: var(--ink); color: var(--paper); }
-  .l2 p, .l3 p { color: rgba(243,240,232,.78); }
-  .descend { display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-left: .2cqw solid var(--accent); }
-  .descend span { writing-mode: vertical-rl; font-size: 1.35cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); padding: 1cqw 0; }
-  .descend i { font-style: normal; color: var(--accent); font-size: 2.4cqw; font-weight: 800; line-height: 1; }
-  .fix-results { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 2cqw; margin-top: .9cqw; padding-top: .8cqw; border-top: .12cqw solid var(--rule); }
-  .fix-results .num { font-size: 3.6cqw; white-space: nowrap; display: block; }
-  .fix-results .num small { font-size: 2.6cqw; }
-  .fix-results .num .from { color: var(--ink-3); }
-  .fix-results p { font-size: 1.45cqw; line-height: 1.3; color: var(--ink-2); margin-top: .4cqw; white-space: nowrap; }
 
   /* Apply */
   .apply { margin-top: 2.4cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -100,61 +87,51 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>Agent Trust <span class="accent">/</span> NeurIPS 2026</span><span>01 / 08 · arXiv 2611.14320</span></div>
 
-    <h1>Memory can make an agent <em>worse.</em></h1>
-    <p class="lede"><strong>Don’t Just Trust Your Memory.</strong> Average gains hide new failures.</p>
+    <h1>Agent memory breaks tasks agents once solved. <em>Link each lesson to its run.</em></h1>
+    <p class="lede"><strong>Don’t Just Trust Your Memory.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Agents that save lessons from past tasks improve on average, yet some lessons are wrong or misapplied, so they now fail tasks they used to solve. Keeping each lesson’s original record, and checking it when unsure, cuts those failures.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Saved lessons help on average, but some are wrong or used in the wrong place. WikiTrace links each lesson to the run it came from, so the agent can check it when unsure.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build agents that remember past runs, or report their success rates.</p>
         <p><span class="label">Skip it if you</span>use agents that start fresh every task, with no saved memory.</p>
       </div>
     </section>
 
+    <p class="ev label">The evidence</p>
+
     <div class="hero">
-      <div><span class="label">What the dashboard shows</span><span class="num">+7.5<small>%</small></span><p>naive memory vs. no memory</p></div>
+      <div><span class="label">Dashboard shows</span><span class="num">+7.5<small>%</small></span><p>memory vs. none</p></div>
       <div class="hid"><span class="label">What it hides</span><span class="num">9.3<small>%</small></span><p>of solvable tasks now fail</p></div>
       <div class="hid"><span class="label">Why they fail</span><span class="num">52<small>%</small></span><p>of those follow a memory item</p></div>
+      <div class="fixed"><span class="label">With WikiTrace</span><span class="num"><span class="from">9.3 →</span> 7.1<small>%</small></span><p>lower, not zero; +3.2 pt vs. naive memory</p></div>
     </div>
 
-    <div class="mid">
-      <section class="cause">
-        <div class="sec-head label"><span>The cause</span><span>Lamp task</span></div>
-        <h2>A good run teaches a bad lesson.</h2>
-        <div class="run-label">Without memory</div>
-        <div class="steps"><span class="step">Pick up vase</span><span class="arrow">→</span><span class="step">Turn on lamp</span><span class="arrow">→</span><span class="result ok">✓ Solved</span></div>
-        <div class="lesson">
-          <span>Saved lesson · labeled only “success”</span>
-          <q>Lamp tasks finish when the object is next to the lit lamp.</q>
+    <section class="cause">
+      <div class="sec-head label"><span>The cause</span><span>Lamp task</span></div>
+      <h2>A good run teaches a bad lesson.</h2>
+      <div class="cause-grid">
+        <div>
+          <div class="run-label">Without memory</div>
+          <div class="steps"><span class="step">Pick up vase</span><span class="arrow">→</span><span class="step">Turn on lamp</span><span class="arrow">→</span><span class="result ok">✓ Solved</span></div>
+          <div class="run-label second">With the lesson</div>
+          <div class="steps"><span class="step gone">Pick up vase</span><span class="arrow">→</span><span class="step">Turn on lamp</span><span class="arrow">→</span><span class="result bad">✗ Declares done</span></div>
         </div>
-        <div class="run-label">With the lesson</div>
-        <div class="steps"><span class="step gone">Pick up vase</span><span class="arrow">→</span><span class="step">Turn on lamp</span><span class="arrow">→</span><span class="result bad">✗ Declares done</span></div>
-        <p class="note">The <b>wrong-lesson</b> case: 20% of memory-led failures. The rest are right lessons, wrong context.</p>
-      </section>
-
-      <section class="fix">
-        <div class="sec-head label"><span>The fix</span><span>WikiTrace</span></div>
-        <h2>Keep the evidence.</h2>
-        <div class="stack">
-          <div class="layers">
-            <div class="layer l1"><span class="num">1</span><p><b>Insight</b>The lesson, and when to use it</p></div>
-            <div class="layer l2"><span class="num">2</span><p><b>Compilation</b>Why the run worked, or failed</p></div>
-            <div class="layer l3"><span class="num">3</span><p><b>Raw trajectory</b>Every step: the source of truth</p></div>
+        <div>
+          <div class="lesson">
+            <span>Saved lesson · tagged only “success”</span>
+            <q>Lamp tasks finish when the object is next to the lit lamp.</q>
           </div>
-          <div class="descend"><i>↓</i><span>Descend if unsure</span><i>↑</i></div>
+          <p class="note">The <b>wrong-lesson</b> case: 20% of memory-led failures. The rest are right lessons, wrong context.</p>
         </div>
-        <div class="fix-results">
-          <div><span class="num"><span class="from">9.3</span> → 7.1<small>%</small></span><p>regressions: lower, not zero</p></div>
-          <div><span class="num">+3.2<small>pt</small></span><p>over naive memory</p></div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <div class="apply">
       <div class="sec-head label"><span>Apply at work</span><span>For any agent with memory</span></div>
       <ol>
-        <li><span class="num">01</span><h3>Count regressions, not just net gain.</h3><p>Re-run tasks solved without memory; track flips.</p></li>
+        <li><span class="num">01</span><h3>Count regressions, not just net gain.</h3><p>Re-run tasks it solved before; track flips.</p></li>
         <li><span class="num">02</span><h3>Store the source with every lesson.</h3><p>Link each memory to the run it came from.</p></li>
         <li><span class="num">03</span><h3>Let the agent check first.</h3><p>Give it a tool to open the source run.</p></li>
         <li><span class="num">04</span><h3>Label what caused success.</h3><p>A bare “success” teaches skipped steps.</p></li>

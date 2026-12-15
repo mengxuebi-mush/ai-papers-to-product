@@ -11,12 +11,15 @@
     chain it, hand it to a second agent) cuts success, down to zero. So the
     hero is three slopegraphs side by side, each falling from the isolated
     score to the realistic one, the last landing on 0.0.
+  - Round 2 also turned the limitations into a compact two-column list to fit.
   - Why it fails is a ranking (seven failure types over 5,886 failed
     trials): drawn as ranked rows with thin bars.
   - What helps is one ablation (the domain handbook): drawn as a single
     before/after pair beside the ranking.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The charts below are the evidence for it.
+  - Round 2: headline states the finding plainly (what fails, under what
+    condition). "What this paper is about" is the only dark block; evidence is
+    toned down (smaller slope numbers, grey rank bars, tint handbook bar, grey
+    labels). Red stays only on the realistic-setting scores and the no-handbook bar.
   Left off: the 30-config leaderboard per domain (secondary; the poster's
   own best overall, 28.0%, appears once in the hero), the ROI cost chart
   (values not printed), the Claude Code marathon row (its table columns are
@@ -26,41 +29,38 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 100%; margin-bottom: 1.8cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: three slopes */
-  .hero-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
-  .hero-head span:last-child { color: var(--accent); }
-  .slopes { display: block; width: 89cqw; height: 24.3cqw; margin-top: .4cqw; flex: none; }
+  .hero-head { display: flex; justify-content: space-between; border-top: .15cqw solid var(--ink); padding-top: 1cqw; color: var(--ink-3); }
+  .slopes { display: block; width: 89cqw; height: 20.4cqw; margin-top: .4cqw; flex: none; }
   .slopes text { font-family: system-ui, -apple-system, sans-serif; }
   .slope-caps { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; margin-top: .4cqw; }
-  .slope-caps h3 { font-size: 2.2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
-  .slope-caps p { font-size: 1.4cqw; line-height: 1.35; color: var(--ink-2); margin-top: .4cqw; }
+  .slope-caps p { font-size: 1.45cqw; white-space: nowrap; line-height: 1.35; color: var(--ink-2); }
+  .slope-caps b { font-size: 1.75cqw; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
 
   /* Body: why | what helps */
-  .mid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2cqw; }
+  .mid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.2cqw; }
   .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .mid h2 { font-size: 2.5cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin-bottom: 1.2cqw; text-wrap: balance; }
-  .rank { display: grid; grid-template-columns: 17cqw 1fr 6.5cqw; column-gap: 1cqw; align-items: center; padding: .45cqw 0; }
+  .rank { display: grid; grid-template-columns: 17cqw 1fr 6.5cqw; column-gap: 1cqw; align-items: center; padding: .3cqw 0; }
   .rank b { font-size: 1.55cqw; font-weight: 700; }
   .rank .track { height: 1.3cqw; }
-  .rank .track i { display: block; height: 100%; background: var(--ink); }
-  .rank.hi .track i { background: var(--accent); }
+  .rank .track i { display: block; height: 100%; background: var(--ink-2); }
   .rank .num { font-size: 2.2cqw; text-align: right; }
-  .rank.hi .num { color: var(--accent); }
   .rank.low b, .rank.low .num { color: var(--ink-3); }
   .rank.low .track i { background: var(--ink-3); }
   .mid .note { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); margin-top: .9cqw; text-wrap: pretty; }
 
-  .hb { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2cqw; align-items: end; height: 9cqw; border-bottom: .2cqw solid var(--ink); }
+  .hb { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2cqw; align-items: end; height: 7cqw; border-bottom: .2cqw solid var(--ink); }
   .hb div { display: flex; flex-direction: column; justify-content: flex-start; align-items: center; }
-  .hb .with { height: 100%; background: var(--ink); }
+  .hb .with { height: 100%; background: #e8e4da; }
   .hb .without { height: 54%; background: var(--accent); }
-  .hb .num { font-size: 3.2cqw; color: var(--paper); margin-top: .8cqw; }
+  .hb .num { font-size: 2.4cqw; color: var(--paper); margin-top: .8cqw; }
+  .hb .with .num { color: var(--ink); }
   .hb-names { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.2cqw; margin-top: .7cqw; }
   .hb-names span { font-size: 1.4cqw; font-weight: 700; text-align: center; }
   .hb-names span:last-child { color: var(--accent); }
@@ -69,18 +69,17 @@
   .apply { margin-top: 1.8cqw; }
   .apply .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; }
   .apply ol { list-style: none; display: grid; row-gap: .9cqw; }
-  .apply li { display: grid; grid-template-columns: 4.4cqw 1fr; column-gap: 1cqw; align-items: baseline; }
-  .apply li .num { font-size: 3.4cqw; }
+  .apply li { display: grid; grid-template-columns: 3.4cqw 1fr; column-gap: 1cqw; align-items: baseline; }
+  .apply li .num { font-size: 2.2cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .4cqw; }
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  /* Limitations */
-  .limits { margin-top: 1.5cqw; }
-  .limits .label { color: var(--ink-3); margin-bottom: 1cqw; display: flex; justify-content: space-between; }
-  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
-  .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
-  .limits p { font-size: 1.4cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+  /* Limitations: compact two-column list */
+  .limits { margin-top: 1.8cqw; display: grid; grid-template-columns: 13cqw 1fr; column-gap: 2cqw; align-items: start; border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .limits .label { color: var(--ink-3); padding-top: .3cqw; }
+  .limits ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw 2.6cqw; }
+  .limits li { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
+  .limits li b { color: var(--ink); }
 
 </style>
 </head>
@@ -88,49 +87,51 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Actava AI, Johns Hopkins &amp; others</span><span>13 / 38 · arXiv 2605.16679</span></div>
 
-    <h1>Add a handoff, and success <em>drops to zero.</em></h1>
-    <p class="lede"><strong>χ-Bench: Long-Horizon, Policy-Rich Healthcare Workflows.</strong> Even top agents rarely finish real workflows.</p>
+    <h1>AI agents fail more as hospital work gets real. <em>Chained or handed off, few finish.</em></h1>
+    <p class="lede"><strong>χ-Bench: Long-Horizon, Policy-Rich Healthcare Workflows.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Agents look capable on single, tidy tasks, but real work means doing them reliably, many in a row, and handing off to someone else. In a simulated hospital, each of those steps makes agents fail far more often.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">χ-Bench runs agents through insurance and care work in a simulated hospital, scoring three steps toward real use: pass every try, chain tasks, hand off to a second agent.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>plan agents for multi-step workflows with handoffs, like ticketing or security triage.</p>
         <p><span class="label">Skip it if you</span>only automate single tasks that never change hands.</p>
       </div>
     </section>
 
+    <p class="ev label">The evidence</p>
+
     <div class="hero-head label"><span>Pass rate % · each step closer to real work</span><span>Isolated → realistic</span></div>
-    <svg class="slopes" viewBox="0 -22 900 246" role="img" aria-label="28.0 to 18.7 when all 3 tries must pass; 29.3 to 8.0 when 25 tasks are chained; 30.4 to 0.0 when a payer agent is added">
+    <svg class="slopes" viewBox="0 -14 900 206" role="img" aria-label="28.0 to 18.7 when all 3 tries must pass; 29.3 to 8.0 when 25 tasks are chained; 30.4 to 0.0 when a payer agent is added">
       <g stroke="rgba(17,17,17,.25)" stroke-width="1.5">
-        <line x1="0" y1="190" x2="270" y2="190"/><line x1="315" y1="190" x2="585" y2="190"/><line x1="630" y1="190" x2="900" y2="190"/>
+        <line x1="0" y1="150" x2="270" y2="150"/><line x1="315" y1="150" x2="585" y2="150"/><line x1="630" y1="150" x2="900" y2="150"/>
       </g>
-      <!-- y = 190 - v*4.6 -->
-      <g fill="none" stroke-width="6">
-        <line x1="40" y1="61.2" x2="230" y2="104.0" stroke="#111"/>
-        <line x1="355" y1="55.2" x2="545" y2="153.2" stroke="#111"/>
-        <line x1="670" y1="50.2" x2="860" y2="190" stroke="#e0301e"/>
+      <!-- y = 150 - v*3.6 -->
+      <g fill="none" stroke-width="5">
+        <line x1="40" y1="49.2" x2="230" y2="82.7" stroke="#444"/>
+        <line x1="355" y1="44.5" x2="545" y2="121.2" stroke="#444"/>
+        <line x1="670" y1="40.6" x2="860" y2="150.0" stroke="#e0301e"/>
       </g>
       <g>
-        <circle cx="40" cy="61.2" r="10" fill="#111"/><circle cx="230" cy="104.0" r="10" fill="#e0301e"/>
-        <circle cx="355" cy="55.2" r="10" fill="#111"/><circle cx="545" cy="153.2" r="10" fill="#e0301e"/>
-        <circle cx="670" cy="50.2" r="10" fill="#111"/><circle cx="860" cy="190" r="11" fill="#e0301e"/>
+        <circle cx="40" cy="49.2" r="9" fill="#444"/><circle cx="230" cy="82.7" r="9" fill="#e0301e"/>
+        <circle cx="355" cy="44.5" r="9" fill="#444"/><circle cx="545" cy="121.2" r="9" fill="#e0301e"/>
+        <circle cx="670" cy="40.6" r="9" fill="#444"/><circle cx="860" cy="150.0" r="10" fill="#e0301e"/>
       </g>
-      <g font-weight="800" font-size="44" letter-spacing="-1.5">
-        <text x="20" y="39.2" fill="#111">28.0</text><text x="270" y="84.0" fill="#e0301e" text-anchor="end">18.7</text>
-        <text x="335" y="33.2" fill="#111">29.3</text><text x="585" y="133.2" fill="#e0301e" text-anchor="end">8.0</text>
-        <text x="650" y="28.200000000000003" fill="#111">30.4</text><text x="900" y="166" fill="#e0301e" text-anchor="end">0.0</text>
+      <g font-weight="800" font-size="31" letter-spacing="-1">
+        <text x="20" y="29.200000000000003" fill="#111">28.0</text><text x="270" y="64.7" fill="#e0301e" text-anchor="end">18.7</text>
+        <text x="335" y="24.5" fill="#111">29.3</text><text x="585" y="103.2" fill="#e0301e" text-anchor="end">8.0</text>
+        <text x="650" y="20.6" fill="#111">30.4</text><text x="900" y="130.0" fill="#e0301e" text-anchor="end">0.0</text>
       </g>
       <g font-size="16" font-weight="700" fill="#8a867e" letter-spacing="1">
-        <text x="40" y="224" text-anchor="middle">ANY TRY</text><text x="230" y="224" text-anchor="middle">ALL 3 TRIES</text>
-        <text x="355" y="224" text-anchor="middle">ONE TASK</text><text x="545" y="224" text-anchor="middle">25 IN A ROW</text>
-        <text x="670" y="224" text-anchor="middle">ONE AGENT</text><text x="840" y="224" text-anchor="middle">+ PAYER</text>
+        <text x="40" y="184" text-anchor="middle">ANY TRY</text><text x="230" y="184" text-anchor="middle">ALL 3 TRIES</text>
+        <text x="355" y="184" text-anchor="middle">ONE TASK</text><text x="545" y="184" text-anchor="middle">25 IN A ROW</text>
+        <text x="670" y="184" text-anchor="middle">ONE AGENT</text><text x="840" y="184" text-anchor="middle">+ PAYER</text>
       </g>
     </svg>
     <div class="slope-caps">
-      <div><h3>Repeat it.</h3><p>Best setup: Claude Code + Opus 4.6.</p></div>
-      <div><h3>Chain it.</h3><p>Codex + GPT-5.5, 25 tasks per session.</p></div>
-      <div><h3>Hand it off.</h3><p>Physician review stalled: 18 of 23.</p></div>
+      <p><b>Repeat it.</b> Claude Code, Opus 4.6</p>
+      <p><b>Chain it.</b> Codex, GPT-5.5</p>
+      <p><b>Hand it off.</b> Review stalled: 18 of 23</p>
     </div>
 
     <div class="mid">
@@ -167,13 +168,13 @@
     </div>
 
     <div class="limits">
-      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
-      <ol>
-        <li><b>Simulated hospital.</b><p>χ-World apps, not live systems or patients.</p></li>
-        <li><b>One industry.</b><p>US insurance and care workflows only.</p></li>
-        <li><b>Wide error bars.</b><p>The handbook ablation is one setup.</p></li>
-        <li><b>Model-built tasks.</b><p>Drafted backward by Opus 4.7, then reviewed.</p></li>
-      </ol>
+      <div class="label">Limitations</div>
+      <ul>
+        <li><b>Simulated hospital.</b> No live systems or patients.</li>
+        <li><b>One industry.</b> US insurance and care only.</li>
+        <li><b>Wide error bars.</b> Handbook ablation: one setup.</li>
+        <li><b>Model-built tasks.</b> Drafted by Opus 4.7.</li>
+      </ul>
     </div>
   </div></main>
 </body>

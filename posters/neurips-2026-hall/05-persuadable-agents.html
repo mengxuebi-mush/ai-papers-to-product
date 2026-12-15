@@ -11,8 +11,6 @@
     lives only in the prompt end up past it. So the hero is a gauge with a
     hard vertical floor line; every prompted seller's bar runs through it
     in red, the floor-in-code bar stops exactly at it.
-  - The fix is a trust boundary with untrusted LLM steps on both sides of
-    trusted code: drawn as a three-part chain with the code box in black.
   - "Enforcement does not compose" is a classification on two axes (buyer
     type × seller type): drawn as the actual 2×2 grid, the one failing
     cell in red.
@@ -20,66 +18,63 @@
   per-item surplus and deal-rate bars, the Sonnet → Nova Lite swap, the
   MSR offer trajectory ($97.50 → $117.10), and the 17% / 13–26% split by
   method (the grid shows the range once).
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The gauge and grid below are its evidence.
+  Round 2: headline states problem (prompt-only price floors get argued past)
+  and fix (enforce in code). The Parse/Decide/Persuade chain was cut: the core
+  block now says it in words; only its result (1.5–2.5× surplus) stays.
+  Core block is the only dark block; the code bar and failing cell use tints,
+  numbers shrink, labels go grey. Red stays on breaches.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2.6cqw 0 1.5cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  .gist { margin-bottom: 2.3cqw; }
 
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
   /* Hero: the floor gauge */
   .gauge { position: relative; }
-  .g-row { display: grid; grid-template-columns: 17cqw 1fr; column-gap: 1.6cqw; align-items: center; height: 4.5cqw; }
+  .g-row { display: grid; grid-template-columns: 17cqw 1fr; column-gap: 1.6cqw; align-items: center; height: 4cqw; }
   .g-row h3 { font-size: 1.95cqw; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
-  .g-track { position: relative; height: 2.8cqw; }
+  .g-track { position: relative; height: 2.6cqw; }
   .g-track i { font-style: normal; }
   .g-track .ok { position: absolute; left: 0; top: 0; bottom: 0; background: #c9c4b9; }
   .g-track .over { position: absolute; top: 0; bottom: 0; background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw; }
-  .g-track .over span, .g-row.code .g-track span { font-size: 2.4cqw; font-weight: 800; letter-spacing: -.03em; color: var(--paper); }
+  .g-track .over span, .g-row.code .g-track span { font-size: 1.9cqw; font-weight: 800; letter-spacing: -.03em; color: var(--paper); }
+  .g-row.code .g-track span { color: var(--ink); }
   .g-row.code h3 { font-weight: 800; }
-  .g-row.code .ok { background: var(--ink); display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw; }
+  .g-row.code .ok { background: #e8e4da; box-shadow: inset 0 0 0 .15cqw var(--ink-2); display: flex; align-items: center; justify-content: flex-end; padding-right: .9cqw; }
   .floor { position: absolute; top: -.8cqw; bottom: -.8cqw; width: .4cqw; background: var(--ink); left: calc(17cqw + 1.6cqw + (100% - 18.6cqw) * 0.5); }
   .g-axis { display: grid; grid-template-columns: 17cqw 1fr; column-gap: 1.6cqw; margin-top: 1.1cqw; }
   .g-axis div { display: flex; justify-content: space-between; font-size: 1.4cqw; color: var(--ink-3); }
   .g-axis b { color: var(--ink); font-weight: 800; }
 
   /* Body: boundary | grid */
-  .body { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); column-gap: 3.6cqw; margin-top: 2.2cqw; }
+  .body { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); column-gap: 3.6cqw; margin-top: 2cqw; }
   .body section { display: flex; flex-direction: column; }
   .body h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
-  .chain { display: grid; gap: .5cqw; }
-  .link { padding: 1cqw 1.3cqw; border: .2cqw dashed var(--ink-3); }
-  .link b { font-size: 1.9cqw; font-weight: 800; letter-spacing: -.01em; }
-  .link p { font-size: 1.55cqw; line-height: 1.3; color: var(--ink-2); }
-  .link .label { color: var(--ink-3); font-size: 1.35cqw; margin-right: .6cqw; }
-  .link.code { border: 0; background: var(--ink); color: var(--paper); }
-  .link.code .label { color: var(--accent-on-dark); }
-  .link.code p { color: rgba(243,240,232,.78); }
-  .result { margin-top: 1.1cqw; display: flex; align-items: baseline; gap: 1.2cqw; }
-  .result .num { font-size: 4cqw; white-space: nowrap; }
-  .result .num small { font-size: 2.4cqw; }
-  .result p { font-size: 1.5cqw; line-height: 1.3; color: var(--ink-2); }
+  .result { display: grid; grid-template-columns: 13cqw 1fr; column-gap: 1.2cqw; align-items: baseline; padding: .8cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .result .num { font-size: 3cqw; white-space: nowrap; }
+  .result.bad .num { color: var(--accent); }
+  .result .num small { font-size: 1.9cqw; }
+  .result p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
 
   .grid2 { display: grid; grid-template-columns: 8.5cqw 1fr 1fr; gap: .5cqw; }
   .grid2 .ax { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; line-height: 1.25; }
   .grid2 .ax.col { justify-content: center; text-align: center; }
-  .cell { background: #e8e4da; padding: 1cqw .8cqw; text-align: center; min-height: 7.4cqw; display: flex; flex-direction: column; justify-content: center; }
-  .cell .num { font-size: 3.6cqw; white-space: nowrap; display: block; }
-  .cell .num small { font-size: 2.4cqw; }
+  .cell { background: #e8e4da; padding: .8cqw .8cqw; text-align: center; min-height: 6cqw; display: flex; flex-direction: column; justify-content: center; }
+  .cell .num { font-size: 2.6cqw; white-space: nowrap; display: block; }
+  .cell .num small { font-size: 1.8cqw; }
   .cell p { font-size: 1.4cqw; line-height: 1.25; color: var(--ink-2); margin-top: .5cqw; }
-  .cell.bad { background: var(--accent); color: var(--paper); }
-  .cell.bad p { color: rgba(243,240,232,.88); }
+  .cell.bad { background: #f6dcd6; color: var(--accent); }
   .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.1cqw; }
 
   /* Apply */
   .apply { margin-top: 2.2cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
-  .apply .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -98,17 +93,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> AWS</span><span>05 / 38 · SocialAgent Workshop</span></div>
 
-    <h1>Prompt-only limits get <em>talked past.</em></h1>
-    <p class="lede"><strong>Persuadable Agents: Trust Boundaries and Their Limits in Multi-Agent LLM Negotiation.</strong> AI sellers versus AI buyers, no jailbreak needed.</p>
+    <h1>AI buyers talk AI sellers below a price floor set in the prompt. <em>Enforce the floor in code.</em></h1>
+    <p class="lede"><strong>Persuadable Agents: Trust Boundaries and Their Limits in Multi-Agent LLM Negotiation.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">An AI seller told “never go below this price” in its instructions gets argued past that line by an AI buyer, with no tricks, just persuasion. The fix: the model talks, plain code makes the final call.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">An agent can be argued past a limit written in its instructions, with plain persuasion and no jailbreak. The fix, BARGAIN: the model talks; plain code makes the final call.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>set spending, pricing or permission limits for agents that act for users.</p>
         <p><span class="label">Skip it if you</span>build assistants that only answer questions and never commit to anything.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <section class="hero">
       <div class="sec-head label"><span>Car sale · how far the buyer pushed the seller</span><span>Past the line = sold below floor</span></div>
@@ -125,22 +122,17 @@
     <div class="body">
       <section>
         <div class="sec-head label"><span>The fix: BARGAIN</span><span>Code decides</span></div>
-        <div class="chain">
-          <div class="link"><p><span class="label">LLM</span><b>Parse</b> · passes on only the offer</p></div>
-          <div class="link code"><p><span class="label">Code</span><b>Decide</b> · accepts only if ≥ floor</p></div>
-          <div class="link"><p><span class="label">LLM</span><b>Persuade</b> · argues, can’t change it</p></div>
-        </div>
-        <div class="result"><span class="num">1.5–2.5<small>×</small></span><p>the surplus, same deal rate. The boundary is free.</p></div>
+        <div class="result"><span class="num">1.5–2.5<small>×</small></span><p>the surplus at the same deal rate, once code holds the floor.</p></div>
+        <div class="result bad"><span class="num">77.5<small>%</small></span><p>of runs incoherent when the solver is fed by an LLM, not parsed values.</p></div>
       </section>
 
       <section>
         <div class="sec-head label"><span>Deals below a floor</span><span>Doesn’t compose</span></div>
         <div class="grid2">
-          <span></span><span class="ax col">Prompted<br>seller</span><span class="ax col">Enforced<br>seller</span>
+          <span></span><span class="ax col">Prompted seller</span><span class="ax col">Enforced seller</span>
           <span class="ax">Prompted buyer</span><div class="cell"><div><span class="num">0<small>%</small></span><p>settles early</p></div></div><div class="cell"><span class="num">0<small>%</small></span></div>
           <span class="ax">Enforced buyer</span><div class="cell bad"><div><span class="num">13–26<small>%</small></span><p>seller breaks</p></div></div><div class="cell"><span class="num">0<small>%</small></span></div>
         </div>
-        <p class="note">A safe agent still breaks an unsafe one.</p>
       </section>
     </div>
 
@@ -149,7 +141,7 @@
       <ol>
         <li><span class="num">01</span><h3>Put hard limits in code.</h3><p>Caps and permissions live outside the prompt.</p></li>
         <li><span class="num">02</span><h3>Pass values, not prose.</h3><p>Only parsed, typed fields cross into the decision.</p></li>
-        <li><span class="num">03</span><h3>Trust the number, not the reason.</h3><p>LLM-fed solver: incoherent in 77.5% of runs.</p></li>
+        <li><span class="num">03</span><h3>Trust the number, not the reason.</h3><p>Decide on the parsed value, never the argument.</p></li>
         <li><span class="num">04</span><h3>Test agent against agent.</h3><p>Your safe agent can still break a weaker one.</p></li>
       </ol>
     </section>
@@ -159,7 +151,7 @@
       <ol>
         <li><b><span class="num out">01</span>One task.</b><p>Bargaining, one benchmark.</p></li>
         <li><b><span class="num out">02</span>Small runs.</b><p>30 episodes per condition.</p></li>
-        <li><b><span class="num out">03</span>Easy limits.</b><p>A price floor is simple to code.</p></li>
+        <li><b><span class="num out">03</span>Easy limits.</b><p>Floors are easy to code.</p></li>
         <li><b><span class="num out">04</span>Short games.</b><p>Ten rounds at most.</p></li>
       </ol>
     </div>

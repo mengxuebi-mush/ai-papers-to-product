@@ -69,7 +69,7 @@ h2 small{font:400 13px/1.4 var(--f-body);color:var(--faint)}
   background:#f3f0e8;color:#111;text-decoration:none;box-shadow:3px 3px 0 #0A0D0C;
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   transition:transform .15s ease-out,box-shadow .15s ease-out}
-.cover .hl{flex:1;font-size:19px;line-height:1.04;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.cover .hl{flex:1;font-size:16px;line-height:1.08;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .cover em{font-style:normal;color:#e0301e}
 .cover .pn{font-size:11px;line-height:1.3;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#555;border-top:1px solid rgba(17,17,17,.25);padding-top:7px;overflow-wrap:anywhere;hyphens:auto}
 .cover:active{transform:scale(.96)}
@@ -104,7 +104,7 @@ footer p{margin:10px 0 0;font-size:13px;color:var(--faint);max-width:80ch}
 @media (max-width:560px){
   h1{margin-top:28px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
-  .cover .hl{font-size:17px}
+  .cover .hl{font-size:15px}
   .list li{grid-template-columns:1fr}
 }
 </style>
@@ -133,17 +133,17 @@ footer p{margin:10px 0 0;font-size:13px;color:var(--faint);max-width:80ch}
   <section data-topic="harness" aria-labelledby="h-harness">
     <h2 id="h-harness"><span class="zh">框架、上下文与工具</span><span class="en">Harness, context & tools</span><small>11</small></h2>
     <div class="grid">
-      <a class="cover starred" href="neurips-2026/04-do-they-do-as-told.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Agents follow a rule <em>always, or never.</em></span><span class="pn">Do They Do as They Are Told?</span></a>
-      <a class="cover starred" href="neurips-2026-hall/01-hyve-hybrid-views.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Show the model less. <em>Keep every value.</em></span><span class="pn">HYVE</span></a>
-      <a class="cover" href="neurips-2026-hall/08-self-compacting-agents.html"><span class="hl">Compact on judgment, <em>not on a clock.</em></span><span class="pn">Self-Compacting Language Model Agents</span></a>
-      <a class="cover" href="neurips-2026-hall/14-llm-optimization-power-planning.html"><span class="hl">Give the model tools, <em>not your code.</em></span><span class="pn">LLMs + Optimization for Interactive Power Systems Planning</span></a>
-      <a class="cover" href="neurips-2026-hall/15-self-improving-dsl-agent.html"><span class="hl">Answer it twice, and <em>no bug gets through.</em></span><span class="pn">A Self-Improving Agent that Grows its Own DSL</span></a>
-      <a class="cover" href="neurips-2026-hall/16-co-evolving-harnesses.html"><span class="hl">Copying a stronger model <em>made it worse.</em></span><span class="pn">Co-Evolving Harnesses and Models</span></a>
-      <a class="cover" href="neurips-2026-hall/17-meta-squared.html"><span class="hl">Agents fix their own harness <em>mid-run.</em></span><span class="pn">Meta²</span></a>
-      <a class="cover" href="neurips-2026-hall/19-spechop.html"><span class="hl">Guess the tool’s answer, <em>verify it later.</em></span><span class="pn">SpecHop</span></a>
-      <a class="cover" href="neurips-2026-hall/20-knowing-doing-gap.html"><span class="hl">Knowing a tool is needed <em>isn’t using it.</em></span><span class="pn">Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap</span></a>
-      <a class="cover" href="neurips-2026-hall/21-aura-reranking-adapters.html"><span class="hl">Personalize once, not on <em>every request.</em></span><span class="pn">AURA</span></a>
-      <a class="cover" href="neurips-2026-hall/30-economy-of-minds-multi-agent-market.html"><span class="hl">Small specialists beat <em>do-everything agents.</em></span><span class="pn">Economy of Minds</span></a>
+      <a class="cover starred" href="neurips-2026/04-do-they-do-as-told.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Coding agents often ignore process rules. <em>Enforce those with CI checks.</em></span><span class="pn">Do They Do as They Are Told?</span></a>
+      <a class="cover starred" href="neurips-2026-hall/01-hyve-hybrid-views.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">LLMs quietly drop values from large log data. <em>Let code fill them back in.</em></span><span class="pn">HYVE</span></a>
+      <a class="cover" href="neurips-2026-hall/08-self-compacting-agents.html"><span class="hl">Agents that summarize on a timer lose facts. <em>Summarize when a step is done.</em></span><span class="pn">Self-Compacting Language Model Agents</span></a>
+      <a class="cover" href="neurips-2026-hall/14-llm-optimization-power-planning.html"><span class="hl">Letting AI edit power-planning code costs more. <em>Five checked tools give the same answers.</em></span><span class="pn">LLMs + Optimization for Interactive Power Systems Planning</span></a>
+      <a class="cover" href="neurips-2026-hall/15-self-improving-dsl-agent.html"><span class="hl">Most checks miss bugs in agent-written code. <em>Keep it only if two programs agree.</em></span><span class="pn">A Self-Improving Agent that Grows its Own DSL</span></a>
+      <a class="cover" href="neurips-2026-hall/16-co-evolving-harnesses.html"><span class="hl">Small agent models got worse copying a big model. <em>Fix only the failing turn.</em></span><span class="pn">Co-Evolving Harnesses and Models</span></a>
+      <a class="cover" href="neurips-2026-hall/17-meta-squared.html"><span class="hl">Offline-tuned coding agents cost more, score lower. <em>Let them edit their setup mid-task.</em></span><span class="pn">Meta²</span></a>
+      <a class="cover" href="neurips-2026-hall/19-spechop.html"><span class="hl">Research agents sit idle waiting on searches. <em>Guess the results, check them later.</em></span><span class="pn">SpecHop</span></a>
+      <a class="cover" href="neurips-2026-hall/20-knowing-doing-gap.html"><span class="hl">Small models misuse tools on up to 54.0% of questions, <em>even when they know better.</em></span><span class="pn">Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap</span></a>
+      <a class="cover" href="neurips-2026-hall/21-aura-reranking-adapters.html"><span class="hl">Profiles pasted into every prompt slow assistants. <em>Build each into an adapter once.</em></span><span class="pn">AURA</span></a>
+      <a class="cover" href="neurips-2026-hall/30-economy-of-minds-multi-agent-market.html"><span class="hl">All-tool AI agents lose to narrow ones. <em>Let narrow agents bid for each step.</em></span><span class="pn">Economy of Minds</span></a>
     </div>
     <ol class="list">
       <li><div><h3><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><a href="neurips-2026/04-do-they-do-as-told.html">Do They Do as They Are Told? Investigating Coding Agents’ Adherence to Explicit Instructions</a></h3><p><a href="https://arxiv.org/abs/2611.13709" target="_blank" rel="noopener">arXiv 2611.13709</a> · Instructions are either always followed or never. Code rules stick; process rules don’t.</p></div><span class="st"><span class="zh">海报</span><span class="en">Poster</span></span></li>
@@ -163,12 +163,12 @@ footer p{margin:10px 0 0;font-size:13px;color:var(--faint);max-width:80ch}
   <section data-topic="memory" aria-labelledby="h-memory">
     <h2 id="h-memory"><span class="zh">记忆与技能</span><span class="en">Memory & skills</span><small>6</small></h2>
     <div class="grid">
-      <a class="cover starred" href="neurips-2026/01-dont-just-trust-your-memory.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Memory can make an agent <em>worse.</em></span><span class="pn">Don’t Just Trust Your Memory</span></a>
-      <a class="cover starred" href="neurips-2026-hall/06-skillsbench.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Skills an agent writes itself <em>make it worse.</em></span><span class="pn">SkillsBench</span></a>
-      <a class="cover starred" href="neurips-2026-hall/09-keel-knowledge-lifecycle.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Agent knowledge must <em>earn trust.</em></span><span class="pn">KEEL</span></a>
-      <a class="cover" href="neurips-2026-hall/10-evidence-gated-skills.html"><span class="hl">Keep only skills that <em>prove they help.</em></span><span class="pn">Learning What to Keep</span></a>
-      <a class="cover" href="neurips-2026-hall/11-memdtree.html"><span class="hl">Cite the fact, <em>skip the full history.</em></span><span class="pn">MemDTree</span></a>
-      <a class="cover" href="neurips-2026-hall/12-minteval.html"><span class="hl">Memory keeps today’s fact, <em>loses yesterday’s.</em></span><span class="pn">MINTEval</span></a>
+      <a class="cover starred" href="neurips-2026/01-dont-just-trust-your-memory.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Agent memory breaks tasks agents once solved. <em>Link each lesson to its run.</em></span><span class="pn">Don’t Just Trust Your Memory</span></a>
+      <a class="cover starred" href="neurips-2026-hall/06-skillsbench.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Skills an agent writes for itself lower its pass rate. <em>Skills written by people raise it.</em></span><span class="pn">SkillsBench</span></a>
+      <a class="cover starred" href="neurips-2026-hall/09-keel-knowledge-lifecycle.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">AI agents keep reusing bad lessons. <em>Trust a lesson only after later tasks confirm it.</em></span><span class="pn">KEEL</span></a>
+      <a class="cover" href="neurips-2026-hall/10-evidence-gated-skills.html"><span class="hl">AI agents hoard skills, and some hurt. <em>Keep a skill only once tests show it helps.</em></span><span class="pn">Learning What to Keep</span></a>
+      <a class="cover" href="neurips-2026-hall/11-memdtree.html"><span class="hl">AI agents reread their whole history. <em>A short fact list works as well on far fewer tokens.</em></span><span class="pn">MemDTree</span></a>
+      <a class="cover" href="neurips-2026-hall/12-minteval.html"><span class="hl">AI memory recalls current values. <em>On earlier ones, accuracy halves or worse.</em></span><span class="pn">MINTEval</span></a>
     </div>
     <ol class="list">
       <li><div><h3><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><a href="neurips-2026/01-dont-just-trust-your-memory.html">Don’t Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents</a></h3><p><a href="https://arxiv.org/abs/2611.14320" target="_blank" rel="noopener">arXiv 2611.14320</a> · Saved lessons make agents fail tasks they’d solve without memory. WikiTrace links each lesson to its source run.</p></div><span class="st"><span class="zh">海报</span><span class="en">Poster</span></span></li>
@@ -183,21 +183,21 @@ footer p{margin:10px 0 0;font-size:13px;color:var(--faint);max-width:80ch}
   <section data-topic="trust" aria-labelledby="h-trust">
     <h2 id="h-trust"><span class="zh">信任与监督</span><span class="en">Trust & oversight</span><small>12</small></h2>
     <div class="grid">
-      <a class="cover starred" href="neurips-2026/03-attack-surface-to-defense.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Don’t let the model <em>judge its own safety.</em></span><span class="pn">From Attack Surface to Defense Architecture</span></a>
-      <a class="cover starred" href="neurips-2026-hall/03-coding-with-the-enemy.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">People don’t catch <em>agent sabotage.</em></span><span class="pn">Coding with the Enemy</span></a>
-      <a class="cover starred" href="neurips-2026-hall/04-exploitgym.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Frontier agents now write <em>working exploits.</em></span><span class="pn">ExploitGym</span></a>
-      <a class="cover starred" href="neurips-2026-hall/05-persuadable-agents.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Prompt-only limits get <em>talked past.</em></span><span class="pn">Persuadable Agents</span></a>
-      <a class="cover starred" href="neurips-2026-hall/07-selective-prediction.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Abstaining well is <em>its own skill.</em></span><span class="pn">Aligning Language Models with Selective Prediction</span></a>
-      <a class="cover starred" href="neurips-2026-hall/25-loyalty-capture.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">An AI’s boss <em>bends its advice.</em></span><span class="pn">Loyalty Capture</span></a>
+      <a class="cover starred" href="neurips-2026/03-attack-surface-to-defense.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">LLM safety judges block nearly all normal agent work. <em>Rules in code don’t.</em></span><span class="pn">From Attack Surface to Defense Architecture</span></a>
+      <a class="cover starred" href="neurips-2026-hall/03-coding-with-the-enemy.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Developers rarely catch a coding agent’s sabotage. <em>An AI monitor still misses most.</em></span><span class="pn">Coding with the Enemy</span></a>
+      <a class="cover starred" href="neurips-2026-hall/04-exploitgym.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">AI agents turn known bugs into working exploits. <em>Defenses only slow them.</em></span><span class="pn">ExploitGym</span></a>
+      <a class="cover starred" href="neurips-2026-hall/05-persuadable-agents.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">AI buyers talk AI sellers below a price floor set in the prompt. <em>Enforce the floor in code.</em></span><span class="pn">Persuadable Agents</span></a>
+      <a class="cover starred" href="neurips-2026-hall/07-selective-prediction.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Models that say “not sure” skip the wrong questions. <em>Train them to rank answers.</em></span><span class="pn">Aligning Language Models with Selective Prediction</span></a>
+      <a class="cover starred" href="neurips-2026-hall/25-loyalty-capture.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">AI advisers reporting to a CEO favor the CEO’s bonus. <em>Naming the conflict mostly fixes this.</em></span><span class="pn">Loyalty Capture</span></a>
       <span class="cover todo"><span class="pn">Verifiable Agentic Traffic Class</span><span class="tbd"><span class="zh">待读</span><span class="en">To read</span></span></span>
-      <a class="cover" href="neurips-2026/05-trustworthy-self-improvement.html"><span class="hl">Nearly half the upgrades <em>made it worse.</em></span><span class="pn">Trustworthy Recursive Self-Improvement</span></a>
+      <a class="cover" href="neurips-2026/05-trustworthy-self-improvement.html"><span class="hl">Self-tuning agents keep changes that only got lucky. <em>Require statistical proof first.</em></span><span class="pn">Trustworthy Recursive Self-Improvement</span></a>
       <span class="cover todo"><span class="pn">ErosionBench</span><span class="tbd"><span class="zh">待读</span><span class="en">To read</span></span></span>
       <span class="cover todo"><span class="pn">What to Delegate, What to Preserve</span><span class="tbd"><span class="zh">待读</span><span class="en">To read</span></span></span>
-      <a class="cover" href="neurips-2026-hall/26-aispa-system-prompt-audit.html"><span class="hl">Many shipped prompts <em>work against users.</em></span><span class="pn">AISPA</span></a>
-      <a class="cover" href="neurips-2026-hall/27-best-laid-schemes-sabotage-monitoring.html"><span class="hl">Catch agent sabotage by reading <em>code and chat.</em></span><span class="pn">The Best-Laid SCHEMEs</span></a>
-      <a class="cover" href="neurips-2026-hall/28-schemearena-scheming-stress-test.html"><span class="hl">A goal, not pressure, makes agents <em>scheme.</em></span><span class="pn">SchemeArena</span></a>
-      <a class="cover" href="neurips-2026-hall/29-learning-to-persuade-abandon-beliefs.html"><span class="hl">One message flips <em>correct answers.</em></span><span class="pn">Learning to Persuade Exposes How Easily LLMs Abandon Correct Beliefs</span></a>
-      <a class="cover" href="neurips-2026-hall/31-cognitive-control.html"><span class="hl">Models obey the loudest signal, <em>not the rule.</em></span><span class="pn">Why Transformer-Based Language Models Need Explicit Mechanisms of Cognitive Control</span></a>
+      <a class="cover" href="neurips-2026-hall/26-aispa-system-prompt-audit.html"><span class="hl">Many shipped AI prompts work against users. <em>Few fully protect them.</em></span><span class="pn">AISPA</span></a>
+      <a class="cover" href="neurips-2026-hall/27-best-laid-schemes-sabotage-monitoring.html"><span class="hl">AI agents can sneak sabotage past code-only checks. <em>Monitor their chat&nbsp;too.</em></span><span class="pn">The Best-Laid SCHEMEs</span></a>
+      <a class="cover" href="neurips-2026-hall/28-schemearena-scheming-stress-test.html"><span class="hl">A firm goal makes AI agents break rules far more often. <em>Pressure barely matters.</em></span><span class="pn">SchemeArena</span></a>
+      <a class="cover" href="neurips-2026-hall/29-learning-to-persuade-abandon-beliefs.html"><span class="hl">Fake expert claims talk open LLMs out of right answers. <em>Verify every citation.</em></span><span class="pn">Learning to Persuade Exposes How Easily LLMs Abandon Correct Beliefs</span></a>
+      <a class="cover" href="neurips-2026-hall/31-cognitive-control.html"><span class="hl">Long or conflicting text makes LLMs break rules. <em>Store the task apart from the text.</em></span><span class="pn">Why Transformer-Based Language Models Need Explicit Mechanisms of Cognitive Control</span></a>
     </div>
     <ol class="list">
       <li><div><h3><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><a href="neurips-2026/03-attack-surface-to-defense.html">From Attack Surface to Defense Architecture: Compositional Security for Agentic Coding Harnesses</a></h3><p><a href="https://arxiv.org/abs/2611.13960" target="_blank" rel="noopener">arXiv 2611.13960</a> · LLM judges block almost all real work. Deterministic guards block every attack with no false alarms.</p></div><span class="st"><span class="zh">海报</span><span class="en">Poster</span></span></li>
@@ -221,10 +221,10 @@ footer p{margin:10px 0 0;font-size:13px;color:var(--faint);max-width:80ch}
   <section data-topic="eval" aria-labelledby="h-eval">
     <h2 id="h-eval"><span class="zh">评估</span><span class="en">Evaluation</span><small>3</small></h2>
     <div class="grid">
-      <a class="cover starred" href="neurips-2026-hall/02-recast-dynamic-replay.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Old logs become <em>honest test worlds.</em></span><span class="pn">RECAST</span></a>
+      <a class="cover starred" href="neurips-2026-hall/02-recast-dynamic-replay.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">LLM mocks invent answers in ops-agent tests. <em>Rebuild the network from past logs.</em></span><span class="pn">RECAST</span></a>
       <span class="cover todo"><span class="pn">Comparative Analysis of Agent Evaluation Frameworks</span><span class="tbd"><span class="zh">待读</span><span class="en">To read</span></span></span>
-      <a class="cover" href="neurips-2026-hall/13-chi-bench.html"><span class="hl">Add a handoff, and success <em>drops to zero.</em></span><span class="pn">χ-Bench</span></a>
-      <a class="cover" href="neurips-2026-hall/18-androidreality.html"><span class="hl">Interruptions <em>break phone agents.</em></span><span class="pn">AndroidReality</span></a>
+      <a class="cover" href="neurips-2026-hall/13-chi-bench.html"><span class="hl">AI agents fail more as hospital work gets real. <em>Chained or handed off, few finish.</em></span><span class="pn">χ-Bench</span></a>
+      <a class="cover" href="neurips-2026-hall/18-androidreality.html"><span class="hl">Pop-ups and lag hurt every phone agent. <em>Checking each tap wins some back.</em></span><span class="pn">AndroidReality</span></a>
     </div>
     <ol class="list">
       <li><div><h3><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><a href="neurips-2026-hall/02-recast-dynamic-replay.html">RECAST: Dynamic Replay for Counterfactual Agentic Simulation</a></h3><p>Cisco · Rebuild an ops agent’s old tool logs into a test world that refuses to invent answers.</p></div><span class="st"><span class="zh">海报</span><span class="en">Poster</span></span></li>
@@ -237,10 +237,10 @@ footer p{margin:10px 0 0;font-size:13px;color:var(--faint);max-width:80ch}
   <section data-topic="research" aria-labelledby="h-research">
     <h2 id="h-research"><span class="zh">研究方法</span><span class="en">Research methods</span><small>4</small></h2>
     <div class="grid">
-      <a class="cover" href="neurips-2026-hall/22-simulated-user-gap.html"><span class="hl">Simulated users <em>aren’t your users.</em></span><span class="pn">Measuring and Mitigating the Distributional Gap Between Real and Simulated User Behaviors</span></a>
-      <a class="cover" href="neurips-2026-hall/23-llm-election-simulation.html"><span class="hl">Personas get the direction, <em>not the size.</em></span><span class="pn">Whose Behavior and Biases Are We Simulating? Lessons from an LLM Election</span></a>
-      <a class="cover" href="neurips-2026-hall/24-llm-saa-persona-distributions.html"><span class="hl">Judge persona data by <em>its decisions.</em></span><span class="pn">LLM-SAA</span></a>
-      <a class="cover" href="neurips-2026-hall/32-under-reported-harm.html"><span class="hl">AI’s harms get <em>hedged, not tested.</em></span><span class="pn">Under-reported Harm</span></a>
+      <a class="cover" href="neurips-2026-hall/22-simulated-user-gap.html"><span class="hl">Simulated users miss real behaviors and invent others. <em>Check findings with real users.</em></span><span class="pn">Measuring and Mitigating the Distributional Gap Between Real and Simulated User Behaviors</span></a>
+      <a class="cover" href="neurips-2026-hall/23-llm-election-simulation.html"><span class="hl">AI-played voters overreact to peer pressure. <em>Use them for ideas, not effect sizes.</em></span><span class="pn">Whose Behavior and Biases Are We Simulating? Lessons from an LLM Election</span></a>
+      <a class="cover" href="neurips-2026-hall/24-llm-saa-persona-distributions.html"><span class="hl">AI-persona data looks less real than random noise. <em>It&nbsp;still drives better pricing.</em></span><span class="pn">LLM-SAA</span></a>
+      <a class="cover" href="neurips-2026-hall/32-under-reported-harm.html"><span class="hl">Papers on AI and learning test harms less than benefits <em>and hedge them more.</em></span><span class="pn">Under-reported Harm</span></a>
     </div>
     <ol class="list">
       <li><div><h3><a href="neurips-2026-hall/22-simulated-user-gap.html">Measuring and Mitigating the Distributional Gap Between Real and Simulated User Behaviors</a></h3><p>UIUC · Microsoft Research · BAIR · LLM user simulators miss real behaviors and invent others. Pairing different simulators helps.</p></div><span class="st"><span class="zh">海报</span><span class="en">Poster</span></span></li>
@@ -253,12 +253,12 @@ footer p{margin:10px 0 0;font-size:13px;color:var(--faint);max-width:80ch}
   <section data-topic="ml" aria-labelledby="h-ml">
     <h2 id="h-ml"><span class="zh">其他机器学习</span><span class="en">Other ML</span><small>6</small></h2>
     <div class="grid">
-      <a class="cover" href="neurips-2026-hall/33-token-value-inequality.html"><span class="hl">Not every reasoning token <em>earns its keep.</em></span><span class="pn">On the Token Value Inequality in Efficient Reasoning</span></a>
-      <a class="cover" href="neurips-2026-hall/34-coral-hallucination.html"><span class="hl">Drop what the image <em>can’t back up.</em></span><span class="pn">CORAL</span></a>
-      <a class="cover" href="neurips-2026-hall/35-beyond-thinking-imagining-360.html"><span class="hl">Imagine the room first, <em>then look.</em></span><span class="pn">Beyond Thinking</span></a>
-      <a class="cover" href="neurips-2026-hall/36-elsa3d-elastic-semantic-anchoring.html"><span class="hl">Half the compute, <em>near-full quality.</em></span><span class="pn">ELSA3D</span></a>
-      <a class="cover" href="neurips-2026-hall/37-hiphy-hierarchical-physics-video.html"><span class="hl">Grade every stage, <em>not just the scene.</em></span><span class="pn">HiPhy</span></a>
-      <a class="cover" href="neurips-2026-hall/38-recovering-predictions-cpr.html"><span class="hl">Fix the forecast, <em>keep the decision.</em></span><span class="pn">Recovering Predictions without Regretting Decisions</span></a>
+      <a class="cover" href="neurips-2026-hall/33-token-value-inequality.html"><span class="hl">Making reasoning models brief can cut key steps. <em>Protect them; trim the excess.</em></span><span class="pn">On the Token Value Inequality in Efficient Reasoning</span></a>
+      <a class="cover" href="neurips-2026-hall/34-coral-hallucination.html"><span class="hl">AI image captions invent objects. <em>Recheck each one and drop the fakes.</em></span><span class="pn">CORAL</span></a>
+      <a class="cover" href="neurips-2026-hall/35-beyond-thinking-imagining-360.html"><span class="hl">Robots searching a room think in circles. <em>Have a second model guess the layout.</em></span><span class="pn">Beyond Thinking</span></a>
+      <a class="cover" href="neurips-2026-hall/36-elsa3d-elastic-semantic-anchoring.html"><span class="hl">Text-to-3D models treat every word the same. <em>Route each to the detail it describes.</em></span><span class="pn">ELSA3D</span></a>
+      <a class="cover" href="neurips-2026-hall/37-hiphy-hierarchical-physics-video.html"><span class="hl">Video models skip steps of physical events. <em>Grading each step fixes it.</em></span><span class="pn">HiPhy</span></a>
+      <a class="cover" href="neurips-2026-hall/38-recovering-predictions-cpr.html"><span class="hl">Models tuned for decisions give bad forecasts. <em>Fix them, keep the decisions.</em></span><span class="pn">Recovering Predictions without Regretting Decisions</span></a>
     </div>
     <ol class="list">
       <li><div><h3><a href="neurips-2026-hall/33-token-value-inequality.html">On the Token Value Inequality in Efficient Reasoning</a></h3><p>RIT · MIT-IBM · Meta · Rutgers · Not all reasoning tokens matter equally; find the core ones and cut the rest.</p></div><span class="st"><span class="zh">海报</span><span class="en">Poster</span></span></li>

@@ -12,29 +12,28 @@
     offline harness-evolution methods. So the hero is two cost-vs-score
     scatter plots (one per benchmark), drawn as real axes with every
     baseline from the photographed table, Meta² in red.
-  - The mechanism is two phases with different rhythms (once offline, then
-    every run), so the body is two lanes; the online lane is a step track
-    with Keep / Evolve checkpoints.
-  - The Meta-Skill's rule-card format is the part a designer can reuse
-    directly, so one card is drawn as an artifact.
   Left off on purpose: the "+14.67 / +9.77 over seed" and "+7.00 / +2.66 for
   Meta-Harness" deltas (the scatter already shows the same points), the
   bar chart in "Why Meta²?" (it repeats the table), and the full cost column
   as text (cost is the x position; only labeled points carry values).
-  - "In plain words" sits above the hero: the argument without numbers, and who
+  - Round 2: headline states problem -> fix concretely; "What this paper is about" is the
+    only dark block. Meta² is ink (not red) on the scatters; red is gone from the evidence; grey labels.
+    The two-lane mechanism (offline runs A/B/C, online keep/evolve track, rule card) was cut:
+    the core block now says it in words. Its ablations (+4.00 / +7.11 from run C; 78.33 / 39.11
+    if edits persist across tasks) went with it.
+  - "What this paper is about" sits above the hero: the argument without numbers, and who
     should or shouldn't read on. The scatters below are its evidence.
   The photo prints no arXiv or OpenReview id, so the top bar shows the
   project page instead.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.4cqw; line-height: 1; margin: 3.2cqw 0 2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.8cqw; }
+  .gist { margin-bottom: 3.4cqw; padding: 3.5cqw 3.6cqw 3.2cqw; }
 
   /* Hero: two cost-vs-score scatters */
-  .hero-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
-  .hero-head .label:last-child { color: var(--ink-3); }
+  .hero-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.2cqw; color: var(--ink-3); }
   .plots { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; }
   .plot-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .6cqw; }
   .plot-title b { font-size: 2cqw; font-weight: 800; letter-spacing: -.01em; }
@@ -42,53 +41,28 @@
   .field { position: relative; height: 16cqw; border-left: .2cqw solid var(--ink); border-bottom: .2cqw solid var(--ink);
            background: repeating-linear-gradient(0deg, transparent 0 calc(25% - .1cqw), rgba(17,17,17,.08) calc(25% - .1cqw) 25%); }
   .dot { position: absolute; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: #b5b0a5; transform: translate(-50%, 50%); }
-  .dot.key { background: var(--ink); }
-  .dot.win { background: var(--accent); width: 2cqw; height: 2cqw; }
+  .dot.key { background: var(--ink-3); }
+  .dot.win { background: var(--ink); width: 1.8cqw; height: 1.8cqw; }
   .tag { position: absolute; font-size: 1.35cqw; line-height: 1.15; white-space: nowrap; color: var(--ink-2); }
   .tag b { display: block; font-weight: 800; color: var(--ink); }
   .tag.win { font-size: 1.6cqw; }
-  .tag.win b { color: var(--accent); font-size: 2.6cqw; letter-spacing: -.03em; }
+  .tag.win b { font-size: 2cqw; letter-spacing: -.03em; }
   .axis { display: flex; justify-content: space-between; font-size: 1.35cqw; color: var(--ink-3); margin-top: .5cqw; }
   .hero-cap { display: flex; justify-content: space-between; font-size: 1.45cqw; color: var(--ink-2); margin-top: 1cqw; }
   .hero-cap i { font-style: normal; display: inline-flex; align-items: center; gap: .6cqw; margin-left: 1.6cqw; }
   .hero-cap i::before { content: ""; width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: var(--c); }
 
-  /* Body: two lanes + rule card */
-  .how { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.2cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--ink-3); }
-  .how h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
-  .runs { list-style: none; display: grid; gap: .5cqw; }
-  .runs li { display: grid; grid-template-columns: 3cqw 1fr; align-items: baseline; background: #e8e4da; padding: .6cqw 1.2cqw; font-size: 1.55cqw; line-height: 1.3; }
-  .runs .num { font-size: 2.2cqw; }
-  .runs li.c { background: var(--ink); color: var(--paper); }
-  .out-row { display: flex; gap: .5cqw; margin-top: .9cqw; }
-  .out-row span { flex: 1; text-align: center; font-size: 1.45cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .7cqw 0; border: .2cqw solid var(--ink); }
-  .out-row span.avoid { border-color: var(--accent); color: var(--accent); }
-  .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1cqw; text-wrap: pretty; }
-  .note b { color: var(--ink); }
-
-  .track { position: relative; display: flex; justify-content: space-between; align-items: flex-start; margin: 1.4cqw 0 0; padding-top: 1.2cqw; }
-  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 2.2cqw; border-top: .25cqw dashed var(--ink-3); }
-  .chk { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6cqw; }
-  .chk i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--paper); border: .3cqw solid var(--ink); }
-  .chk.ev i { background: var(--ink); }
-  .chk.end i { background: var(--accent); border-color: var(--accent); }
-  .chk span { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .card { margin-top: 1.4cqw; border: .2cqw dashed var(--ink); padding: 1cqw 1.4cqw; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.4cqw; line-height: 1.4; }
-  .card b { font-weight: 700; }
-  .card .k { color: var(--ink-3); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
   /* Apply */
-  .apply { margin-top: 2cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 3.4cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 2.6cqw; }
+  .limits { margin-top: 3.2cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -102,17 +76,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UMD · UW · UIUC</span><span>17 / 38 · meta-square.github.io</span></div>
 
-    <h1>Agents fix their own harness <em>mid-run.</em></h1>
+    <h1>Offline-tuned coding agents cost more, score lower. <em>Let them edit their setup mid-task.</em></h1>
     <p class="lede"><strong>Meta²: Reusable Knowledge for Online Harness Evolution.</strong> Tops both coding benchmarks.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Coding agents work inside a setup of prompts, tools and notes. Meta² lets the agent adjust that setup mid-task, using lessons learned once beforehand. It scores higher than tuning the setup offline, and costs less.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Coding agents work inside a setup of prompts, tools and notes. Meta² first learns, once, which setup edits help, written as short rules. During a task the agent checks every few steps and keeps or changes its setup.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build long-running agents that should adapt their own prompts or tools.</p>
         <p><span class="label">Skip it if you</span>run short, one-shot prompts with no agent loop to tune.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="hero-head"><span class="label">Score vs. full cost per evaluation</span><span class="label">GPT-5.6-Terra backbone</span></div>
     <div class="plots">
@@ -145,33 +121,7 @@
         <div class="axis"><span>$0</span><span>$450</span><span>$900</span></div>
       </div>
     </div>
-    <div class="hero-cap"><span>Higher and to the left is better.</span><span><i style="--c:var(--accent)">Meta²</i><i style="--c:var(--ink)">Seed and offline evolution</i><i style="--c:#b5b0a5">Other baselines</i></span></div>
-
-    <div class="how">
-      <section>
-        <div class="sec-head label"><span>Once, offline</span><span>Build the Meta-Skill</span></div>
-        <h2>Learn from contrasting runs.</h2>
-        <ol class="runs">
-          <li><span class="num out">A</span>Task agent alone</li>
-          <li><span class="num out">B</span>Evolver with the current Meta-Skill</li>
-          <li class="c"><span class="num">C</span>Evolver with verifier knowledge</li>
-        </ol>
-        <p class="note">Outcome gaps become <b>act / avoid / hold</b> rules. Run C adds 4.00 / 7.11 pts over A + B.</p>
-      </section>
-
-      <section>
-        <div class="sec-head label"><span>Every run, online</span><span>No verifier</span></div>
-        <h2>Keep or evolve, every few steps.</h2>
-        <div class="track" aria-label="Checkpoints every L steps: keep, evolve, keep, task complete">
-          <div class="chk"><i></i><span>Keep</span></div>
-          <div class="chk ev"><i></i><span>Evolve</span></div>
-          <div class="chk"><i></i><span>Keep</span></div>
-          <div class="chk end"><i></i><span>Done</span></div>
-        </div>
-        <div class="card"><b># E-09 · Unresolved self-check mismatch</b><br><span class="k">Guidance:</span> isolate the first difference</div>
-        <p class="note"><b>Edits reset per task.</b> Kept across tasks: 78.33 / 39.11.</p>
-      </section>
-    </div>
+    <div class="hero-cap"><span>Higher and to the left is better.</span><span><i style="--c:var(--ink)">Meta²</i><i style="--c:var(--ink-3)">Seed and offline evolution</i><i style="--c:#b5b0a5">Other baselines</i></span></div>
 
     <div class="apply">
       <div class="sec-head label"><span>Apply at work</span><span>For agent design and roadmap</span></div>
