@@ -69,3 +69,11 @@
 - The poster files stay in their folders and keep their URLs and their own top-bar numbering. The old set `index.html` pages are meta-refresh stubs to `../`.
 
 **Rejected:** keeping set sections inside the gallery (still two collections, which is what the change removes); renumbering all posters 01–46 (it breaks the numbers printed in each poster's top bar and in old links).
+
+## ★ Most relevant posters (2026-12-15)
+
+**Decided:** a red ★ on 12 covers (and before the title in the List view) marks the papers most relevant to my work: designing enterprise AI agents, and product management. Starred papers come first within their topic, and the hub shelf shows only starred picks.
+
+**Which:** the poster review's Tier 1 (hall 01–07), the two papers its starting set pairs with them (KEEL, Loyalty Capture), and the three finished Agent trust posters that are direct agent-design guidance (memory, defense architecture, instruction-following). Unwritten posters get no star until they're read.
+
+**Why a star, not a separate section:** relevance is a property of a paper, not a place. A section would bring back the split that the single posters page removed.
