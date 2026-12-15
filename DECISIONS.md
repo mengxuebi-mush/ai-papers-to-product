@@ -43,3 +43,16 @@
 - *JetBrains Mono headings*: closest to the hub, but wide; long paper titles wrap early.
 - *Space Grotesk headings*: easiest to read, but the least digital.
 - *Mono body text*: matches the hub, but long English paragraphs read slower.
+
+## Consolidated poster gallery and a second set (2026-12-15)
+
+- **A second set, `posters/neurips-2026-hall/`** ("From the poster hall"): 38 papers photographed in the NeurIPS 2026 poster sessions, one poster each, ranked by relevance to enterprise agent design. It follows the set rules above: its own folder, its own `poster.css` copy, a reading list, and a card on the hub.
+- **`posters/index.html` is the gallery of all sets**, linked as *All posters* beside the hub's Paper posters heading. It uses the hub's look and shows each poster as the hub's paper cover (headline only), grouped by set, with filter chips for set and topic. Unwritten posters stay as dashed placeholders, like the hub's spines.
+- **The hub shelf holds four covers per set.** A larger set shows its top four and a dashed `+N more` tile linking to the set's list.
+- **After NeurIPS (Dec 9–13):** tracks are back above posters, and the agenda card moved from *Upcoming events* to *Past events* with an `ended` tag (no blinking dot). An event moves there once it ends.
+- Poster-hall posters were read from the authors' posters, not the papers. The set's list, README and gallery say so: check the paper before citing a number.
+
+**Rejected**
+- *One merged folder for both sets*: both number from 01, so merging would renumber the published posters and break their links.
+- *Live iframe thumbnails in the gallery*: true previews, but 40+ full pages loading at once, and unreadable at card size anyway.
+- *Every poster-hall cover on the hub*: 38 covers made the hub a gallery; the gallery page does that job.

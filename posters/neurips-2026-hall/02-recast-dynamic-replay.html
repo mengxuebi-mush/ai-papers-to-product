@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · RECAST</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - What matters most for the reader is how RECAST answers: every response
+    carries one of four evidence types, and the weakest one is a refusal.
+    That is a ladder from strongest to no evidence, so the hero is four
+    descending rows, each with a real question from the poster's BGP-switch
+    example. The refusal row is red: it's the behavior an LLM mock lacks.
+  - The evidence it's trustworthy is a face-off against an LLM mock on three
+    metrics (RECAST column filled black).
+  - The payoff is a training curve where the raw log collapses and the
+    rebuilt world climbs: drawn as a two-line slope next to the face-off.
+  Left off: GEPA prompt-optimization results (secondary use), the privacy
+  and new-incident tables (bonus section), the "0 of 46" LLM-mock figure
+  (base unclear), the raw-log end value (read off a chart, no label), and
+  the 86.6% looser-replay variant. Curve shapes are schematic; only the
+  labeled endpoints are the paper's numbers.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.6cqw 0 1.5cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.6cqw; }
+
+  /* Hero: the evidence ladder */
+  .ladder-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1cqw; }
+  .ladder-head span:last-child { color: var(--ink-3); }
+  .rung { display: grid; grid-template-columns: 17cqw 1fr auto; column-gap: 2cqw; align-items: center; padding: .7cqw 0; border-top: .12cqw solid var(--rule); }
+  .rung:last-of-type { border-bottom: .35cqw solid var(--accent); }
+  .tag { font-size: 1.6cqw; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .55cqw 1cqw; text-align: center; }
+  .r1 .tag { background: var(--ink); color: var(--paper); }
+  .r2 .tag { background: #6f6b63; color: var(--paper); }
+  .r3 .tag { border: .22cqw solid var(--ink); }
+  .r4 .tag { background: var(--accent); color: var(--paper); }
+  .rule { font-size: 1.55cqw; line-height: 1.3; color: var(--ink-2); }
+  .rule b { display: block; font-size: 1.85cqw; font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.15; margin-bottom: .2cqw; }
+  .ans { font-size: 3.2cqw; font-weight: 800; letter-spacing: -.03em; text-align: right; min-width: 15cqw; }
+  .r3 .ans { color: var(--ink-3); }
+  .r4 .ans { color: var(--accent); }
+  .mock { font-size: 1.55cqw; color: var(--ink-2); margin-top: 1cqw; }
+  .mock b { color: var(--accent); }
+
+  /* Body: face-off | training */
+  .body { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.2cqw; }
+  .body section { display: flex; flex-direction: column; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--accent); }
+  .body h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
+
+  .face { display: grid; grid-template-columns: 1fr 10.5cqw 10.5cqw; }
+  .face .h { white-space: nowrap; }
+  .face > div { padding: .8cqw 1cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: baseline; }
+  .face .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: .2cqw solid var(--ink); }
+  .face .h.win { color: var(--paper); }
+  .face .m { font-size: 1.55cqw; line-height: 1.25; padding-left: 0; }
+  .face .win { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .face .num { font-size: 3cqw; }
+  .face .num small { font-size: 1.7cqw; }
+  .face .lose .num { color: var(--accent); }
+
+  .curve svg { width: 100%; height: 9cqw; display: block; }
+  .curve .ends { display: flex; justify-content: space-between; align-items: baseline; margin-top: .6cqw; }
+  .curve .ends .num { font-size: 3.6cqw; }
+  .curve .ends span { font-size: 1.5cqw; color: var(--ink-2); }
+  .curve .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: .9cqw; }
+  .curve .note b { color: var(--accent); }
+
+  /* Apply */
+  .apply { margin-top: 2.2cqw; }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
+  .apply .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cisco</span><span>02 / 38 · CLEA Workshop</span></div>
+
+    <h1>Old logs become <em>honest test worlds.</em></h1>
+    <p class="lede"><strong>RECAST: Dynamic Replay for Counterfactual Agentic Simulation.</strong> Turns an agent’s tool-call log into a runnable world. 95.6% of logs become usable (hand-built simulator: 11.4%).</p>
+
+    <div class="ladder-head label"><span>Every answer carries its evidence</span><span>A switch with two BGP peers</span></div>
+    <div class="rung r1"><span class="tag">Recorded</span><p class="rule"><b>“Is port p1 up?”</b>In the log: replay it.</p><span class="ans">up</span></div>
+    <div class="rung r2"><span class="tag">Entailed</span><p class="rule"><b>“Next hop for 203.0.113.0/24?”</b>Forced by a rule: local_pref 200 beats 100.</p><span class="ans">.11</span></div>
+    <div class="rung r3"><span class="tag">Possible</span><p class="rule"><b>“Both peers at local_pref 100?”</b>A tie the rules can’t break.</p><span class="ans">unknown</span></div>
+    <div class="rung r4"><span class="tag">Unavailable</span><p class="rule"><b>“What is the fabric name?”</b>Never observed: no evidence.</p><span class="ans">refused</span></div>
+    <p class="mock">An LLM mock answers all of these, <b>including a made-up fabric name.</b></p>
+
+    <div class="body">
+      <section>
+        <div class="sec-head label"><span>Trust the rebuilt world?</span><span>2,103 environments</span></div>
+        <div class="face">
+          <div class="h">Test</div><div class="h win">RECAST</div><div class="h">LLM mock</div>
+          <div class="m">Hidden responses re-derived</div><div class="win"><span class="num">96.3<small>%</small></span></div><div class="lose"><span class="num">0</span></div>
+          <div class="m">Fields with no evidence</div><div class="win"><span class="num">0<small>%</small></span></div><div class="lose"><span class="num">8<small>%</small></span></div>
+          <div class="m">Time per answer</div><div class="win"><span class="num">4.8<small>ms</small></span></div><div class="lose"><span class="num">6.8<small>s</small></span></div>
+        </div>
+      </section>
+
+      <section class="curve">
+        <div class="sec-head label"><span>Train inside it (RL)</span><span>Held-out task pass</span></div>
+        <svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-label="Pass rate rises from 71.8 to 89.8 in the RECAST world; training on the raw log collapses">
+          <line x1="0" y1="30" x2="200" y2="30" stroke="rgba(17,17,17,.25)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+          <polyline points="0,30 40,20 85,10 160,10 200,10" fill="none" stroke="#111" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <polyline points="0,30 40,28 85,24 160,68 200,72" fill="none" stroke="#e0301e" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="ends"><span>before 71.8</span><span class="num">89.8</span></div>
+        <p class="note">Rebuilt world <b>+18.0 pts.</b> The raw log (red) collapses: only 9.3% of new calls match it.</p>
+      </section>
+    </div>
+
+    <section class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For ops and SOC agents</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Label answers by evidence.</h3><p>Seen, derived, unknown or refused, beside each claim.</p></li>
+        <li><span class="num">02</span><h3>Design the refusal state.</h3><p>“Not in the data” should read as an answer, not an error.</p></li>
+        <li><span class="num">03</span><h3>Test on past incidents.</h3><p>Turn resolved-incident logs into regression tests.</p></li>
+        <li><span class="num">04</span><h3>Track invented fields.</h3><p>Make “answers with no evidence” a launch metric.</p></li>
+      </ol>
+    </section>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>One domain.</b><p>Network ops, one deployed agent’s logs.</p></li>
+        <li><b><span class="num out">02</span>No dynamics.</b><p>Protocol convergence calls are refused.</p></li>
+        <li><b><span class="num out">03</span>Needs rules.</b><p>Few rules means it falls back to plain replay.</p></li>
+        <li><b><span class="num out">04</span>Judge-dependent.</b><p>Production RL gain: +8.2, +4.9 or +1.4 by judge.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>At the poster</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Who writes the rules?</h3><p>Expert hours per new domain?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Do operators see the labels?</h3><p>Or are they used only for scoring?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Would SOC logs work?</h3><p>Security investigations instead of network ops?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

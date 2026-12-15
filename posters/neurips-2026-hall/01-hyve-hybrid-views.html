@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · HYVE</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The essence is "the model sees a view, the system keeps the data". The
+    poster's own motivating example makes that visible: GPT-4.1 alone draws
+    a 778-point chart with 40–120 points; with HYVE all 778 come back. So the
+    hero is a before/after pair of charts, the "before" in red.
+  - The mechanism is a pipeline with a store underneath: drawn as a flow row
+    sitting on a dark "session datastore" bar.
+  - The ablation is "only the full system passes both tests": a scorecard,
+    full HYVE row in black, failing cells in red.
+  - Apply actions are framed for an assistant that reads search results.
+  Left off: the full results table (12 benchmarks × 3 models × 3 metrics is
+  a handout, and its rows are hard to align in the photo). Token cost of the
+  "no postprocessing" ablation and its latency aren't printed, shown as "—".
+  The sparklines are schematic, not the paper's data.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.2cqw; margin: 2.6cqw 0 1.5cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.4cqw; }
+
+  /* Hero: two charts, same request */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; column-gap: .6cqw; }
+  .panel { padding: 1.5cqw 2.2cqw 1.6cqw; display: grid; grid-template-columns: auto 1fr; column-gap: 2cqw; align-items: end; }
+  .panel.bad { background: #f6dcd6; }
+  .panel.good { background: var(--ink); color: var(--paper); }
+  .panel .label { grid-column: 1 / -1; margin-bottom: 1cqw; }
+  .panel.bad .label { color: var(--accent); }
+  .panel .num { font-size: 7.4cqw; }
+  .panel.bad .num { color: var(--accent); font-size: 6.2cqw; }
+  .panel svg { width: 100%; height: 6cqw; display: block; }
+  .panel p { grid-column: 1 / -1; font-size: 1.55cqw; line-height: 1.35; margin-top: 1.1cqw; }
+  .panel.bad p { color: var(--ink-2); }
+  .panel.good p { color: rgba(243,240,232,.75); }
+  .strip { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .12cqw solid var(--rule); padding: 1.2cqw 0 1.1cqw; }
+  .strip .num { font-size: 3.6cqw; }
+  .strip .num small { font-size: 2.2cqw; }
+  .strip span:last-child { font-size: 1.55cqw; color: var(--ink-2); text-align: right; }
+
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--accent); }
+
+  /* Pipeline on top of the datastore */
+  .how { margin-top: 2.2cqw; }
+  .flow { display: grid; grid-template-columns: 1fr auto 1.35fr auto 1fr auto 1.2fr; align-items: stretch; column-gap: .9cqw; }
+  .flow .arrow { align-self: center; font-size: 2cqw; color: var(--ink-3); }
+  .step { background: #e8e4da; padding: 1.1cqw 1.3cqw; }
+  .step b { display: block; font-size: 1.85cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; margin-bottom: .4cqw; }
+  .step p { font-size: 1.4cqw; line-height: 1.3; color: var(--ink-2); }
+  .step.back { border: .2cqw solid var(--accent); background: none; }
+  .step.back b { color: var(--accent); }
+  .store { margin-top: .6cqw; background: var(--ink); color: var(--paper); padding: .9cqw 1.3cqw; display: flex; justify-content: space-between; align-items: baseline; }
+  .store b { font-size: 1.7cqw; font-weight: 800; }
+  .store span { font-size: 1.45cqw; color: rgba(243,240,232,.75); }
+
+  /* Ablation scorecard */
+  .abl { margin-top: 2cqw; }
+  .abl h2 { font-size: 2.9cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
+  .card { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+  .card > div { padding: .55cqw 1.3cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: baseline; }
+  .card .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: .2cqw solid var(--ink); }
+  .card .rn { font-size: 1.75cqw; font-weight: 700; letter-spacing: -.01em; }
+  .card .num { font-size: 2.7cqw; }
+  .card .num small { font-size: 1.7cqw; }
+  .card .na { font-size: 2.4cqw; color: var(--ink-3); font-weight: 700; }
+  .card .red .num { color: var(--accent); }
+  .card .win { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .card .note { grid-column: 1 / -1; font-size: 1.4cqw; color: var(--ink-3); border: 0; padding-top: .7cqw; }
+
+  /* Apply */
+  .apply { margin-top: 2cqw; }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
+  .apply .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cisco</span><span>01 / 38 · OpenReview <span style="text-transform:none;letter-spacing:.02em">VqKTNdjUqP</span></span></div>
+
+    <h1>Show the model less. <em>Keep every value.</em></h1>
+    <p class="lede"><strong>HYVE: Hybrid Views for LLM Context Engineering over Machine Data.</strong> The model reads a compact view; exact values are filled in after. 50–90% fewer tokens, same or better quality.</p>
+
+    <div class="hero" role="img" aria-label="Same 778-point chart request: GPT-4.1 alone outputs 40 to 120 points per series; with HYVE all 778 are restored">
+      <div class="panel bad">
+        <span class="label">GPT-4.1 alone · points drawn of 778</span>
+        <span class="num">40–120</span>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,34 8,30 30,26 100,8" fill="none" stroke="#e0301e" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+      <div class="panel good">
+        <span class="label">+ HYVE · restored from the store</span>
+        <span class="num">778</span>
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,32 4,27 7,30 11,24 14,26 18,21 21,25 25,19 28,22 32,17 35,23 39,18 42,20 46,14 49,19 53,15 56,17 60,12 63,16 67,11 70,15 74,10 77,13 81,8 84,12 88,7 91,10 95,5 100,6" fill="none" stroke="#f3f0e8" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+    </div>
+
+    <section class="how">
+      <div class="sec-head label"><span>How it works</span><span>The model reasons over a view</span></div>
+      <div class="flow">
+        <div class="step"><b>Parse</b><p>Find records, infer a schema.</p></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>Two views</b><p>Columns for trends. Rows for entities.</p></div>
+        <span class="arrow">→</span>
+        <div class="step"><b>LLM answers</b><p>Over the short view only.</p></div>
+        <span class="arrow">→</span>
+        <div class="step back"><b>Backfill</b><p>Exact values, or a SQL query.</p></div>
+      </div>
+      <div class="store"><b>Session datastore</b><span>keeps the full payload, queryable</span></div>
+    </section>
+
+    <section class="abl">
+      <div class="sec-head label"><span>Ablation · GPT-4.1 · Bar charts, TOON-QA</span><span>Remove a half, it breaks</span></div>
+      <div class="card">
+        <div class="h">Variant</div><div class="h">Chart match</div><div class="h">Chart tokens</div><div class="h">QA exact</div>
+        <div class="rn win">Full HYVE</div><div class="win"><span class="num">0.99</span></div><div class="win"><span class="num">132.5<small>K</small></span></div><div class="win"><span class="num">0.93</span></div>
+        <div class="rn">No backfill</div><div class="red"><span class="num">0.06</span></div><div><span class="na">—</span></div><div class="red"><span class="num">0.38</span></div>
+        <div class="rn">No truncation</div><div class="red"><span class="num">0.73</span></div><div class="red"><span class="num">928.7<small>K</small></span></div><div><span class="na">—</span></div>
+      </div>
+    </section>
+
+    <section class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For an assistant over search results</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Design the view, not the prompt.</h3><p>Pick which fields become columns, which stay rows.</p></li>
+        <li><span class="num">02</span><h3>Draw charts from data.</h3><p>The model picks the chart; the results supply values.</p></li>
+        <li><span class="num">03</span><h3>Test at real result sizes.</h3><p>Silent truncation only shows up on full-size payloads.</p></li>
+        <li><span class="num">04</span><h3>Show what was backfilled.</h3><p>Mark system-filled values apart from model text.</p></li>
+      </ol>
+    </section>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Judged scores.</b><p>Most quality scores come from LLM judges.</p></li>
+        <li><b><span class="num out">02</span>One model.</b><p>Ablations shown for GPT-4.1 only.</p></li>
+        <li><b><span class="num out">03</span>Savings vary.</b><p>Some benchmarks show almost no token saving.</p></li>
+        <li><b><span class="num out">04</span>Extra call.</b><p>Postprocessing may add one more LLM call.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>At the poster</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Can users see the backfill?</h3><p>Store values versus model-written ones?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Does it work on live data?</h3><p>Streaming results, not one fixed payload?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>When does the view mislead?</h3><p>Failures from a field the view dropped?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

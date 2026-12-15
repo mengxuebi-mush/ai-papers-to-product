@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>34 · CORAL</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The result is a gap that widens as the test gets harder: plain decoding
+    finds fewer real objects on the Random, Popular and Adversarial splits,
+    while CORAL stays high. So the hero is three dumbbell rows on one power
+    scale (Regular red, best prior method hollow, CORAL black), with the
+    false discovery rate as a small column on the right.
+  - The mechanism is a short pipeline (perturb the image two ways, compare,
+    keep what clears a threshold), and the poster's own example is a list of
+    four objects with one hallucinated. So the body is that list beside three
+    steps.
+  Left off: per-model rows of Table 1 (the averages across the three models
+  carry the story), the +/- error bars, VCD and MARINE (only the strongest
+  prior method, AGLA, is drawn), the qualitative examples and all formulas.
+  Numbers are the "Average" columns of Table 1, MSCOCO, 3000 runs.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.5cqw; margin: 2.4cqw 0 1.3cqw; }
+  .lede { max-width: 86%; margin-bottom: 2.8cqw; }
+
+  /* Hero: dumbbells */
+  .db-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
+  .legend { display: flex; gap: 2cqw; font-size: 1.4cqw; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 1.5cqw; height: 1.5cqw; border-radius: 50%; margin-right: .5cqw; vertical-align: -.2cqw; }
+  .k-reg { background: var(--accent); }
+  .k-agla { border: .25cqw solid var(--ink-3); }
+  .k-coral { background: var(--ink); }
+  .db { display: grid; gap: .6cqw; }
+  .dbrow { display: flex; align-items: center; min-height: 6.6cqw; border-bottom: .12cqw solid var(--rule); }
+  .dbrow h3 { flex: 0 0 17cqw; font-size: 2.2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+  .dbrow h3 small { display: block; font-size: 1.4cqw; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: .2cqw; }
+  .lane { flex: 1; position: relative; height: 6.6cqw; }
+  .lane .gap { position: absolute; top: 50%; height: .5cqw; transform: translateY(-50%); background: var(--ink); opacity: .2; }
+  .lane .d { position: absolute; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
+  .lane .reg { width: 2.2cqw; height: 2.2cqw; background: var(--accent); }
+  .lane .agla { width: 2cqw; height: 2cqw; border: .3cqw solid var(--ink-3); background: var(--paper); }
+  .lane .coral { width: 2.6cqw; height: 2.6cqw; background: var(--ink); }
+  .lane .v { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+  .lane .v.r { font-size: 2.2cqw; color: var(--accent); top: calc(50% - 3.5cqw); transform: translateX(-50%); }
+  .lane .v.c { font-size: 4.4cqw; }
+  .fdr { flex: 0 0 15cqw; text-align: right; font-size: 1.55cqw; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .fdr b { display: block; font-size: 2.2cqw; color: var(--ink); font-weight: 800; letter-spacing: -.01em; }
+  .axis { display: flex; margin-top: .6cqw; }
+  .axis::before { content: ""; flex: 0 0 17cqw; }
+  .axis::after { content: ""; flex: 0 0 15cqw; }
+  .ticks { flex: 1; position: relative; height: 2.2cqw; }
+  .ticks span { position: absolute; transform: translateX(-50%); font-size: 1.4cqw; color: var(--ink-3); }
+  .cols { display: flex; justify-content: space-between; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .4cqw; padding-left: 17cqw; }
+
+  /* Body: example | steps */
+  .body { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
+  .body section { display: flex; flex-direction: column; }
+  .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
+  .sec-head span:last-child:not(:first-child) { color: var(--ink-3); }
+  .ask { font-size: 1.9cqw; font-weight: 700; line-height: 1.25; margin-bottom: 1cqw; }
+  .objs { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .6cqw; }
+  .objs li { font-size: 2cqw; font-weight: 700; padding: .9cqw 1.2cqw; background: #e8e4da; display: flex; justify-content: space-between; align-items: center; }
+  .objs li span { font-size: 1.8cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .objs li.gone { background: none; border: .2cqw dashed var(--accent); color: var(--accent); }
+  .objs li.gone s { text-decoration-thickness: .2cqw; }
+  .objs li.gone span { color: var(--accent); }
+  .ex-note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1cqw; }
+
+  .steps { list-style: none; display: grid; gap: .7cqw; }
+  .steps li { display: grid; grid-template-columns: 4cqw 1fr; align-items: baseline; padding-bottom: .7cqw; border-bottom: .12cqw solid var(--rule); }
+  .steps li:last-child { border-bottom: 0; }
+  .steps .num { font-size: 2.8cqw; }
+  .steps h4 { font-size: 1.95cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; margin-bottom: .3cqw; }
+  .steps p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
+
+  /* Apply: three, modest */
+  .apply { margin-top: 2.4cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .5cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 2cqw 0 2.4cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 1.8cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> University of Central Florida</span><span>34 / 38 · Main track</span></div>
+
+    <h1>Drop what the image <em>can’t back up.</em></h1>
+    <p class="lede"><strong>CORAL: Mitigating Object Hallucination in LVLMs.</strong> Check each named object against two perturbed copies of the image. Keep only what holds.</p>
+
+    <div class="db-head"><span class="label">Real objects found (power, %) · average of 3 models</span>
+      <span class="legend"><span><i class="k-reg"></i>Regular</span><span><i class="k-agla"></i>AGLA, best prior</span><span><i class="k-coral"></i>CORAL</span></span></div>
+    <div class="cols"><span></span><span>False discoveries</span></div>
+    <div class="db" role="img" aria-label="Power: Random 75.4 regular vs 91.0 CORAL; Popular 69.3 vs 87.8; Adversarial 52.8 vs 86.5">
+      <div class="dbrow"><h3>Random<small>any absent object</small></h3>
+        <div class="lane"><i class="gap" style="left:50.9%;width:31%"></i><i class="d reg" style="left:50.9%"></i><i class="d agla" style="left:67%"></i><i class="d coral" style="left:81.9%"></i><span class="v r num" style="left:50.9%">75.4</span><span class="v c num" style="left:calc(81.9% + 2.2cqw)">91.0</span></div>
+        <div class="fdr"><b>9.4 → 7.4%</b>regular → CORAL</div></div>
+      <div class="dbrow"><h3>Popular<small>common objects</small></h3>
+        <div class="lane"><i class="gap" style="left:38.6%;width:37%"></i><i class="d reg" style="left:38.6%"></i><i class="d agla" style="left:67.7%"></i><i class="d coral" style="left:75.6%"></i><span class="v r num" style="left:38.6%">69.3</span><span class="v c num" style="left:calc(75.6% + 2.2cqw)">87.8</span></div>
+        <div class="fdr"><b>9.4 → 6.8%</b>regular → CORAL</div></div>
+      <div class="dbrow"><h3>Adversarial<small>likely co-objects</small></h3>
+        <div class="lane"><i class="gap" style="left:5.5%;width:67.5%"></i><i class="d reg" style="left:5.5%"></i><i class="d agla" style="left:54.1%"></i><i class="d coral" style="left:73%"></i><span class="v r num" style="left:5.5%">52.8</span><span class="v c num" style="left:calc(73% + 2.2cqw)">86.5</span></div>
+        <div class="fdr"><b>9.7 → 7.6%</b>regular → CORAL</div></div>
+    </div>
+    <div class="axis"><div class="ticks"><span style="left:0">50</span><span style="left:20%">60</span><span style="left:40%">70</span><span style="left:60%">80</span><span style="left:80%">90</span><span style="left:100%">100</span></div></div>
+
+    <div class="body">
+      <section>
+        <div class="sec-head label"><span>The poster’s example</span><span>FDR 10%</span></div>
+        <p class="ask">“On this table, there are…”</p>
+        <ul class="objs">
+          <li>Fork<span>✓</span></li>
+          <li>Broccoli<span>✓</span></li>
+          <li>Carrot<span>✓</span></li>
+          <li class="gone"><s>Shrimp</s><span>✗</span></li>
+        </ul>
+        <p class="ex-note">One of four objects invented: a 25% false discovery rate, until CORAL drops it.</p>
+      </section>
+      <section>
+        <div class="sec-head label"><span>How it decides</span><span>Per object, per image</span></div>
+        <ol class="steps">
+          <li><span class="num">1</span><div><h4>Make two mirror images.</h4><p>Add the same noise, and subtract it.</p></div></li>
+          <li><span class="num">2</span><div><h4>Compare the model’s answers.</h4><p>Grounded objects respond consistently.</p></div></li>
+          <li><span class="num">3</span><div><h4>Keep what clears a threshold.</h4><p>Set from data to cap false discoveries.</p></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>General lessons, not a feature</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Let the agent leave things out.</h3><p>Dropping an unsupported entity beats listing it with confidence.</p></li>
+        <li><span class="num">02</span><h3>Agree on an error budget.</h3><p>Set the false-claim rate you’ll accept, then track recall too.</p></li>
+        <li><span class="num">03</span><h3>Test the likely-but-absent case.</h3><p>Hallucinations peak on things that usually appear together.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Scope of the method</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Objects only.</b><p>Not colors, counts or relations.</p></li>
+        <li><b><span class="num out">02</span>One benchmark.</b><p>MSCOCO, three 7–8B open models.</p></li>
+        <li><b><span class="num out">03</span>Extra passes.</b><p>Needs logits and two more views per query.</p></li>
+        <li><b><span class="num out">04</span>Symmetry.</b><p>Error control assumes a symmetry holds.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>What does certainty cost?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>What’s the latency cost?</h3><p>How much slower is each answer with three passes?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Beyond objects?</h3><p>Could the same test catch wrong colors or counts?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Who picks the target?</h3><p>How should a product choose its error level?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

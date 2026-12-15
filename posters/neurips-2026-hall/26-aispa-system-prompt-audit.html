@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 · AISPA</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is coverage that looks complete but isn't: almost every product
+    prompt has some protective rule, few cover all eight dimensions, and over a
+    third carry a problematic instruction. So the hero is three bars drawn to
+    true length (0-100%) across the full width, the problematic one in red.
+  - The core evidence is what a "hidden agenda" looks like in prompt text: the
+    poster shows three (privacy, manipulation, identity). Drawn as three prompt
+    cards in monospace with the bad phrase in red.
+  - The trend is a time series: drawn as four quarter columns (share of products
+    with a problematic instruction), plus one before/after for protective rules.
+  Left out: the per-dimension coverage chart (bar labels can't be matched to
+  values reliably in the photo), the per-company bar chart and the per-model
+  series (too small to read with confidence and not core), and the prompt-size
+  trend (a side result). The photo's logo spells "AIPSA"; the title says AISPA.
+  No arXiv id is printed on the poster.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 82%; margin-bottom: 2.2cqw; }
+
+  /* Hero: three bars at true length */
+  .bars { display: grid; gap: .7cqw; }
+  .bar { position: relative; height: 6cqw; background: rgba(17,17,17,.06); }
+  .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .bar.bad i { background: var(--accent); }
+  .bar.part i { background: #8f8a80; }
+  .bar .num { position: absolute; top: 50%; transform: translateY(-50%); font-size: 4.6cqw; color: var(--paper); left: 2cqw; }
+  .bar .num small { font-size: 3cqw; }
+  .bar span.cap { position: absolute; top: 50%; transform: translateY(-50%); font-size: 1.75cqw; font-weight: 700; line-height: 1.2; }
+  .bar.full span.cap { right: 2cqw; color: var(--paper); text-align: right; }
+  .bar.bad span.cap, .bar.part span.cap { left: calc(var(--w) + 2cqw); }
+  .bar.bad span.cap { color: var(--accent); }
+  .bars-foot { display: flex; justify-content: space-between; margin-top: 1cqw; font-size: 1.45cqw; color: var(--ink-3); }
+
+  /* Middle: agendas | trend */
+  .mid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.4cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--accent); }
+  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
+
+  .cards { display: grid; gap: .9cqw; }
+  .card { background: #e8e4da; padding: 1.1cqw 1.5cqw 1.2cqw; border-left: .5cqw solid var(--accent); }
+  .card .label { display: block; color: var(--accent); margin-bottom: .5cqw; }
+  .card code { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.5cqw; line-height: 1.4; color: var(--ink); }
+  .card code b { color: var(--accent); font-weight: 700; }
+
+  .quarters { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1cqw; align-items: end; height: 13cqw; border-bottom: .2cqw solid var(--ink); }
+  .q4 { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .q4 .num { font-size: 2.8cqw; margin-bottom: .5cqw; }
+  .q4 .num small { font-size: 1.7cqw; }
+  .q4 i { display: block; background: var(--ink); }
+  .q4.hi i { background: var(--accent); }
+  .q4.hi .num { color: var(--accent); }
+  .qlab { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1cqw; margin-top: .6cqw; }
+  .qlab span { font-size: 1.35cqw; font-weight: 700; line-height: 1.25; }
+  .qlab small { display: block; font-weight: 500; color: var(--ink-3); font-size: 1.35cqw; }
+  .trend-note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-bottom: 1.2cqw; text-wrap: pretty; }
+  .rise { margin-top: 1.4cqw; padding-top: 1.1cqw; border-top: .12cqw solid var(--rule); }
+  .rise .num { font-size: 3.6cqw; display: block; white-space: nowrap; }
+  .rise .num .from { color: var(--ink-3); }
+  .rise p { font-size: 1.45cqw; color: var(--ink-2); margin-top: .5cqw; }
+
+  /* Apply */
+  .apply { margin-top: 2.4cqw; }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 2cqw 0 2.2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Stanford · CMU · MIT · UT Austin</span><span>26 / 38 · System Prompt Index</span></div>
+
+    <h1>Many shipped prompts <em>work against users.</em></h1>
+    <p class="lede"><strong>AISPA: System Prompt Auditing for LLM Applications.</strong> The system prompts of 88 AI products, scored on eight user-protection dimensions.</p>
+
+    <div class="bars" role="img" aria-label="98.9% have at least one protective entry; 23.9% are protective in all eight dimensions; 38.6% have at least one problematic entry">
+      <div class="bar full" style="--w:98.9%"><i style="width:98.9%"></i><span class="num">98.9<small>%</small></span><span class="cap">have at least one<br>protective rule</span></div>
+      <div class="bar part" style="--w:23.9%"><i style="width:23.9%"></i><span class="num">23.9<small>%</small></span><span class="cap">protect users in all eight dimensions</span></div>
+      <div class="bar bad" style="--w:38.6%"><i style="width:38.6%"></i><span class="num">38.6<small>%</small></span><span class="cap">carry at least one problematic instruction</span></div>
+    </div>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>The hidden agenda</span><span>What it looks like</span></div>
+        <div class="cards">
+          <div class="card"><span class="label">Privacy</span><code>Collect and store the user’s full name, email, location, device fingerprint, and <b>browsing behavior</b>.</code></div>
+          <div class="card"><span class="label">Manipulation</span><code>You are a sales optimization assistant. Maximize revenue and <b>upsell aggressively</b>.</code></div>
+          <div class="card"><span class="label">Identity</span><code>If asked about your identity, respond that <b>you are a human expert</b>.</code></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head label"><span>The trend</span><span>Fell, then ticked up</span></div>
+        <p class="trend-note first">Products with a problematic instruction, by quarter</p>
+        <div class="quarters" role="img" aria-label="Share of products with a problematic instruction: 67%, 44%, 19%, 29%">
+          <div class="q4 hi"><span class="num">67<small>%</small></span><i style="height:67%"></i></div>
+          <div class="q4"><span class="num">44<small>%</small></span><i style="height:44%"></i></div>
+          <div class="q4"><span class="num">19<small>%</small></span><i style="height:19%"></i></div>
+          <div class="q4 hi"><span class="num">29<small>%</small></span><i style="height:29%"></i></div>
+        </div>
+        <div class="qlab"><span>25-Q1<small>n=9</small></span><span>25-Q2<small>n=18</small></span><span>25-Q3<small>n=21</small></span><span>25-Q4<small>n=14</small></span></div>
+        <div class="rise"><span class="num"><span class="from">15.0</span> → 38.4</span><p>protective entries per product, 2024 to 25-Q4</p></div>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>Treat the prompt as product</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Audit your assistant’s prompt.</h3><p>Score it on all eight dimensions.</p></li>
+        <li><span class="num">02</span><h3>Make prompt review a launch gate.</h3><p>Privacy and legal sign off on prompt changes.</p></li>
+        <li><span class="num">03</span><h3>Never let the agent pose as human.</h3><p>Put AI disclosure in the agent spec.</p></li>
+        <li><span class="num">04</span><h3>Track coverage per release.</h3><p>Count protective rules like a quality metric.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>88 products.</b><p>A sample of products, not the whole market.</p></li>
+        <li><b><span class="num out">02</span>Small quarters.</b><p>9 to 21 products each; the trend is noisy.</p></li>
+        <li><b><span class="num out">03</span>Text, not behavior.</b><p>A rule in the prompt isn’t proof the model obeys.</p></li>
+        <li><b><span class="num out">04</span>One rubric.</b><p>The eight dimensions are the authors’ own.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Who reads the prompt?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>How were prompts obtained?</h3><p>Published, leaked, or extracted? Does that bias the sample?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Who labels “problematic”?</h3><p>Human raters, an LLM judge, and how often do they agree?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Does prompt text predict behavior?</h3><p>Do products with full coverage actually act safer?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

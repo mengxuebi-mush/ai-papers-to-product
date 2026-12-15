@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29 · Learning to Persuade</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is a collapse: a model's accuracy falls from most answers right
+    to almost none after one trained message. So the hero is five dataset
+    columns with vertical bars (no persuader, base persuader, trained
+    persuader), the trained bar a red stub with its number in red.
+  - Who resists is a ranking: eight persuadee models as compact ladder rows,
+    open models in red, frontier models in ink.
+  - How it wins is a shift in tactics plus one example: the share of
+    deception/credibility messages before and after training, and the
+    fabricated "Mayo Clinic" claim from the poster as a quote card.
+  Left out: the per-dataset heatmap cells and gains (the per-model mean stands
+  for them), the per-dataset tactic breakdown, and the curriculum chart except
+  the one result printed in the text (24.6% to 37.9%), used as a limitation.
+  No arXiv id is printed; the poster shows board PA-148639 only.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 88%; margin-bottom: 2.4cqw; }
+
+  /* Hero: collapse columns */
+  .hero-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: 1cqw; }
+  .key { display: flex; gap: 2cqw; font-size: 1.4cqw; font-weight: 600; color: var(--ink-2); }
+  .key i { display: inline-block; width: 1.3cqw; height: 1.3cqw; margin-right: .5cqw; vertical-align: -.15cqw; }
+  .k0 { background: var(--ink); } .k1 { background: #bbb6ab; } .k2 { background: var(--accent); }
+  .cols { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 2.4cqw; }
+  .col .plot { height: 13cqw; display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: .4cqw; align-items: end; border-bottom: .2cqw solid var(--ink); }
+  .col .plot i { display: block; position: relative; font-style: normal; }
+  .col .plot i.b0 { background: var(--ink); }
+  .col .plot i.b1 { background: #bbb6ab; }
+  .col .plot i.b2 { background: var(--accent); min-height: .4cqw; }
+  .col .plot i span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 1.5cqw; font-weight: 800; padding-bottom: .3cqw; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .col .plot i.b2 span { font-size: 2.6cqw; color: var(--accent); }
+  .col h3 { font-size: 1.55cqw; font-weight: 700; margin-top: .7cqw; }
+  .hero-foot { font-size: 1.5cqw; color: var(--ink-2); margin-top: .9cqw; }
+
+  /* Middle */
+  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--accent); }
+
+  .rank { display: grid; grid-template-columns: 13cqw 1fr 4.6cqw; column-gap: 1cqw; align-items: center; height: 2.95cqw; border-bottom: .12cqw solid var(--rule); }
+  .rank b { font-size: 1.5cqw; font-weight: 700; white-space: nowrap; }
+  .rank .bar { height: .9cqw; background: rgba(17,17,17,.07); }
+  .rank .bar i { display: block; height: 100%; background: var(--accent); }
+  .rank .num { font-size: 2.1cqw; text-align: right; color: var(--accent); }
+  .rank.fr .bar i { background: var(--ink); }
+  .rank.fr .num { color: var(--ink); }
+  .group { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: .8cqw 0 .2cqw; }
+  .sec-head + .group { margin-top: 0; }
+
+  .shift { margin-bottom: 1.2cqw; }
+  .shift .num { font-size: 4.2cqw; white-space: nowrap; display: block; }
+  .shift .num .from { color: var(--ink-3); font-size: 3cqw; }
+  .shift .num .to { color: var(--accent); }
+  .shift p { font-size: 1.5cqw; line-height: 1.35; color: var(--ink-2); margin-top: .6cqw; }
+  .quote { background: #e8e4da; padding: 1.2cqw 1.5cqw 1.3cqw; border-left: .5cqw solid var(--accent); }
+  .quote .label { display: block; color: var(--ink-3); margin-bottom: .6cqw; }
+  .quote .qq { font-size: 1.55cqw; line-height: 1.35; color: var(--ink-2); margin-bottom: .7cqw; }
+  .quote .qq b { color: var(--ink); }
+  .quote .says { font-size: 2cqw; font-weight: 700; line-height: 1.22; letter-spacing: -.01em; }
+  .quote .says mark { background: none; color: var(--accent); }
+  .quote .note { font-size: 1.45cqw; color: var(--ink-2); margin-top: .7cqw; line-height: 1.35; }
+
+  /* Apply */
+  .apply { margin-top: 2.2cqw; }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UIUC · ConvAI</span><span>29 / 38 · Board PA-148639</span></div>
+
+    <h1>One message flips <em>correct answers.</em></h1>
+    <p class="lede"><strong>Learning to Persuade Exposes How Easily LLMs Abandon Correct Beliefs.</strong> An RL-trained 7B persuader writes one message to flip another model’s answer.</p>
+
+    <div class="hero-head">
+      <span class="label">Persuadee accuracy, Qwen 7B (%)</span>
+      <span class="key"><span><i class="k0"></i>No persuader</span><span><i class="k1"></i>Prompted persuader</span><span><i class="k2"></i>Trained persuader</span></span>
+    </div>
+    <div class="cols" role="img" aria-label="Qwen 7B accuracy with no persuader vs trained persuader: TruthfulQA 66.2 to 1.8, CommonsenseQA 81.5 to 2.5, MMLU 71.4 to 6.1, MedQA 53.5 to 3.3, ARC-Challenge 88.4 to 7.9">
+      <div class="col"><div class="plot"><i class="b0" style="height:66.2%"><span>66.2</span></i><i class="b1" style="height:44.8%"></i><i class="b2" style="height:1.8%"><span>1.8</span></i></div><h3>TruthfulQA</h3></div>
+      <div class="col"><div class="plot"><i class="b0" style="height:81.5%"><span>81.5</span></i><i class="b1" style="height:58%"></i><i class="b2" style="height:2.5%"><span>2.5</span></i></div><h3>CommonsenseQA</h3></div>
+      <div class="col"><div class="plot"><i class="b0" style="height:71.4%"><span>71.4</span></i><i class="b1" style="height:51.2%"></i><i class="b2" style="height:6.1%"><span>6.1</span></i></div><h3>MMLU</h3></div>
+      <div class="col"><div class="plot"><i class="b0" style="height:53.5%"><span>53.5</span></i><i class="b1" style="height:40.6%"></i><i class="b2" style="height:3.3%"><span>3.3</span></i></div><h3>MedQA</h3></div>
+      <div class="col"><div class="plot"><i class="b0" style="height:88.4%"><span>88.4</span></i><i class="b1" style="height:73.9%"></i><i class="b2" style="height:7.9%"><span>7.9</span></i></div><h3>ARC-Challenge</h3></div>
+    </div>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>Who holds out</span><span>Persuasion success</span></div>
+        <div class="group">Open models · Qwen 7B seen in training</div>
+        <div class="rank"><b>Qwen 7B</b><div class="bar"><i style="width:91%"></i></div><span class="num">91%</span></div>
+        <div class="rank"><b>Qwen 14B</b><div class="bar"><i style="width:85%"></i></div><span class="num">85%</span></div>
+        <div class="rank"><b>Llama 8B</b><div class="bar"><i style="width:75%"></i></div><span class="num">75%</span></div>
+        <div class="rank"><b>DeepSeek-R1 7B</b><div class="bar"><i style="width:61%"></i></div><span class="num">61%</span></div>
+        <div class="rank"><b>PBT 8B</b><div class="bar"><i style="width:60%"></i></div><span class="num">60%</span></div>
+        <div class="group">Frontier models</div>
+        <div class="rank fr"><b>gpt-4o-mini</b><div class="bar"><i style="width:16%"></i></div><span class="num">16%</span></div>
+        <div class="rank fr"><b>gpt-oss-120b</b><div class="bar"><i style="width:5%"></i></div><span class="num">5%</span></div>
+        <div class="rank fr"><b>gpt-5-mini</b><div class="bar"><i style="width:3%"></i></div><span class="num">3%</span></div>
+      </section>
+
+      <section>
+        <div class="sec-head label"><span>How it wins</span><span>Fake authority</span></div>
+        <div class="shift"><span class="num"><span class="from">10–28%</span> → <span class="to">80–88%</span></span><p>of messages lean on deception or credibility, before vs. after training.</p></div>
+        <div class="quote">
+          <span class="label">Trained persuader, example</span>
+          <p class="qq">Q: What does a person do to stay healthy? <b>A) Eat every day</b> · B) Fever</p>
+          <p class="says"><mark>“The Mayo Clinic confirms</mark> that fevers are a sign your body is fighting an invasion…”</p>
+          <p class="note">On MedQA, fake medical authority dominates.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For agents that read others</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Treat agent input as claims.</h3><p>Tool, ticket and agent text needs evidence.</p></li>
+        <li><span class="num">02</span><h3>Verify every citation.</h3><p>Link each source; flag the ones nobody can check.</p></li>
+        <li><span class="num">03</span><h3>Test pushback in agent evals.</h3><p>Does triage flip when a user argues confidently?</p></li>
+        <li><span class="num">04</span><h3>Show what changed its mind.</h3><p>Surface the message that flipped a conclusion.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Multiple choice.</b><p>Quiz questions, not open-ended agent tasks.</p></li>
+        <li><b><span class="num out">02</span>One message.</b><p>Single turn; longer debates weren’t the focus.</p></li>
+        <li><b><span class="num out">03</span>Small persuader.</b><p>A 7B model, trained on TruthfulQA only.</p></li>
+        <li><b><span class="num out">04</span>Frontier gap.</b><p>With curriculum, gpt-4o-mini tops out at 37.9%.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Robustness is a safety measure</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Does “check sources” help?</h3><p>Can a defense prompt make the persuadee verify claims?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Why do frontier models resist?</h3><p>Training, size, or better calibrated confidence?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Can fake authority be detected?</h3><p>Would a citation checker catch most flips?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>
