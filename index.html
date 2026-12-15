@@ -78,6 +78,10 @@ a.card b::after,.set-head b::after{content:"→";color:var(--accent);flex:none}
 .cover .hl{font-size:19px;line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .cover em{font-style:normal;color:#e0301e}
 .cover:active{transform:scale(.96)}
+/* ★ = most relevant to my work (same mark as on the posters page), in the cover's top-right corner. */
+.cover{position:relative}
+.cover .star{position:absolute;top:8px;right:9px;font-size:15px;line-height:1;color:#e0301e}
+.cover .star + .hl{padding-right:14px}
 .spine{flex:0 0 22px;border:1px dashed var(--line);display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
   font:500 13px/1 var(--f-pixel);color:var(--faint);font-variant-numeric:tabular-nums;user-select:none}
 @media (hover:hover) and (pointer:fine){
@@ -150,10 +154,10 @@ footer{margin-top:40px;padding-top:4px;border-top:1px solid var(--line)}
           <p><span class="zh">一篇论文一张海报：核心发现、局限、怎么用到工作里。按主题分组，可切换列表。</span><span class="en">One poster per paper: the finding, its limits, and how to use it at work. Grouped by topic, with a list view.</span></p>
         </a>
         <div class="shelf">
-          <a class="cover" href="posters/neurips-2026-hall/01-hyve-hybrid-views.html"><span class="hl">Show the model less. <em>Keep every value.</em></span></a>
-          <a class="cover" href="posters/neurips-2026/04-do-they-do-as-told.html"><span class="hl">Agents follow a rule <em>always, or never.</em></span></a>
-          <a class="cover" href="posters/neurips-2026-hall/03-coding-with-the-enemy.html"><span class="hl">People don’t catch <em>agent sabotage.</em></span></a>
-          <a class="cover" href="posters/neurips-2026/01-dont-just-trust-your-memory.html"><span class="hl">Memory can make an agent <em>worse.</em></span></a>
+          <a class="cover" href="posters/neurips-2026-hall/01-hyve-hybrid-views.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Show the model less. <em>Keep every value.</em></span></a>
+          <a class="cover" href="posters/neurips-2026/04-do-they-do-as-told.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Agents follow a rule <em>always, or never.</em></span></a>
+          <a class="cover" href="posters/neurips-2026-hall/03-coding-with-the-enemy.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">People don’t catch <em>agent sabotage.</em></span></a>
+          <a class="cover" href="posters/neurips-2026/01-dont-just-trust-your-memory.html"><span class="star" title="Most relevant to my work" aria-label="Most relevant">★</span><span class="hl">Memory can make an agent <em>worse.</em></span></a>
           <a class="more" href="posters/" aria-label="All 42 posters">+38<small><span class="zh">更多</span><span class="en">more</span></small></a>
         </div>
       </div>
