@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 · MINTEval</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is a cliff: ask for the current value and memory systems do
+    well; ask what it was a few changes ago and they fall. So the hero is a
+    column chart of paired bars, "now" in ink and "before" in red, for every
+    method on the Git Commits scenario (the cleanest drop on the poster).
+  - Two causes sit under it: the evidence often never makes it into memory
+    (one stored-vs-missing bar), and frequent memory writes overwrite facts
+    (drawn as write ticks per chunk size, since the exact bar values in the
+    poster's chunk-size chart can't be read reliably).
+  - A thin ceiling strip shows the overall average per method.
+  Left off: the other 18 cells per method (bAbI, Wiki, HorizonBench rows) and
+  the per-method evidence/answer-gap bars (values not printed), the
+  related-benchmark checklist, and chunk-size accuracies (unreadable).
+  All numbers are read from the poster photo.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.6cqw; margin: 2cqw 0 1.2cqw; }
+  .lede { max-width: 84%; margin-bottom: 2cqw; }
+
+  /* Hero: the cliff */
+  .cliff-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
+  .key { display: flex; gap: 2.4cqw; }
+  .key span { display: flex; align-items: center; gap: .7cqw; }
+  .key i { width: 1.4cqw; height: 1.4cqw; background: var(--ink); display: inline-block; }
+  .key .hist i { background: var(--accent); }
+  .key .hist { color: var(--accent); }
+  .cliff { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 2cqw; height: 17cqw; margin-top: 3.6cqw; border-bottom: .2cqw solid var(--ink); }
+  .pair { display: flex; gap: .5cqw; align-items: flex-end; height: 17cqw; }
+  .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; background: var(--ink); color: var(--paper); }
+  .col.h { background: var(--accent); }
+  .col .num { font-size: 2.3cqw; letter-spacing: -.03em; margin-top: -3cqw; color: var(--ink); line-height: 1; }
+  .col.h .num { color: var(--accent); }
+  .names { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 2cqw; margin-top: .9cqw; }
+  .names span { font-size: 1.5cqw; font-weight: 700; text-align: center; }
+  .cap { font-size: 1.4cqw; color: var(--ink-3); margin-top: .8cqw; }
+
+  /* Causes */
+  .causes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2cqw; }
+  .causes section { display: flex; flex-direction: column; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--accent); }
+  .causes h2 { font-size: 2.5cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin-bottom: 1.1cqw; text-wrap: balance; }
+  .stored { display: flex; height: 5.2cqw; }
+  .stored .in { flex: 58.3; background: var(--ink); color: var(--paper); display: flex; align-items: center; padding: 0 1.4cqw; }
+  .stored .in .num { font-size: 3.6cqw; }
+  .stored .in .num small { font-size: 2.2cqw; }
+  .stored .out { flex: 41.7; border: .25cqw dashed var(--accent); border-left: 0; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .causes p.note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1cqw; text-wrap: pretty; }
+
+  .writes { display: grid; gap: .8cqw; }
+  .w { display: grid; grid-template-columns: 10cqw 1fr; align-items: center; column-gap: 1cqw; }
+  .w b { font-size: 1.5cqw; font-weight: 700; }
+  .ticks { height: 2.2cqw; background-image: repeating-linear-gradient(90deg, var(--accent) 0 .3cqw, transparent .3cqw var(--gap)); }
+  .w.c7 .ticks { --gap: 1.3cqw; }
+  .w.c15 .ticks { --gap: 2.8cqw; }
+  .w.c30 .ticks { --gap: 5.6cqw; }
+
+  /* Ceiling strip */
+  .ceiling { display: grid; grid-template-columns: 2.2fr repeat(6, 1fr); column-gap: 1.6cqw; align-items: end; margin-top: 2cqw; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
+  .ceiling h3 { font-size: 2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+  .ceiling h3 span { display: block; font-size: 1.35cqw; font-weight: 600; color: var(--ink-3); letter-spacing: 0; margin-top: .4cqw; }
+  .ceiling div .num { font-size: 3.4cqw; display: block; }
+  .ceiling div.best .num { color: var(--accent); }
+  .ceiling div span:last-child { display: block; font-size: 1.35cqw; font-weight: 600; margin-top: .4cqw; color: var(--ink-2); }
+
+  /* Apply */
+  .apply { margin-top: 2cqw; }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li { border-left: .35cqw solid var(--ink); padding-left: 1.2cqw; }
+  .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.6cqw 0 1.8cqw; display: grid; grid-template-columns: 13cqw 1fr; column-gap: 2cqw; align-items: start; }
+  .limits .label { color: var(--ink-3); padding-top: .3cqw; }
+  .limits ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw 2.6cqw; }
+  .limits li { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
+  .limits li b { color: var(--ink); }
+
+  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UNC NLP</span><span>12 / 38 · Memory benchmark</span></div>
+
+    <h1>Memory keeps today’s fact, <em>loses yesterday’s.</em></h1>
+    <p class="lede"><strong>MINTEval: Memory under Multi-Target Interference.</strong> Facts that change many times (wiki edits, git commits) trip up every memory system tested.</p>
+
+    <div class="cliff-head label">
+      <span>Git Commits · accuracy %</span>
+      <span class="key"><span><i></i>Current value</span><span class="hist"><i></i>An earlier value</span></span>
+    </div>
+    <div class="cliff" role="img" aria-label="Current-value vs earlier-value accuracy per method on Git Commits">
+      <div class="pair"><div class="col" style="height:82%"><span class="num">82.0</span></div><div class="col h" style="height:27.1%"><span class="num">27.1</span></div></div>
+      <div class="pair"><div class="col" style="height:81.5%"><span class="num">81.5</span></div><div class="col h" style="height:30.1%"><span class="num">30.1</span></div></div>
+      <div class="pair"><div class="col" style="height:81.9%"><span class="num">81.9</span></div><div class="col h" style="height:30.6%"><span class="num">30.6</span></div></div>
+      <div class="pair"><div class="col" style="height:40.8%"><span class="num">40.8</span></div><div class="col h" style="height:19%"><span class="num">19.0</span></div></div>
+      <div class="pair"><div class="col" style="height:71.7%"><span class="num">71.7</span></div><div class="col h" style="height:4.8%"><span class="num">4.8</span></div></div>
+      <div class="pair"><div class="col" style="height:82.3%"><span class="num">82.3</span></div><div class="col h" style="height:24%"><span class="num">24.0</span></div></div>
+    </div>
+    <div class="names"><span>Full context</span><span>RAG</span><span>HippoRAG</span><span>AtomMem</span><span>Mem-α</span><span>MemAgent</span></div>
+    <p class="cap">“Simple” vs. “History” questions. Wiki revisions show the same cliff.</p>
+
+    <div class="causes">
+      <section>
+        <div class="sec-head label"><span>Cause 1</span><span>Lost at write time</span></div>
+        <h2>The evidence often never reaches memory.</h2>
+        <div class="stored"><div class="in"><span class="num">58.3<small>%</small></span></div><div class="out">Missing</div></div>
+        <p class="note">of cases contain the required evidence. Retrieval and memory construction are the bottleneck.</p>
+      </section>
+      <section>
+        <div class="sec-head label"><span>Cause 2</span><span>Overwrites</span></div>
+        <h2>Fewer memory updates, better answers.</h2>
+        <div class="writes">
+          <div class="w c7"><b>Chunk 7</b><div class="ticks"></div></div>
+          <div class="w c15"><b>Chunk 15</b><div class="ticks"></div></div>
+          <div class="w c30"><b>Chunk 30</b><div class="ticks"></div></div>
+        </div>
+        <p class="note">Bigger chunks mean fewer writes. Accuracy generally rises: frequent edits overwrite facts.</p>
+      </section>
+    </div>
+
+    <div class="ceiling">
+      <h3>The ceiling is low.<span>Overall average, 4 domains</span></h3>
+      <div><span class="num">21.0</span><span>Full</span></div>
+      <div><span class="num">29.5</span><span>RAG</span></div>
+      <div><span class="num">32.3</span><span>HippoRAG</span></div>
+      <div><span class="num">22.1</span><span>AtomMem</span></div>
+      <div><span class="num">28.0</span><span>Mem-α</span></div>
+      <div class="best"><span class="num">33.4</span><span>MemAgent</span></div>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>Incidents are changing facts</span></div>
+      <ol>
+        <li><h3>Test “what was it before?”</h3><p>Add prior-value questions to agent evals, not just current state.</p></li>
+        <li><h3>Version facts, don’t overwrite.</h3><p>Show “changed from X to Y at T” in memory views.</p></li>
+        <li><h3>Check storage before answers.</h3><p>Debug a wrong answer by first asking: was the evidence saved?</p></li>
+        <li><h3>Write memory less often.</h3><p>Batch updates and treat write frequency as a design choice.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label">Limitations</div>
+      <ul>
+        <li><b>One model.</b> All results on Qwen3.6-35B-A3B.</li>
+        <li><b>Text only.</b> No logs or metrics.</li>
+        <li><b>Diagnosis only.</b> No fix proposed.</li>
+        <li><b>Domains disagree.</b> Limited cross-domain generalization.</li>
+      </ul>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Keep every version</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Would versioned memory close the gap?</h3><p>Store each value with a timestamp, then re-test?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Where is the evidence lost?</h3><p>Summarizing, chunking, or overwriting at write time?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Why does HorizonBench score so low?</h3><p>Is dialogue harder, or the questions?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32 · Under-reported Harm</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is a tilt around "no difference": inside the same paper, harm
+    claims are marked significant at 0.14x the odds of benefit claims and
+    hedged at 2.02x. So the hero is one log axis with a dashed 1x line in the
+    middle and the two estimates (with their 95% CIs) pulling to either side.
+  - The evidence is a single abstract parsed into two claims: drawn as a tiny
+    field table, harm column in red.
+  - Corpus-wide, a paired bar (82.1% vs 70.8% state no test) and the funnel
+    as one line of numbers.
+  Left off: the pooled and generative-AI-only odds ratios (the same-paper
+  estimate is the poster's bold, strictest one; showing all six repeats the
+  story), the reliability kappas except the 0.38 for hedging (named as a
+  limit), the PRISMA exclusion counts, and the in-progress full-text check
+  (no results on the poster yet).
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.3cqw; margin: 2.4cqw 0 1.3cqw; }
+  .lede { max-width: 90%; margin-bottom: 2.4cqw; }
+
+  /* Hero: tilt around 1x on a log axis */
+  .tilt-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.6cqw; }
+  .tilt-head span:last-child { color: var(--ink-3); }
+  .tilt { display: flex; flex-direction: column; gap: 1.2cqw; }
+  .trow { display: flex; align-items: center; }
+  .trow h3 { flex: 0 0 24cqw; }
+  .trow .plot, .axis { flex: 1; }
+  .axis-row { display: flex; margin-top: -1.2cqw; }
+  .axis-row::before { content: ""; flex: 0 0 24cqw; }
+  .tilt h3 { font-size: 2.4cqw; font-weight: 800; line-height: 1.1; letter-spacing: -.015em; align-self: center; }
+  .tilt h3 small { display: block; font-size: 1.45cqw; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: .3cqw; }
+  .plot { position: relative; height: 9.6cqw; background: #e8e4da; }
+  .one { position: absolute; top: 0; bottom: 0; left: 68.5%; border-left: .25cqw dashed var(--ink); }
+  .ci { position: absolute; top: 50%; height: .5cqw; transform: translateY(-50%); background: var(--accent); }
+  .dot { position: absolute; top: 50%; width: 2.2cqw; height: 2.2cqw; transform: translate(-50%, -50%); background: var(--accent); border-radius: 50%; }
+  .val { position: absolute; top: 50%; transform: translateY(-50%); font-size: 5.6cqw; color: var(--accent); white-space: nowrap; }
+  .val small { font-size: 3cqw; }
+  .axis { position: relative; height: 3.2cqw; border-top: .15cqw solid var(--ink); }
+  .axis span { position: absolute; top: .6cqw; transform: translateX(-50%); font-size: 1.4cqw; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .axis span.mid { font-weight: 700; color: var(--ink); }
+  .tilt-capx { display: flex; justify-content: space-between; font-size: 1.5cqw; color: var(--ink-2); margin-top: .4cqw; padding-left: 24cqw; }
+  .tilt-capx b { color: var(--ink); }
+
+  /* Body: one abstract | corpus */
+  .body { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 3cqw; }
+  .body section { display: flex; flex-direction: column; }
+  .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .quote { font-size: 2.05cqw; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; margin-bottom: 1.2cqw; text-wrap: balance; }
+  .fields { width: 100%; border-collapse: collapse; }
+  .fields th { text-align: left; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: .6cqw; }
+  .fields td { font-size: 1.65cqw; padding: .75cqw 1cqw .75cqw 0; border-top: .12cqw solid var(--rule); }
+  .fields td:first-child { color: var(--ink-2); }
+  .fields td.h { color: var(--accent); font-weight: 800; }
+  .fields td.b { font-weight: 800; }
+  .src { font-size: 1.4cqw; color: var(--ink-3); margin-top: .8cqw; line-height: 1.35; }
+
+  .pair { display: grid; gap: 1cqw; }
+  .pair .row { display: grid; grid-template-columns: 13.5cqw 1fr; align-items: center; column-gap: 1.4cqw; }
+  .pair .row b { font-size: 1.65cqw; font-weight: 700; }
+  .pair .track { height: 5cqw; background: rgba(17,17,17,.06); }
+  .pair .fill { height: 100%; background: var(--ink); display: flex; align-items: center; justify-content: flex-end; padding-right: 1.2cqw; }
+  .pair .harm .fill { background: var(--accent); }
+  .pair .fill .num { font-size: 3.4cqw; color: var(--paper); }
+  .pair .fill .num small { font-size: 2cqw; }
+  .pair-cap { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin: 0 0 1.2cqw; }
+  .funnel { display: flex; align-items: baseline; gap: 1cqw; margin-top: auto; padding-top: 1.2cqw; border-top: .12cqw solid var(--rule); flex-wrap: wrap; }
+  .funnel .num { font-size: 2.6cqw; }
+  .funnel span { font-size: 1.45cqw; color: var(--ink-2); }
+  .funnel i { font-style: normal; color: var(--ink-3); font-size: 1.8cqw; }
+
+  /* Apply: four actions in a 2x2 */
+  .apply { margin-top: 2.8cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: flex; flex-wrap: wrap; column-gap: 4cqw; row-gap: 1.2cqw; }
+  .apply li { display: flex; align-items: baseline; width: calc(50% - 2cqw); }
+  .apply li .num { flex: 0 0 4.6cqw; }
+  .apply li .num { font-size: 3cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 2.2cqw 0 2.4cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 1.8cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Stanford Medicine</span><span>32 / 38 · HAIC Workshop</span></div>
+
+    <h1>AI’s harms get <em>hedged, not tested.</em></h1>
+    <p class="lede"><strong>Under-reported Harm.</strong> 6,063 claims from abstracts on AI assistance and learning, harm vs. benefit inside one paper.</p>
+
+    <div class="tilt-head label"><span>Harm claims vs. benefit claims, same paper</span><span>Odds ratio · 95% CI · log scale</span></div>
+    <div class="tilt" role="img" aria-label="Harm claims are marked significant at 0.14 times the odds of benefit claims, and hedged at 2.02 times">
+      <div class="trow"><h3>Marked significant<small>about one-seventh the odds</small></h3>
+      <div class="plot"><div class="one"></div><div class="ci" style="left:19%;width:24%"></div><div class="dot" style="left:30%"></div><span class="val num" style="left:44.5%">0.14<small>×</small></span></div></div>
+      <div class="trow"><h3>Hedged<small>about twice the odds</small></h3>
+      <div class="plot"><div class="one"></div><div class="ci" style="left:76.3%;width:11.7%"></div><div class="dot" style="left:82%"></div><span class="val num" style="right:34%">2.02<small>×</small></span></div></div>
+      <div class="axis-row"><div class="axis"><span style="left:0%">0.03</span><span style="left:23.6%">0.1</span><span style="left:45%">0.3</span><span class="mid" style="left:68.5%">1× · no gap</span><span style="left:90%">3</span></div></div>
+    </div>
+
+    <div class="body">
+      <section>
+        <div class="sec-head label"><span>One abstract, two claims</span><span>2025 study</span></div>
+        <p class="quote">“Also, over-reliance on GenAI may hinder learning ability.”</p>
+        <table class="fields">
+          <thead><tr><th>Field</th><th>Harm claim</th><th>Benefit claim</th></tr></thead>
+          <tbody>
+            <tr><td>Statistics</td><td class="h">not stated</td><td class="b">significant</td></tr>
+            <tr><td>Strength</td><td class="h">hedged</td><td class="b">asserted</td></tr>
+            <tr><td>Population</td><td class="h">not stated</td><td class="b">students</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <div class="sec-head label"><span>Corpus-wide</span><span>No test stated</span></div>
+        <div class="pair">
+          <div class="row harm"><b>Harm claims</b><div class="track"><div class="fill" style="width:82.1%"><span class="num">82.1<small>%</small></span></div></div></div>
+          <div class="row"><b>Benefit claims</b><div class="track"><div class="fill" style="width:70.8%"><span class="num">70.8<small>%</small></span></div></div></div>
+        </div>
+        <p class="pair-cap" style="margin-top:1.2cqw">Most claims go untested. Harms go untested more.</p>
+        <div class="funnel"><span class="num">12,506</span><span>records</span><i>→</i><span class="num">1,402</span><span>papers</span></div>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>Reading and making AI evidence</span></div>
+      <ol>
+        <li><span class="num">01</span><div><h3>Ask how a harm was measured.</h3><p>“May hinder” with no test isn’t a finding.</p></div></li>
+        <li><span class="num">02</span><div><h3>Give harms the same rigor as wins.</h3><p>Same metric, same test, in every readout.</p></div></li>
+        <li><span class="num">03</span><div><h3>Plan the downside metric up front.</h3><p>Define over-reliance measures before launch.</p></div></li>
+        <li><span class="num">04</span><div><h3>Log evidence claim by claim.</h3><p>Tag each insight: tested, asserted or hedged.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>From the poster itself</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Abstracts only.</b><p>A harm may be tested in the full paper.</p></li>
+        <li><b><span class="num out">02</span>One coder.</b><p>The author, with no second coder yet.</p></li>
+        <li><b><span class="num out">03</span>Hedging is shaky.</b><p>Human agreement κ 0.38: provisional.</p></li>
+        <li><b><span class="num out">04</span>Reporting only.</b><p>Not a measure of harm caused by AI.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Is the gap in the papers or the abstracts?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>What does the full text say?</h3><p>Are untested harms tested deeper in the paper?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Why hedge harms?</h3><p>Weaker designs, reviewer pressure, or authors’ caution?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Beyond learning?</h3><p>Would workplace productivity studies show the same tilt?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

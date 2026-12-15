@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 · SpecHop</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is about time: agents sit idle while tools run, and SpecHop
+    overlaps that waiting. So the hero is a timeline (two Gantt rows on one
+    clock: wait-at-every-hop vs. guess-and-keep-going), with the headline
+    stats beside it. The bars are an illustration of the idea, as on the
+    photographed poster, not measured data; the caption says so.
+  - "Lossless" only holds because guesses are checked. Blind guessing is
+    fast but wrong, so the left body column is a face-off: checked vs.
+    blind, on one dataset (2Wiki), blind column in red.
+  - The speedup depends on how good and cheap the guesser is: a ladder of
+    speculators with bars, slow web search vs. fast local retrieval.
+  Left off on purpose: the RelLat* and k* formulas (theory a reader can't
+  use from a poster), the "Standard" bars in the results chart (no values
+  printed), MuSiQue / DeepResearch values (same pattern as 2Wiki), and the
+  latency-vs-compute curve for k threads (axis values too small to read).
+  No arXiv / OpenReview id is printed on the photo.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 86%; margin-bottom: 2.4cqw; }
+
+  /* Hero: timeline + stats */
+  .hero { display: grid; grid-template-columns: 1fr 19cqw; column-gap: 3cqw; border-top: .35cqw solid var(--ink); padding-top: 1.4cqw; }
+  .lane-name { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5cqw; display: flex; justify-content: space-between; }
+  .lane-name span:last-child { color: var(--ink-3); letter-spacing: .04em; text-transform: none; font-weight: 600; }
+  .lane { position: relative; height: 2.2cqw; margin-bottom: .45cqw; }
+  .lane i { position: absolute; top: 0; bottom: 0; font-style: normal; font-size: 1.35cqw; font-weight: 700; color: var(--paper); display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+  .lane .llm { background: var(--ink); }
+  .lane .call { background: var(--accent); }
+  .lane .guess { background: var(--paper); box-shadow: inset 0 0 0 .2cqw var(--ink); }
+  .lane .gone { border: .18cqw dashed var(--ink-3); color: var(--ink-3); font-weight: 600; }
+  .lane .ans { background: var(--ink); }
+  .gap-row { height: 1.4cqw; }
+  .finish { position: relative; height: 2.6cqw; border-top: .12cqw solid var(--rule); margin-top: .3cqw; }
+  .finish b { position: absolute; top: .5cqw; font-size: 1.45cqw; font-weight: 800; white-space: nowrap; }
+  .finish .sooner { left: 63.9%; color: var(--ink); }
+  .finish .later { font-weight: 600; }
+  .finish .later { right: 0; color: var(--ink-3); }
+  .legend { display: flex; gap: 2cqw; font-size: 1.35cqw; color: var(--ink-2); margin-top: .4cqw; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: .6cqw; }
+  .legend em { font-style: normal; margin-left: auto; color: var(--ink-3); }
+  .legend span::before { content: ""; width: 1.8cqw; height: 1.1cqw; background: var(--c); box-shadow: var(--s, none); }
+
+  .stats { display: flex; flex-direction: column; justify-content: space-between; border-left: .12cqw solid var(--rule); padding-left: 2.4cqw; }
+  .stat .num { font-size: 6.4cqw; display: block; }
+  .stat .num small { font-size: 3.4cqw; }
+  .stat.wait .num { color: var(--accent); }
+  .stat p { font-size: 1.45cqw; line-height: 1.3; color: var(--ink-2); margin-top: .4cqw; }
+
+  /* Body */
+  .mid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.2cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.3cqw; text-wrap: balance; }
+
+  .face { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .face > span { padding: 1.5cqw 0; border-top: .12cqw solid var(--rule); text-align: right; }
+  .face .hd { border-top: 0; padding-top: 0; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .face .hd.on { background: var(--ink); color: var(--paper); padding: .6cqw 1cqw; text-align: right; }
+  .face .hd.bad { color: var(--accent); padding: .6cqw 0; }
+  .face .row { text-align: left; font-size: 1.7cqw; font-weight: 700; }
+  .face .on { background: var(--ink); color: var(--paper); padding-right: 1cqw; }
+  .face .num { font-size: 3.6cqw; }
+  .face .num small { font-size: 2cqw; }
+  .face .bad .num { color: var(--accent); }
+  .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.1cqw; text-wrap: pretty; }
+  .note b { color: var(--ink); }
+
+  .ladder .rung { display: grid; grid-template-columns: 1fr auto; align-items: end; padding: .4cqw 0 .4cqw; border-bottom: .12cqw solid var(--rule); }
+  .ladder h3 { font-size: 1.7cqw; font-weight: 700; line-height: 1.15; }
+  .ladder h3 span { font-weight: 500; color: var(--ink-3); font-size: 1.4cqw; }
+  .ladder .num { font-size: 2.6cqw; }
+  .ladder .num small { font-size: 1.8cqw; }
+  .ladder .bar { grid-column: 1 / -1; height: .6cqw; background: rgba(17,17,17,.08); margin-top: .4cqw; }
+  .ladder .bar i { display: block; height: 100%; background: var(--ink); }
+  .ladder .fast .num, .ladder .fast h3 { color: var(--ink-3); }
+  .ladder .fast .bar i { background: var(--ink-3); }
+  .ladder .split { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-top: .9cqw; }
+
+  /* Apply */
+  .apply { margin-top: 2.2cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 1.8cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Univ. of Maryland</span><span>19 / 38 · Agent latency</span></div>
+
+    <h1>Guess the tool’s answer, <em>verify it later.</em></h1>
+    <p class="lede"><strong>SpecHop: Continuous Speculation for Multi-Hop Retrieval Agents.</strong> A fast guesser predicts search results so the agent never sits idle.</p>
+
+    <div class="hero">
+      <div class="clock" role="img" aria-label="Illustration: the standard agent waits for four sequential tool calls; SpecHop overlaps them using guessed results and finishes sooner">
+        <div class="lane-name"><span>Standard</span><span>waits at every hop</span></div>
+        <div class="lane"><i class="llm" style="left:0.0%;width:4.8%"></i><i class="call" style="left:4.8%;width:19.0%">call 1</i><i class="llm" style="left:23.8%;width:4.8%"></i><i class="call" style="left:28.6%;width:19.0%">call 2</i><i class="llm" style="left:47.6%;width:4.8%"></i><i class="call" style="left:52.4%;width:19.0%">call 3</i><i class="llm" style="left:71.4%;width:4.8%"></i><i class="call" style="left:76.2%;width:19.0%">call 4</i><i class="ans" style="left:95.2%;width:2.9%"></i></div>
+        <div class="gap-row"></div>
+        <div class="lane-name"><span>SpecHop</span><span>guesses, keeps going, checks</span></div>
+        <div class="lane"><i class="llm" style="left:0.0%;width:4.8%"></i><i class="call" style="left:4.8%;width:19.0%">call 1</i></div>
+        <div class="lane"><i class="guess" style="left:4.8%;width:1.9%"></i><i class="llm" style="left:6.7%;width:4.8%"></i><i class="call" style="left:11.4%;width:19.0%">call 2</i></div>
+        <div class="lane"><i class="guess" style="left:11.4%;width:1.9%"></i><i class="gone" style="left:13.3%;width:17.2%">wrong guess</i><i class="llm" style="left:30.5%;width:4.8%"></i><i class="call" style="left:35.2%;width:19.0%">call 3</i></div>
+        <div class="lane"><i class="guess" style="left:35.2%;width:1.9%"></i><i class="llm" style="left:37.1%;width:4.8%"></i><i class="call" style="left:41.9%;width:19.0%">call 4</i><i class="ans" style="left:61.0%;width:2.9%"></i></div>
+        <div class="finish"><b class="sooner">← same answer, sooner</b></div>
+        <div class="legend"><span style="--c:var(--ink)">LLM step</span><span style="--c:var(--accent)">Tool call (slow)</span><span style="--c:var(--paper);--s:inset 0 0 0 .2cqw var(--ink)">Guess (fast)</span><span style="--c:transparent;--s:inset 0 0 0 .18cqw var(--ink-3)">Discarded</span><em>Illustration</em></div>
+      </div>
+      <div class="stats">
+        <div class="stat wait"><span class="num">73<small>%</small></span><p>of a deep-research agent’s time is spent waiting on search</p></div>
+        <div class="stat"><span class="num">0</span><p>accuracy lost: guesses are checked before they count</p></div>
+      </div>
+    </div>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>Why verify</span><span>2Wiki · web search</span></div>
+        <h2>Blind guessing is fast, and wrong.</h2>
+        <div class="face">
+          <span class="hd"></span><span class="hd on">SpecHop</span><span class="hd bad">Trust guesses</span>
+          <span class="row">Accuracy (EM)</span><span class="on"><span class="num">69.3</span></span><span class="bad"><span class="num">38.7</span></span>
+          <span class="row">Latency</span><span class="on"><span class="num">16.1<small>s</small></span></span><span class="bad"><span class="num">2.5<small>s</small></span></span>
+        </div>
+        <p class="note">The check costs little: <b>verifier precision 0.996.</b> Same pattern on MuSiQue and a deep-research set.</p>
+      </section>
+
+      <section class="ladder">
+        <div class="sec-head label"><span>Speedup by guesser</span><span>2Wiki · web search</span></div>
+        <h2>Better guesser, bigger gain.</h2>
+        <div class="rung"><h3>GPT-4o</h3><span class="num">40<small>%</small></span><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="rung"><h3>GPT-4o mini</h3><span class="num">24<small>%</small></span><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="rung"><h3>Llama 3.1 8B</h3><span class="num">22<small>%</small></span><div class="bar"><i style="width:55%"></i></div></div>
+        <div class="rung"><h3>Qwen 3 8B</h3><span class="num">12<small>%</small></span><div class="bar"><i style="width:30%"></i></div></div>
+        <div class="split">Fast local retrieval (E5) instead</div>
+        <div class="rung fast"><h3>Llama 3.1 8B · Qwen 3 8B</h3><span class="num">9 · 5<small>%</small></span><div class="bar"><i style="width:22.5%"></i></div></div>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For agent latency as UX</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Measure where agent time goes.</h3><p>Split waiting from thinking before tuning models.</p></li>
+        <li><span class="num">02</span><h3>Show provisional work, labeled.</h3><p>Let users see steps built on unconfirmed results.</p></li>
+        <li><span class="num">03</span><h3>Never commit an unchecked guess.</h3><p>Verify before results reach the answer or an action.</p></li>
+        <li><span class="num">04</span><h3>Speculate only on slow tools.</h3><p>Fast lookups leave little time to win back.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Q&amp;A tasks.</b><p>Multi-hop Q&amp;A plus one deep-research set.</p></li>
+        <li><b><span class="num out">02</span>Extra compute.</b><p>Threads trade more LLM calls for lower latency.</p></li>
+        <li><b><span class="num out">03</span>Read-only tools.</b><p>Search and retrieval; tools with side effects untested.</p></li>
+        <li><b><span class="num out">04</span>“Up to” 40%.</b><p>Smaller guessers give far smaller gains.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Don’t make the agent wait</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Write actions?</h3><p>Can you speculate past a tool that changes state?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Show users guesses?</h3><p>Does showing speculative steps build or erode trust?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Cache or small model?</h3><p>Which guesser wins on real, repeated workloads?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 · AndroidReality</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The core finding is that every agent drops when the phone misbehaves,
+    by different amounts. That's a ranking of drops, so the hero is a
+    dumbbell chart: one row per agent, clean score (hollow) to perturbed
+    score (red), sorted by the size of the drop.
+  - The diagnosis is four failure modes, and the paper's fix (TTIR) pairs
+    one check and one recovery with each mode. So the body is a four-row
+    chain table: what breaks -> how it's caught -> how it recovers.
+  - TTIR's result is small next to that, so it is one strip.
+  Left off on purpose: the per-category State / Action / Transition columns
+  and the Delta-step columns (too fine; the bullets' takeaways are used
+  instead), the case-study screens, and the MDP formalism. The UI-TARS
+  clean scores are "reported by the original paper" on the photo, so the
+  hero marks them with a dagger. No arXiv / OpenReview id is printed.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.6cqw; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 84%; margin-bottom: 2.4cqw; }
+
+  /* Hero: dumbbells */
+  .hero-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: .8cqw; }
+  .hero-head .label:last-child { color: var(--ink-3); }
+  .key { display: inline-flex; align-items: center; gap: .6cqw; margin-left: 1.6cqw; }
+  .key::before { content: ""; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; }
+  .key.clean::before { border: .25cqw solid var(--ink); }
+  .key.pert::before { background: var(--accent); }
+  .bells { display: grid; grid-template-columns: 17cqw 1fr 7cqw; column-gap: 1.6cqw; align-items: center; }
+  .bells .name { font-size: 1.5cqw; font-weight: 600; white-space: nowrap; padding: .35cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .bells .name sup { font-size: 1.35cqw; color: var(--ink-3); }
+  .track { position: relative; height: 100%; border-bottom: .12cqw solid var(--rule);
+           background: linear-gradient(90deg, rgba(17,17,17,.1) .1cqw, transparent .1cqw) 0 0 / calc(100% / 7) 100%; }
+  .track i { position: absolute; top: 50%; height: .45cqw; background: var(--accent); transform: translateY(-50%); }
+  .track i::before, .track i::after { content: ""; position: absolute; top: 50%; width: 1.5cqw; height: 1.5cqw; border-radius: 50%; transform: translate(-50%, -50%); }
+  .track i::before { left: 0; background: var(--accent); }
+  .track i::after { left: 100%; background: var(--paper); border: .25cqw solid var(--ink); }
+  .bells .drop { font-size: 2.3cqw; color: var(--accent); text-align: right; padding: .3cqw 0; border-bottom: .12cqw solid var(--rule); align-self: stretch; display: flex; align-items: center; justify-content: flex-end; }
+  .bells .drop.top { font-size: 2.3cqw; }
+  .scale { display: grid; grid-template-columns: 17cqw 1fr 7cqw; column-gap: 1.6cqw; margin-top: .5cqw; }
+  .scale div { display: flex; justify-content: space-between; font-size: 1.35cqw; color: var(--ink-3); }
+  .scale span:last-child { font-size: 1.35cqw; color: var(--ink-3); text-align: right; }
+
+  /* Body: failure chain */
+  .modes { margin-top: 2.2cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .modes h2 { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
+  .chain { display: flex; flex-direction: column; gap: .5cqw; }
+  .chain .row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; column-gap: .5cqw; }
+  .chain .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .chain .h.bad { color: var(--accent); }
+  .chain .m, .chain .c, .chain .r { display: flex; align-items: baseline; padding: .8cqw 1.2cqw; font-size: 1.55cqw; line-height: 1.25; }
+  .chain .m { background: #f6dcd6; border-left: .5cqw solid var(--accent); font-size: 1.75cqw; font-weight: 800; letter-spacing: -.01em; justify-content: space-between; gap: 1cqw; }
+  .chain .m i { font-style: normal; font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .chain .c { background: #e8e4da; font-weight: 600; }
+  .chain .r { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .ttir { display: grid; grid-template-columns: 1.35fr 2fr; column-gap: 2cqw; align-items: center; margin-top: 1.2cqw; }
+  .ttir p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
+  .ttir p b { color: var(--ink); }
+  .fails { display: flex; justify-content: space-between; }
+  .fails div { font-size: 1.35cqw; color: var(--ink-3); }
+  .fails .num { display: block; font-size: 3cqw; color: var(--ink); margin-bottom: .3cqw; }
+  .fails .num s { color: var(--ink-3); text-decoration-thickness: .2cqw; }
+
+  /* Apply */
+  .apply { margin-top: 2.2cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 1.8cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Arizona State</span><span>18 / 38 · Mobile agent robustness</span></div>
+
+    <h1>Interruptions <em>break phone agents.</em></h1>
+    <p class="lede"><strong>AndroidReality: How Far Are Mobile Agents from the Real World?</strong> Pop-ups, slow screens, layout shifts and dropped taps, injected into 116 Android tasks.</p>
+
+    <div class="hero-head"><span class="label">Overall success, % · every agent drops</span><span class="label"><span class="key clean">Clean</span><span class="key pert">Perturbed</span></span></div>
+    <div class="bells" role="img" aria-label="Clean vs perturbed success for eight agents, sorted by drop">
+      <span class="name">UI-TARS-1.5-7B<sup>†</sup></span><span class="track"><i style="left:39.4%;width:52.3%"></i></span><span class="num drop top">−36.6</span>
+      <span class="name">GUI-Owl-1.5-32B</span><span class="track"><i style="left:61.6%;width:35.1%"></i></span><span class="num drop">−24.6</span>
+      <span class="name">GUI-Owl-32B</span><span class="track"><i style="left:59.7%;width:32.7%"></i></span><span class="num drop">−22.9</span>
+      <span class="name">GUI-Owl-1.5-2B</span><span class="track"><i style="left:37.6%;width:32%"></i></span><span class="num drop">−22.4</span>
+      <span class="name">GUI-Owl-1.5-8B</span><span class="track"><i style="left:53%;width:28.3%"></i></span><span class="num drop">−19.8</span>
+      <span class="name">GUI-Owl-7B</span><span class="track"><i style="left:69%;width:22.1%"></i></span><span class="num drop">−15.5</span>
+      <span class="name">GUI-Owl-1.5-4B</span><span class="track"><i style="left:42.5%;width:19.1%"></i></span><span class="num drop">−13.4</span>
+      <span class="name">UI-TARS-7B-SFT<sup>†</sup></span><span class="track"><i style="left:36.9%;width:10.2%"></i></span><span class="num drop">−7.1</span>
+    </div>
+    <div class="scale"><span style="font-size:1.35cqw;color:var(--ink-3)">† as reported</span><div><span>0</span><span>35</span><span>70%</span></div><span>pts</span></div>
+
+    <section class="modes">
+      <div class="sec-head label"><span>Four failure modes, four fixes</span><span>57 of 60 failed GUI-Owl-7B runs</span></div>
+      <div class="chain">
+        <div class="row hd"><span class="h bad">What goes wrong</span><span class="h">Check before each action</span><span class="h">Recovery</span></div>
+        <div class="row"><b class="m">Taps a stale spot <i>layout moved</i></b><span class="c">Stuck-loop detection</span><span class="r">Try another target or route</span></div>
+        <div class="row"><b class="m">Misses a dropped tap <i>silent failure</i></b><span class="c">Action-effect verification</span><span class="r">Reach the effect another way</span></div>
+        <div class="row"><b class="m">Follows the pop-up <i>off-task</i></b><span class="c">Interference detection</span><span class="r">Dismiss it</span></div>
+        <div class="row"><b class="m">Loses its place <i>goal drift</i></b><span class="c">Task-alignment check</span><span class="r">Return to the task</span></div>
+      </div>
+      <div class="ttir">
+        <p><b>TTIR</b>, training-free, runs these checks with the agent’s own model. Failed tasks:</p>
+        <div class="fails">
+          <div><span class="num"><s>60</s> 50</span>GUI-Owl-7B</div>
+          <div><span class="num"><s>73</s> 48</span>GUI-Owl-1.5-8B</div>
+          <div><span class="num"><s>68</s> 49</span>GUI-Owl-32B</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For agents that operate UIs</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Inject disruptions into evals.</h3><p>Add pop-ups, delays and layout shifts to test runs.</p></li>
+        <li><span class="num">02</span><h3>Confirm effects, not clicks.</h3><p>Check the screen really changed after each step.</p></li>
+        <li><span class="num">03</span><h3>Keep the goal on screen.</h3><p>After any detour, show the task and the current step.</p></li>
+        <li><span class="num">04</span><h3>Report failures by cause.</h3><p>Break success down by disruption, not one score.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Android only.</b><p>Emulated phone tasks from AndroidWorld.</p></li>
+        <li><b><span class="num out">02</span>Open models.</b><p>Eight open-source agents, 2B–32B.</p></li>
+        <li><b><span class="num out">03</span>Thin error sample.</b><p>Failure modes come from one agent’s runs.</p></li>
+        <li><b><span class="num out">04</span>Injected noise.</b><p>One fixed disruption per task, not live use.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Design for the messy screen</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Worst disruption?</h3><p>Is one of the 24 types behind most failures?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Cost of checking?</h3><p>Latency of a vision check before every action?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Why no size gain?</h3><p>The 32B models dropped more than the 7B one.</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

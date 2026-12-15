@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Self-Compacting LM Agents</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is about timing, and the poster's own example tells it as a
+    story: the same search task run three ways. So the hero is three step
+    tracks on one time axis. No compaction runs out of room; a fixed clock
+    summarizes mid-search and drops verified facts (struck through in red);
+    SelfCompact summarizes right after each fact is confirmed.
+  - The mechanism is a short checklist, so it is drawn as a checklist card
+    (fire only if three yes and one no) beside the results.
+  - Results are one row of three models: accuracy and the cost cut together,
+    because "more accurate at about half the cost" is the claim.
+  Left off on purpose: the competition-math bars (kept only as "best in 11 of
+  12 settings"), the coding transfer bars, the keep-last-N / delete-all
+  baselines, the algorithm box, and per-model fixed-interval scores (only the
+  best baseline per model is shown, once).
+  Source: photo of the poster. No arXiv ID printed.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.2cqw; }
+  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+
+  /* Hero: three tracks */
+  .tr-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
+  .tr-head span:last-child { color: var(--ink-3); }
+  .track { display: grid; grid-template-columns: 14.5cqw 1fr; column-gap: 1.2cqw; align-items: center; padding: .8cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .track .who b { display: block; white-space: nowrap; font-size: 1.8cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+  .track .who span { font-size: 1.4cqw; color: var(--ink-2); }
+  .steps { display: flex; align-items: center; gap: .5cqw; }
+  .c { font-size: 1.45cqw; font-weight: 600; padding: .8cqw .9cqw; background: #e8e4da; white-space: nowrap; line-height: 1; }
+  .c.q { background: none; border: .2cqw solid var(--ink); font-weight: 800; }
+  .c.s { background: var(--ink); color: var(--paper); font-weight: 800; padding: .85cqw .9cqw; }
+  .c.s.bad { background: var(--accent); }
+  .c.long { flex: 1; color: var(--ink-2); font-weight: 500; }
+  .c.gone { background: none; border: .2cqw dashed var(--accent); color: var(--accent); text-decoration: line-through; }
+  .c.redo { background: none; border: .2cqw dashed var(--ink-3); color: var(--ink-3); font-weight: 500; }
+  .end { margin-left: auto; font-size: 1.6cqw; font-weight: 800; white-space: nowrap; padding-left: .6cqw; }
+  .end.bad { color: var(--accent); }
+  .tr-key { display: flex; gap: 2.4cqw; margin-top: 1cqw; font-size: 1.4cqw; color: var(--ink-2); }
+  .tr-key i { display: inline-block; width: 1.4cqw; height: 1.4cqw; vertical-align: -.2cqw; margin-right: .5cqw; font-style: normal; }
+
+  /* Mid: rubric card | results */
+  .mid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 4cqw; margin-top: 2.4cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .mid h2 { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
+  .card { background: #e8e4da; padding: .8cqw 1.6cqw 1cqw; }
+  .ck { display: grid; grid-template-columns: 3.6cqw 1fr auto; align-items: baseline; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .ck .id { font-size: 1.4cqw; font-weight: 800; color: var(--ink-3); letter-spacing: .04em; }
+  .ck b { font-size: 1.75cqw; font-weight: 800; letter-spacing: -.01em; }
+  .ck p { font-size: 1.45cqw; color: var(--ink-2); line-height: 1.3; grid-column: 2; }
+  .ck .yn { grid-row: 1; grid-column: 3; font-size: 1.4cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .ck.no .yn { color: var(--accent); }
+  .fire { margin-top: .7cqw; font-size: 1.6cqw; font-weight: 800; }
+
+  .res { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2cqw; }
+  .res > div { border-top: .12cqw solid var(--rule); padding-top: .9cqw; }
+  .res .m { font-size: 1.45cqw; font-weight: 700; display: block; margin-bottom: .8cqw; }
+  .res .num { font-size: 4.4cqw; display: block; }
+  .res .vs { font-size: 1.4cqw; color: var(--ink-3); display: block; margin: .5cqw 0 .8cqw; }
+  .res .cut { font-size: 3cqw; color: var(--accent); display: block; }
+  .res .cutl { font-size: 1.4cqw; color: var(--ink-2); display: block; margin-top: .4cqw; }
+  .also { margin-top: 2.6cqw; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2cqw; }
+  .also div { border-left: .4cqw solid var(--ink); padding-left: 1.2cqw; }
+  .also b { display: block; font-size: 1.75cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; margin-bottom: .3cqw; }
+  .also p { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
+
+  /* Apply */
+  .apply { margin-top: 2.4cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .5cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 1.8cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Johns Hopkins &amp; Apple</span><span>08 / 38 · Poster session</span></div>
+
+    <h1>Compact on judgment, <em>not on a clock.</em></h1>
+    <p class="lede"><strong>Self-Compacting Language Model Agents.</strong> The agent checks a short rubric and summarizes its own context only when a piece of work is done.</p>
+
+    <div class="tr-head label"><span>One search task, three ways</span><span>BrowseComp · find a rare fungus</span></div>
+    <div class="track">
+      <div class="who"><b>No compaction</b></div>
+      <div class="steps"><span class="c q">Q</span><span class="c long">a few searches, then a 30K-token monologue …</span><span class="end bad">✗ No answer</span></div>
+    </div>
+    <div class="track">
+      <div class="who"><b>Fixed interval</b></div>
+      <div class="steps"><span class="c q">Q</span><span class="c gone">Agaricus ✓</span><span class="c gone">Bon 1983 ✓</span><span class="c s bad">S</span><span class="c redo">re-search …</span><span class="c s bad">S</span><span class="end bad">✗ Morel</span></div>
+    </div>
+    <div class="track">
+      <div class="who"><b>SelfCompact</b></div>
+      <div class="steps"><span class="c q">Q</span><span class="c">Agaricus ✓</span><span class="c s">S</span><span class="c">Bon 1983 ✓</span><span class="c s">S</span><span class="c">Harryhausen ✓</span><span class="c s">S</span><span class="end">✓ Medusa</span></div>
+    </div>
+    <div class="tr-key"><span><i style="background:var(--ink)"></i>S = summary fires · fixed interval: every 30% of the window</span><span><i style="border:.2cqw dashed var(--accent)"></i>Fact verified, then lost in a mid-search summary</span></div>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>The rubric</span><span>Agentic search</span></div>
+        <div class="card">
+          <div class="ck"><span class="id">C1</span><b>Closed unit</b><span class="yn">Yes</span><p>Last step finished a tool call</p></div>
+          <div class="ck"><span class="id">C2</span><b>Summarizable</b><span class="yn">Yes</span><p>3–5 key facts, with citations</p></div>
+          <div class="ck"><span class="id">C3</span><b>Progress</b><span class="yn">Yes</span><p>Something new since the last summary</p></div>
+          <div class="ck no"><span class="id">N1</span><b>Stuck</b><span class="yn">No</span><p>≥3 of the last 4 searches found nothing</p></div>
+          <div class="fire">Fire only if C1–C3 are yes and N1 is no.</div>
+        </div>
+      </section>
+      <section>
+        <div class="sec-head label"><span>Results</span><span>Search · cost vs. none</span></div>
+                <div class="res">
+          <div><span class="m">GLM-4.7-Flash</span><span class="num">46.4</span><span class="vs">best baseline 41.5</span><span class="cut num">−46%</span><span class="cutl">cost</span></div>
+          <div><span class="m">MiniMax-M2.5</span><span class="num">63.9</span><span class="vs">best baseline 59.6</span><span class="cut num">−58%</span><span class="cutl">cost</span></div>
+          <div><span class="m">MiMo-V2-Flash</span><span class="num">59.2</span><span class="vs">best baseline 55.4</span><span class="cut num">−48%</span><span class="cutl">cost</span></div>
+        </div>
+        <div class="also">
+          <div><b>The rubric is the key.</b><p>Tool without rubric: 41.0 vs 46.4 on search.</p></div>
+          <div><b>Math: best in 11 of 12.</b><p>Four Qwen models, three contests.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>Long investigations</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Write a “when to recap” rubric.</h3><p>Closed step, citable facts, progress, not stuck.</p></li>
+        <li><span class="num">02</span><h3>Recaps keep facts and sources.</h3><p>Show confirmed findings, each linked to its evidence.</p></li>
+        <li><span class="num">03</span><h3>Mark compaction in the timeline.</h3><p>Let analysts expand what the agent folded away.</p></li>
+        <li><span class="num">04</span><h3>Track cost per question.</h3><p>Put spend next to accuracy in agent reviews.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Puzzle tasks.</b><p>Web search puzzles and contest math, not ops data.</p></li>
+        <li><b><span class="num out">02</span>Small models.</b><p>One frontier model, tested only on coding.</p></li>
+        <li><b><span class="num out">03</span>Custom rubrics.</b><p>Search and math each needed their own.</p></li>
+        <li><b><span class="num out">04</span>One example.</b><p>The fungus story is illustrative, not typical.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Who decides what to forget?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Who writes a new rubric?</h3><p>Could the agent draft one for a new domain?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>What do summaries still lose?</h3><p>Is a verified fact ever dropped under the rubric?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>What does the probe cost?</h3><p>How often does it fire and say no?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

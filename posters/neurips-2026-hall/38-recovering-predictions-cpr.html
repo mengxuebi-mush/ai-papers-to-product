@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>38 · Recovering Predictions</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is "one thing moves, the other stays": prediction error drops
+    a lot while decision quality (regret) holds. So the hero is two paired
+    bars, before and after: the error bar shrinks, the regret bars match.
+  - The idea is geometric: many predictions lead to the same decision (an
+    "optimality cone"), so a prediction can move inside the cone toward the
+    truth. Drawn as one simple wedge diagram beside three steps.
+  - The rest of the evidence is a small before/after table on the other
+    three tasks for the same method, with the one place regret rose in red.
+  Left off on purpose: the other four DFL methods (PFYL, DBB, LAVA, PEAR;
+  the poster says MSE drops for all five, which is stated once in words),
+  the plain-MSE baseline row, the hybrid-objective scatter plots and the
+  problem-shift bar charts (values not readable from the photo), and the
+  QP formulas.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.6cqw; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 84%; margin-bottom: 2.4cqw; }
+
+  /* Hero: what moves vs what stays */
+  .hero-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; }
+  .hero-head span:last-child { color: var(--ink-3); }
+  .pairs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; }
+  .pair h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin-bottom: .3cqw; }
+  .pair .sub { font-size: 1.45cqw; color: var(--ink-2); margin-bottom: 1.2cqw; }
+  .bar-row { display: grid; grid-template-columns: 7cqw 1fr; column-gap: 1cqw; align-items: center; margin-bottom: .7cqw; }
+  .bar-row .who { font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .bar-row .b { display: grid; grid-template-columns: minmax(0,1fr) 12.5cqw; column-gap: 1cqw; align-items: center; }
+  .bar-row .b i { display: block; height: 4.4cqw; }
+  .bar-row .b .num { font-size: 3.1cqw; white-space: nowrap; text-align: right; }
+  .before .b i { background: #bdb8ad; }
+  .before .b .num { color: var(--ink-3); }
+  .after .b i { background: var(--ink); }
+  .moves .after .b i { background: var(--accent); }
+  .moves .after .b .num { color: var(--accent); }
+  .pair .verdict { font-size: 1.6cqw; font-weight: 800; margin-top: .6cqw; letter-spacing: -.005em; }
+  .moves .verdict { color: var(--accent); }
+  .hero-cap { font-size: 1.45cqw; color: var(--ink-3); margin-top: 1.2cqw; }
+
+  /* Middle: idea | other tasks */
+  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
+  .mid section { display: flex; flex-direction: column; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
+  .cone { display: grid; grid-template-columns: 14cqw 1fr; column-gap: 1.8cqw; align-items: center; }
+  .cone svg { width: 100%; height: auto; display: block; }
+  .cone ol { list-style: none; display: grid; gap: .9cqw; }
+  .cone li { font-size: 1.5cqw; line-height: 1.3; color: var(--ink-2); }
+  .cone li b { display: block; font-size: 1.85cqw; color: var(--ink); font-weight: 800; letter-spacing: -.01em; }
+  .key { display: flex; gap: 1.6cqw; margin-top: 1cqw; font-size: 1.4cqw; color: var(--ink-2); }
+  .key i { display: inline-block; width: 1.2cqw; height: 1.2cqw; border-radius: 50%; margin-right: .5cqw; vertical-align: -.1cqw; }
+
+  .tbl { display: grid; grid-template-columns: 1.3fr 1.4fr 1.4fr; }
+  .tbl > span { padding: .8cqw .4cqw; border-bottom: .12cqw solid var(--rule); font-size: 1.65cqw; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: .35cqw solid var(--ink); }
+  .tbl .from { color: var(--ink-3); font-weight: 400; }
+  .tbl .up { color: var(--accent); font-weight: 800; }
+  .tbl-cap { font-size: 1.45cqw; color: var(--ink-2); margin-top: 1cqw; line-height: 1.35; }
+  .tbl-cap b { color: var(--accent); }
+
+  /* Apply */
+  .apply { margin-top: 2.4cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UNIST · LinqAlpha</span><span>38 / 38 · Workshop on ML×OR</span></div>
+
+    <h1>Fix the forecast, <em>keep the decision.</em></h1>
+    <p class="lede"><strong>Recovering Predictions without Regretting Decisions.</strong> Decision-tuned models forecast badly. A post-training fix repairs that.</p>
+
+    <div class="hero-head label"><span>SPO+ on Energy-1 · before → after the fix</span><span>Lower is better</span></div>
+    <div class="pairs">
+      <div class="pair moves">
+        <h2>Prediction error</h2>
+        <p class="sub">MSE of the forecast itself</p>
+        <div class="bar-row before"><span class="who">Before</span><div class="b"><i style="width:100%"></i><span class="num">4114</span></div></div>
+        <div class="bar-row after"><span class="who">After</span><div class="b"><i style="width:18.4%"></i><span class="num">757</span></div></div>
+        <p class="verdict">Cut by more than 80%.</p>
+      </div>
+      <div class="pair stays">
+        <h2>Decision regret</h2>
+        <p class="sub">% worse than the best decision</p>
+        <div class="bar-row before"><span class="who">Before</span><div class="b"><i style="width:100%"></i><span class="num">1.6262</span></div></div>
+        <div class="bar-row after"><span class="who">After</span><div class="b"><i style="width:99.96%"></i><span class="num">1.6255</span></div></div>
+        <p class="verdict">Unchanged.</p>
+      </div>
+    </div>
+    <p class="hero-cap">Bars to scale. Mean of 5 seeds on a synthetic task.</p>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>The idea</span><span>Optimality cone</span></div>
+        <h2>Many forecasts, one decision.</h2>
+        <div class="cone">
+          <div class="fig"><svg viewBox="0 0 100 100" role="img" aria-label="A wedge of forecasts that all lead to the same decision. The forecast moves inside the wedge toward the truth.">
+            <polygon points="8,92 96,20 96,96" fill="#e8e4da" stroke="#111" stroke-width="1.2"/>
+            <circle cx="88" cy="84" r="5" fill="#bdb8ad" stroke="#111" stroke-width="1"/>
+            <circle cx="62" cy="52" r="5" fill="#111"/>
+            <circle cx="56" cy="34" r="5" fill="#e0301e"/>
+            <line x1="84" y1="80" x2="66" y2="57" stroke="#111" stroke-width="1.6" stroke-dasharray="3 2"/>
+          </svg></div>
+          <ol>
+            <li><b>Keep the decision.</b>Find forecasts with the same choice.</li>
+            <li><b>Move toward truth.</b>Pick the one closest to the data.</li>
+            <li><b>One convex fix.</b>Refit the last layer only.</li>
+          </ol>
+        </div>
+        <div class="key"><span><i style="background:#bdb8ad;border:.12cqw solid #111"></i>trained forecast</span><span><i style="background:#111"></i>corrected</span><span><i style="background:#e0301e"></i>truth</span></div>
+      </section>
+
+      <section>
+        <div class="sec-head label"><span>Other tasks</span><span>Same method, SPO+</span></div>
+        <h2>Error falls on every task.</h2>
+        <div class="tbl">
+          <span class="h">Task</span><span class="h">MSE</span><span class="h">Regret %</span>
+          <span>Shortest path</span><span><span class="from">8.58 →</span> 4.36</span><span><span class="from">4.40 →</span> <span class="up">4.77</span></span>
+          <span>Knapsack</span><span><span class="from">146 →</span> 138</span><span><span class="from">0.773 →</span> 0.779</span>
+          <span>Energy-2</span><span><span class="from">5906 →</span> 749</span><span><span class="from">2.078 →</span> 2.078</span>
+        </div>
+        <p class="tbl-cap">MSE drops for all five decision-focused methods tested. <b>On shortest path, test regret rose a little.</b></p>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>Transferable lessons, not features</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Judge the decision, not the score.</h3><p>Evaluate agents on the action taken.</p></li>
+        <li><span class="num">02</span><h3>Keep shown numbers credible.</h3><p>Right action, wild forecast: trust still drops.</p></li>
+        <li><span class="num">03</span><h3>Fix without moving behavior.</h3><p>Bound fixes so decisions can’t shift.</p></li>
+        <li><span class="num">04</span><h3>Plan for the problem to change.</h3><p>Accurate forecasts held up better.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Synthetic tasks.</b><p>All results use generated data.</p></li>
+        <li><b><span class="num out">02</span>Narrow guarantee.</b><p>Holds on the correction set, not new test data.</p></li>
+        <li><b><span class="num out">03</span>Last layer only.</b><p>Corrects a linear head on fixed features.</p></li>
+        <li><b><span class="num out">04</span>Workshop paper.</b><p>Early work at the ML×OR workshop.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Optimize for the decision</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Why does test regret creep up?</h3><p>On shortest path, what moves the decisions?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Can it reach deeper layers?</h3><p>Nonlinear models, or the whole network?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Does it hold on real data?</h3><p>Real energy or routing data, not synthetic?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

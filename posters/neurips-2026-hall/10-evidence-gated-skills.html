@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Learning What to Keep</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The representation result is a classification on two axes: is the
+    recipe matched to its goal (misaligned / intact) × are parameters pulled
+    into argument slots (no / yes). So the hero draws the actual 2×2 grid,
+    with only the intact + slots cell filled black. The no-memory baselines
+    sit in a strip under it. The paper's own example skill card sits beside
+    it so "slots" is concrete.
+  - The retention idea is a gate: run with and without the candidate, add
+    up the evidence, keep at the first crossing. Drawn as a three-step flow,
+    with a two-row face-off (keep-if-average-positive vs. the gate) across
+    the three benchmarks.
+  Left off on purpose: the anytime-valid formula, the terminal-gate column
+  (equal to the gate within ±0.01; kept as one line), and the per-bar
+  execution-round chart except the intact pair. Note: on the photo the bar
+  heights in the success chart don't match their printed labels; the
+  printed labels (which match the text) are used.
+  Source: photo of the poster. Workshop paper; no arXiv ID printed.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.2cqw; }
+  .lede { max-width: 92%; margin-bottom: 2.2cqw; }
+
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+
+  /* Hero: 2x2 grid + skill card */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 3.6cqw; }
+  .hero h2, .keep h2 { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
+  .grid2 { display: grid; grid-template-columns: 11cqw 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: .5cqw; }
+  .grid2 .ch, .grid2 .rh { font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .grid2 .ch { text-align: center; padding-bottom: .3cqw; }
+  .grid2 .rh { display: flex; flex-direction: column; justify-content: center; }
+  .grid2 .rh small { font-size: 1.35cqw; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: .3cqw; }
+  .cell { background: #e8e4da; padding: 1cqw 1.4cqw; display: flex; flex-direction: column; justify-content: space-between; min-height: 7cqw; justify-content: center; }
+  .cell .num { font-size: 5cqw; }
+  .cell .num small { font-size: 2.6cqw; }
+  .cell.win { background: var(--ink); color: var(--paper); }
+  .cell.flat .num { color: var(--ink-3); }
+  .base { display: flex; gap: 2cqw; flex-wrap: wrap; align-items: baseline; margin-top: 1cqw; font-size: 1.45cqw; color: var(--ink-2); }
+  .base b { font-weight: 800; color: var(--accent); font-size: 1.8cqw; }
+
+  .card { border: .2cqw solid var(--ink); padding: 1.1cqw 1.5cqw; }
+  .card .k { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); display: block; margin-top: .9cqw; }
+  .card .k:first-child { margin-top: 0; }
+  .card p { font-size: 1.6cqw; line-height: 1.3; margin-top: .25cqw; }
+  .card code { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 2.1cqw; font-weight: 700; margin-top: .4cqw; letter-spacing: -.02em; }
+  .card code em { font-style: normal; color: var(--accent); }
+  .card .bind { margin-top: 1.1cqw; padding-top: .9cqw; border-top: .12cqw solid var(--rule); font-size: 1.5cqw; line-height: 1.35; color: var(--ink-2); }
+  .card .bind b { color: var(--ink); }
+
+  /* Retention: gate flow + face-off */
+  .keep { margin-top: 2.4cqw; }
+  .keep-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 3.6cqw; align-items: start; }
+  .flow { display: grid; gap: .5cqw; }
+  .fs { display: grid; grid-template-columns: 3.4cqw 1fr; column-gap: 1cqw; align-items: baseline; padding: .6cqw 1.2cqw; background: #e8e4da; }
+  .fs:last-child { background: var(--ink); color: var(--paper); }
+  .fs .num { font-size: 2.6cqw; }
+  .fs b { display: block; font-size: 1.8cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+  .fs p { font-size: 1.45cqw; line-height: 1.3; color: var(--ink-2); }
+  .fs:last-child p { color: rgba(243,240,232,.75); }
+  .fo { display: grid; grid-template-columns: 1fr 10cqw 10cqw; border-top: .35cqw solid var(--ink); }
+  .fo > div { padding: .75cqw 1cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: center; }
+  .fo .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; justify-content: center; text-align: center; line-height: 1.2; }
+  .fo .m { font-size: 1.65cqw; font-weight: 700; padding-left: 0; }
+  .fo .v { justify-content: center; }
+  .fo .v .num { font-size: 2.7cqw; }
+  .fo .v.win { background: var(--ink); color: var(--paper); }
+  .keep .note { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); margin-top: .9cqw; text-wrap: pretty; }
+
+  /* Apply */
+  .apply { margin-top: 2.4cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .5cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 1.8cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UMass, Harvard &amp; TikTok</span><span>10 / 38 · TTCL Workshop</span></div>
+
+    <h1>Keep only skills that <em>prove they help.</em></h1>
+    <p class="lede"><strong>Learning What to Keep.</strong> A frozen agent stores procedures as goal-matched templates with slots, and admits one only when paired runs show a gain.</p>
+
+    <div class="hero">
+      <section>
+        <div class="sec-head label"><span>Reusable skills</span><span>Success · GPT-5.4</span></div>
+        <div class="grid2" role="img" aria-label="Task success: misaligned recipe without slots 54.0%, with slots 55.9%; intact recipe without slots 71.6%, with slots 85.2%.">
+          <div></div><div class="ch">No slots</div><div class="ch">Slots</div>
+          <div class="rh">Misaligned<small>recipe swapped to another goal</small></div>
+          <div class="cell flat"><span class="num">54.0<small>%</small></span></div>
+          <div class="cell flat"><span class="num">55.9<small>%</small></span></div>
+          <div class="rh">Intact<small>recipe matches its goal</small></div>
+          <div class="cell"><span class="num">71.6<small>%</small></span></div>
+          <div class="cell win"><span class="num">85.2<small>%</small></span></div>
+        </div>
+        <div class="base"><span>No memory <b>49.7%</b></span><span>API notes <b>52.0%</b></span><span>Code rounds 27.48 → 24.06</span></div>
+      </section>
+      <section>
+        <div class="sec-head label"><span>One kept skill</span><span>AppWorld</span></div>
+        <div class="card">
+          <span class="k">Goal</span><p>Find the requested product within budget</p>
+          <span class="k">Argument slots</span><code>search(<em>product</em>, <em>budget</em>)</code>
+          <span class="k">Steps</span><p>Page through results, keeping the filters</p>
+          <p class="bind">Learned from “headphones under $100.” <b>New task:</b> a mouse under $40. Bind the slots, act.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="keep">
+      <div class="sec-head label"><span>Learning what to keep</span><span>Utility gain over no memory · 6 LLMs</span></div>
+      <h2>Admit a skill on evidence, not on average.</h2>
+      <div class="keep-body">
+        <div>
+          <div class="flow">
+            <div class="fs"><span class="num">1</span><div><b>Run both libraries</b><p>Same task, with and without the candidate</p></div></div>
+            <div class="fs"><span class="num">2</span><div><b>Add up the evidence</b><p>Gains raise it, losses lower it</p></div></div>
+            <div class="fs"><span class="num">3</span><div><b>Keep at the first crossing</b><p>False keeps stay bounded, whenever you stop</p></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="fo">
+            <div class="h"></div><div class="h">Keep if avg &gt; 0</div><div class="h">Evidence gate</div>
+            <div class="m">AppWorld</div><div class="v"><span class="num">0.149</span></div><div class="v win"><span class="num">0.169</span></div>
+            <div class="m">AgentOdyssey · equal</div><div class="v"><span class="num">0.164</span></div><div class="v win"><span class="num">0.196</span></div>
+            <div class="m">AgentOdyssey · mixed</div><div class="v"><span class="num">0.126</span></div><div class="v win"><span class="num">0.150</span></div>
+          </div>
+          <p class="note">Same utility as all 400 pairs (±0.01), stopping at 350–377.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>Skill libraries for agents</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Author skills as templates.</h3><p>Goal, slots, steps, e.g. a check by host and time.</p></li>
+        <li><span class="num">02</span><h3>Show each skill’s goal.</h3><p>A recipe on the wrong goal loses nearly all its value.</p></li>
+        <li><span class="num">03</span><h3>Gate promotion on tests.</h3><p>Run candidates side by side before they join.</p></li>
+        <li><span class="num">04</span><h3>Show the evidence.</h3><p>Let admins see why a skill was kept or turned away.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>One setup.</b><p>The 2×2 is AppWorld shopping with one model.</p></li>
+        <li><b><span class="num out">02</span>Small gains.</b><p>The gate adds a few hundredths of utility.</p></li>
+        <li><b><span class="num out">03</span>Costly runs.</b><p>Hundreds of paired runs per decision.</p></li>
+        <li><b><span class="num out">04</span>Simulated worlds.</b><p>Apps and games, not enterprise data.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>What earns a place in the library?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Can a skill be dropped?</h3><p>What retires a skill once the world changes?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Who checks the slots?</h3><p>How often are the LLM’s slots wrong?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Do reviews count?</h3><p>Could an expert’s vote count as evidence?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 · Economy of Minds</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The core idea is a mechanism that runs in two directions: actions go
+    forward along a chain of agents, payments flow backward. So the hero is
+    that chain drawn left to right, each agent's action above its node and its
+    payment back (red) and net gain below. Amounts are the poster's own
+    illustrative example, and the hero says so.
+  - Results are before/after pairs on five tasks with mixed directions
+    (accuracy up, cost down): drawn as rows "baseline -> EoM", the EoM number
+    big and black, the direction noted per row.
+  - The ablation is a ranking: four bars with the complete-agent line marked,
+    each removed part named in plain words.
+  Left out: the easy-to-hard MATH curves (no readable values), the CloudCast
+  3-run mean beyond a limitation, the population-evolution diagram (its wealth
+  values are illustrative), and the formal transfer rule.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 86%; margin-bottom: 2.4cqw; }
+
+  /* Hero: the chain */
+  .chain-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: 1.2cqw; }
+  .chain-head .label:last-child { color: var(--ink-3); }
+  .chain { display: grid; grid-template-columns: 10cqw repeat(4, 1fr) 9cqw; column-gap: 1.2cqw; row-gap: .5cqw; align-items: center; }
+  .chain .act { font-size: 1.45cqw; line-height: 1.25; color: var(--ink-2); text-align: center; }
+  .chain .act small { display: block; font-size: 1.35cqw; color: var(--ink-3); font-weight: 600; }
+  .node { background: var(--ink); color: var(--paper); font-size: 1.9cqw; font-weight: 800; text-align: center; padding: 1cqw .4cqw; position: relative; letter-spacing: -.01em; }
+  .node::after { content: "→"; position: absolute; right: -1.15cqw; top: 50%; transform: translate(50%, -50%); color: var(--ink); font-weight: 800; font-size: 1.8cqw; }
+  .end { font-size: 1.6cqw; font-weight: 800; padding: 1cqw .4cqw; text-align: center; border: .2cqw solid var(--ink); }
+  .end.task { background: #e8e4da; border-color: #e8e4da; font-size: 1.45cqw; font-weight: 700; }
+  .pay { text-align: center; color: var(--accent); font-size: 1.55cqw; font-weight: 700; border-top: .2cqw solid var(--accent); padding-top: .5cqw; }
+  .pay b { font-size: 2.2cqw; font-weight: 800; }
+  .net { text-align: center; }
+  .net .num { font-size: 3cqw; }
+  .rowlab { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .rowlab.red { color: var(--accent); }
+  .chain-foot { font-size: 1.5cqw; color: var(--ink-2); margin-top: 1.1cqw; line-height: 1.38; }
+  .chain-foot b { color: var(--ink); }
+
+  /* Middle */
+  .mid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: .9cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--accent); }
+
+  .res { display: grid; grid-template-columns: 1fr auto auto; column-gap: 1.4cqw; align-items: baseline; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .res h3 { font-size: 1.7cqw; font-weight: 700; line-height: 1.15; }
+  .res h3 small { font-size: 1.35cqw; font-weight: 600; color: var(--ink-3); margin-left: .4cqw; }
+  .res .from { font-size: 2cqw; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .res .num { font-size: 3.2cqw; min-width: 8cqw; text-align: right; }
+  .res-note { font-size: 1.45cqw; color: var(--ink-2); margin-top: .9cqw; line-height: 1.35; }
+
+  .abl { position: relative; }
+  .ab { display: grid; grid-template-columns: 1fr; padding: .6cqw 0 .7cqw; }
+  .ab h3 { font-size: 1.6cqw; font-weight: 700; line-height: 1.15; display: flex; justify-content: space-between; align-items: baseline; }
+  .ab h3 small { font-weight: 500; color: var(--ink-3); font-size: 1.35cqw; }
+  .ab .num { font-size: 2.6cqw; }
+  .ab .bar { height: 1.5cqw; background: rgba(17,17,17,.07); margin-top: .5cqw; position: relative; }
+  .ab .bar i { display: block; height: 100%; background: #bbb6ab; }
+  .ab.full .bar i { background: var(--ink); }
+  .ab.low .num { color: var(--accent); }
+  .ab.low .bar i { background: var(--accent); }
+  .ab .bar::after { content: ""; position: absolute; top: -.5cqw; bottom: -.5cqw; left: 75%; border-left: .2cqw dashed var(--ink); }
+  .abl-note { font-size: 1.45cqw; color: var(--ink-2); margin-top: .6cqw; line-height: 1.35; }
+
+  /* Apply */
+  .apply { margin-top: 2.2cqw; }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Harvard · MIT · Kempner</span><span>30 / 38 · arXiv 2606.02859</span></div>
+
+    <h1>Small specialists beat <em>do-everything agents.</em></h1>
+    <p class="lede"><strong>Economy of Minds.</strong> Agents bid for the right to act and pay each other for credit. No central controller decides who acts, or who stays.</p>
+
+    <div class="chain-head"><span class="label">Highest bid acts · payments flow back</span><span class="label">Amounts illustrative</span></div>
+    <div class="chain" role="img" aria-label="Task: R&D share of revenue. Edgar finds the filing and pays 0.2 to the environment; Parse pays 0.4 to Edgar; Retrieve pays 0.6 to Parse; Answer pays 0.8 to Retrieve and earns reward 1.0 for a correct answer. Each agent nets +0.2.">
+      <span class="rowlab">Action</span>
+      <span class="act">finds the 10-K</span>
+      <span class="act">parses the filing</span>
+      <span class="act">R&amp;D 2.1B of 14.0B</span>
+      <span class="act">answers 15%</span>
+      <span></span>
+
+      <span class="end task">R&amp;D share?</span>
+      <span class="node">Edgar</span>
+      <span class="node">Parse</span>
+      <span class="node">Retrieve</span>
+      <span class="node">Answer</span>
+      <span class="end">Correct</span>
+
+      <span class="rowlab red">Pays ←</span>
+      <span class="pay"><b>0.2</b> to env.</span>
+      <span class="pay"><b>0.4</b> to Edgar</span>
+      <span class="pay"><b>0.6</b> to Parse</span>
+      <span class="pay"><b>0.8</b> to Retrieve</span>
+      <span class="pay"><b>1.0</b> reward</span>
+
+      <span class="rowlab">Net</span>
+      <span class="net"><span class="num">+0.2</span></span>
+      <span class="net"><span class="num">+0.2</span></span>
+      <span class="net"><span class="num">+0.2</span></span>
+      <span class="net"><span class="num">+0.2</span></span>
+      <span></span>
+    </div>
+    <p class="chain-foot"><b>Across tasks,</b> every agent pays rent. Bankrupt agents are replaced by variants; wealthy ones are copied.</p>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>Results</span><span>Limited agents win</span></div>
+        <div class="res"><h3>MATH<small>accuracy ↑</small></h3><span class="from">51.9 →</span><span class="num">57.0</span></div>
+        <div class="res"><h3>Finance-Agent-Bench<small>↑</small></h3><span class="from">50.0 →</span><span class="num">60.0</span></div>
+        <div class="res"><h3>FrontierScience<small>best run ↑</small></h3><span class="from">5.0 →</span><span class="num">20.0</span></div>
+        <div class="res"><h3>Accelerator design<small>EDP ↓</small></h3><span class="from">43.1 →</span><span class="num">39.3</span></div>
+        <div class="res"><h3>CloudCast<small>cost ↓</small></h3><span class="from">930 →</span><span class="num">657</span></div>
+        <p class="res-note">Best all-tool baseline → EoM, whose agents get one tool, one role or ≤128 tokens.</p>
+      </section>
+
+      <section>
+        <div class="sec-head label"><span>Both parts matter</span><span>Finance, accuracy %</span></div>
+        <div class="abl">
+          <div class="ab full"><h3>Full Economy of Minds<span class="num">52.5</span></h3><div class="bar"><i style="width:87.5%"></i></div></div>
+          <div class="ab"><h3><span>No auction <small>· fixed order</small></span><span class="num">48.0</span></h3><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="ab low"><h3><span>No copying <small>· rich not copied</small></span><span class="num">33.5</span></h3><div class="bar"><i style="width:55.8%"></i></div></div>
+          <div class="ab low"><h3><span>No replacing <small>· bankrupt kept</small></span><span class="num">26.0</span></h3><div class="bar"><i style="width:43.3%"></i></div></div>
+        </div>
+        <p class="abl-note">Dashed line: one complete agent with every tool, 45.0. Its copies grow, then shrink; specialists keep multiplying.</p>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For multi-agent products</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Give each agent one job.</h3><p>Specialists outlasted the all-tool agent.</p></li>
+        <li><span class="num">02</span><h3>Show who earned the answer.</h3><p>Design traces that credit each step, not just the last.</p></li>
+        <li><span class="num">03</span><h3>Retire agents on track record.</h3><p>Replace or copy skills by measured value.</p></li>
+        <li><span class="num">04</span><h3>Keep trying new variants.</h3><p>Dropping replacement hurt most in the ablation.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>One model inside.</b><p>Agents share a frozen LLM; only prompts differ.</p></li>
+        <li><b><span class="num out">02</span>Best-run figures.</b><p>CloudCast is best of 3; the mean is 673.</p></li>
+        <li><b><span class="num out">03</span>One ablation task.</b><p>Parts were removed on Finance only.</p></li>
+        <li><b><span class="num out">04</span>Frozen at test.</b><p>The population stops evolving once deployed.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Markets instead of managers</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>What does an auction cost?</h3><p>Extra tokens and latency per step?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Can people set the rules?</h3><p>Could an operator tune rent, bids or vetoes?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Does it work in live systems?</h3><p>What if the population keeps evolving after deployment?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

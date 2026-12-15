@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 · Meta²</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The result has two axes that matter together, quality and cost. Meta² is
+    not the cheapest method, but it sits above everything and left of the
+    offline harness-evolution methods. So the hero is two cost-vs-score
+    scatter plots (one per benchmark), drawn as real axes with every
+    baseline from the photographed table, Meta² in red.
+  - The mechanism is two phases with different rhythms (once offline, then
+    every run), so the body is two lanes; the online lane is a step track
+    with Keep / Evolve checkpoints.
+  - The Meta-Skill's rule-card format is the part a designer can reuse
+    directly, so one card is drawn as an artifact.
+  Left off on purpose: the "+14.67 / +9.77 over seed" and "+7.00 / +2.66 for
+  Meta-Harness" deltas (the scatter already shows the same points), the
+  bar chart in "Why Meta²?" (it repeats the table), and the full cost column
+  as text (cost is the x position; only labeled points carry values).
+  The photo prints no arXiv or OpenReview id, so the top bar shows the
+  project page instead.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.3cqw; }
+  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+
+  /* Hero: two cost-vs-score scatters */
+  .hero-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
+  .hero-head .label:last-child { color: var(--ink-3); }
+  .plots { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; }
+  .plot-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .6cqw; }
+  .plot-title b { font-size: 2cqw; font-weight: 800; letter-spacing: -.01em; }
+  .plot-title span { font-size: 1.35cqw; color: var(--ink-3); }
+  .field { position: relative; height: 16cqw; border-left: .2cqw solid var(--ink); border-bottom: .2cqw solid var(--ink);
+           background: repeating-linear-gradient(0deg, transparent 0 calc(25% - .1cqw), rgba(17,17,17,.08) calc(25% - .1cqw) 25%); }
+  .dot { position: absolute; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: #b5b0a5; transform: translate(-50%, 50%); }
+  .dot.key { background: var(--ink); }
+  .dot.win { background: var(--accent); width: 2cqw; height: 2cqw; }
+  .tag { position: absolute; font-size: 1.35cqw; line-height: 1.15; white-space: nowrap; color: var(--ink-2); }
+  .tag b { display: block; font-weight: 800; color: var(--ink); }
+  .tag.win { font-size: 1.6cqw; }
+  .tag.win b { color: var(--accent); font-size: 2.6cqw; letter-spacing: -.03em; }
+  .axis { display: flex; justify-content: space-between; font-size: 1.35cqw; color: var(--ink-3); margin-top: .5cqw; }
+  .hero-cap { display: flex; justify-content: space-between; font-size: 1.45cqw; color: var(--ink-2); margin-top: 1cqw; }
+  .hero-cap i { font-style: normal; display: inline-flex; align-items: center; gap: .6cqw; margin-left: 1.6cqw; }
+  .hero-cap i::before { content: ""; width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: var(--c); }
+
+  /* Body: two lanes + rule card */
+  .how { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.2cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .how h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
+  .runs { list-style: none; display: grid; gap: .5cqw; }
+  .runs li { display: grid; grid-template-columns: 3cqw 1fr; align-items: baseline; background: #e8e4da; padding: .6cqw 1.2cqw; font-size: 1.55cqw; line-height: 1.3; }
+  .runs .num { font-size: 2.2cqw; }
+  .runs li.c { background: var(--ink); color: var(--paper); }
+  .out-row { display: flex; gap: .5cqw; margin-top: .9cqw; }
+  .out-row span { flex: 1; text-align: center; font-size: 1.45cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: .7cqw 0; border: .2cqw solid var(--ink); }
+  .out-row span.avoid { border-color: var(--accent); color: var(--accent); }
+  .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1cqw; text-wrap: pretty; }
+  .note b { color: var(--ink); }
+
+  .track { position: relative; display: flex; justify-content: space-between; align-items: flex-start; margin: 1.4cqw 0 0; padding-top: 1.2cqw; }
+  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 2.2cqw; border-top: .25cqw dashed var(--ink-3); }
+  .chk { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6cqw; }
+  .chk i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--paper); border: .3cqw solid var(--ink); }
+  .chk.ev i { background: var(--ink); }
+  .chk.end i { background: var(--accent); border-color: var(--accent); }
+  .chk span { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .card { margin-top: 1.4cqw; border: .2cqw dashed var(--ink); padding: 1cqw 1.4cqw; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.4cqw; line-height: 1.4; }
+  .card b { font-weight: 700; }
+  .card .k { color: var(--ink-3); }
+
+  /* Apply */
+  .apply { margin-top: 2cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 1.8cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UMD · UW · UIUC</span><span>17 / 38 · meta-square.github.io</span></div>
+
+    <h1>Agents fix their own harness <em>mid-run.</em></h1>
+    <p class="lede"><strong>Meta²: Reusable Knowledge for Online Harness Evolution.</strong> A Meta-Skill learned once offline guides every edit. No verifier at run time.</p>
+
+    <div class="hero-head"><span class="label">Score vs. full cost per evaluation</span><span class="label">GPT-5.6-Terra backbone</span></div>
+    <div class="plots">
+      <div>
+        <div class="plot-title"><b>Terminal-Bench 2.1</b><span>% solved · mean@5</span></div>
+        <div class="field" role="img" aria-label="Terminal-Bench: Meta² 81.00% at $174.91; Meta-Harness 73.33% at $198.85; AHE 70.67% at $248.35; seed 66.33% at $34.09">
+          <i class="dot" style="left:23.9%;bottom:32%"></i>
+          <i class="dot" style="left:48.5%;bottom:45.3%"></i>
+          <i class="dot" style="left:45.1%;bottom:58.7%"></i>
+          <i class="dot" style="left:37.4%;bottom:50.7%"></i>
+          <i class="dot key" style="left:11.4%;bottom:25.3%"></i><span class="tag" style="left:13.5%;bottom:3%"><b>66.33</b>Seed · $34</span>
+          <i class="dot key" style="left:66.3%;bottom:53.3%"></i><span class="tag" style="left:63%;bottom:61%"><b>73.33</b>Meta-Harness · $199</span>
+          <i class="dot key" style="left:82.8%;bottom:42.7%"></i><span class="tag" style="right:2%;bottom:14%;text-align:right"><b>70.67</b>AHE · $248</span>
+          <i class="dot win" style="left:58.3%;bottom:84%"></i><span class="tag win" style="right:44.5%;bottom:68%;text-align:right"><b>81.00</b>Meta² · $175</span>
+        </div>
+        <div class="axis"><span>$0</span><span>$150</span><span>$300</span></div>
+      </div>
+      <div>
+        <div class="plot-title"><b>DeepSWE 1.1</b><span>% solved · mean@3</span></div>
+        <div class="field" role="img" aria-label="DeepSWE: Meta² 44.44% at $367.86; Meta-Harness 37.33% at $870.75; AHE 34.67% at $862.89; seed 34.67% at $62.67">
+          <i class="dot" style="left:15.7%;bottom:20.8%"></i>
+          <i class="dot" style="left:35.6%;bottom:12.5%"></i>
+          <i class="dot" style="left:45.4%;bottom:40.25%"></i>
+          <i class="dot" style="left:22.4%;bottom:23.6%"></i>
+          <i class="dot key" style="left:7%;bottom:29.2%"></i><span class="tag" style="left:3%;bottom:36%"><b>34.67</b>Seed · $63</span>
+          <i class="dot key" style="left:96.75%;bottom:45.8%"></i><span class="tag" style="right:6%;bottom:52%;text-align:right"><b>37.33</b>Meta-Harness · $871</span>
+          <i class="dot key" style="left:95.9%;bottom:29.2%"></i><span class="tag" style="right:6%;bottom:7%;text-align:right"><b>34.67</b>AHE · $863</span>
+          <i class="dot win" style="left:40.9%;bottom:90.25%"></i><span class="tag win" style="left:44.5%;bottom:68%"><b>44.44</b>Meta² · $368</span>
+        </div>
+        <div class="axis"><span>$0</span><span>$450</span><span>$900</span></div>
+      </div>
+    </div>
+    <div class="hero-cap"><span>Higher and to the left is better.</span><span><i style="--c:var(--accent)">Meta²</i><i style="--c:var(--ink)">Seed and offline evolution</i><i style="--c:#b5b0a5">Other baselines</i></span></div>
+
+    <div class="how">
+      <section>
+        <div class="sec-head label"><span>Once, offline</span><span>Build the Meta-Skill</span></div>
+        <h2>Learn from contrasting runs.</h2>
+        <ol class="runs">
+          <li><span class="num out">A</span>Task agent alone</li>
+          <li><span class="num out">B</span>Evolver with the current Meta-Skill</li>
+          <li class="c"><span class="num">C</span>Evolver with verifier knowledge</li>
+        </ol>
+        <p class="note">Outcome gaps become <b>act / avoid / hold</b> rules. Run C adds 4.00 / 7.11 pts over A + B.</p>
+      </section>
+
+      <section>
+        <div class="sec-head label"><span>Every run, online</span><span>No verifier</span></div>
+        <h2>Keep or evolve, every few steps.</h2>
+        <div class="track" aria-label="Checkpoints every L steps: keep, evolve, keep, task complete">
+          <div class="chk"><i></i><span>Keep</span></div>
+          <div class="chk ev"><i></i><span>Evolve</span></div>
+          <div class="chk"><i></i><span>Keep</span></div>
+          <div class="chk end"><i></i><span>Done</span></div>
+        </div>
+        <div class="card"><b># E-09 · Unresolved self-check mismatch</b><br><span class="k">Guidance:</span> isolate the first difference</div>
+        <p class="note"><b>Edits reset per task.</b> Kept across tasks: 78.33 / 39.11.</p>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For agent design and roadmap</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Plot cost beside quality.</h3><p>Compare agent options on both axes.</p></li>
+        <li><span class="num">02</span><h3>Write lessons as rule cards.</h3><p>When, what, why: easy for people to review.</p></li>
+        <li><span class="num">03</span><h3>Scope agent edits to one task.</h3><p>Reset them when a new investigation starts.</p></li>
+        <li><span class="num">04</span><h3>Show when it changes itself.</h3><p>Surface each mid-run edit to its own setup.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Coding tasks only.</b><p>Two benchmarks: terminal and software engineering.</p></li>
+        <li><b><span class="num out">02</span>One backbone.</b><p>All results on GPT-5.6-Terra.</p></li>
+        <li><b><span class="num out">03</span>Not the cheapest.</b><p>The untuned seed costs far less per run.</p></li>
+        <li><b><span class="num out">04</span>Offline verifier.</b><p>Best rules need verifier-informed runs.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Learn once, adapt every run</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>How often does it evolve?</h3><p>What share of checkpoints choose Evolve over Keep?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Does the skill travel?</h3><p>Would a coding Meta-Skill help ops or security tasks?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Can people edit it?</h3><p>Would a hand-curated Meta-Skill do better?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

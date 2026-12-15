@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 · KEEL</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The core idea is a lifecycle: every learned skill or lesson is a claim
+    with a status that evidence moves forward or back. So the hero is a state
+    diagram: draft → provisional → confirmed on top, contradicted (red) and
+    retired below, each arrow labeled with the evidence that moves it.
+  - Evidence is two-sided: an ablation ladder (both skills and lessons
+    count) beside a model strip where the small model gets worse (red).
+    The +21.7 gain is shown once, in the model strip; the ladder carries
+    absolute pass rates.
+  Left off on purpose: Table 1's GPT-5.6 Sol and GPT-5.4 rows and all
+  SkillFlow deltas (the ladder shows SkillFlow once), the cost-vs-pass-rate
+  and task-position charts (exact values unreadable on the photo), and the
+  architecture diagram (analyzer / curators), summarized in the lede.
+  Source: photo of the poster. Workshop poster; no arXiv ID printed.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
+  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+
+  /* Hero: lifecycle state diagram */
+  .lc-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
+  .lc-head span:last-child { color: var(--ink-3); }
+  .lc { display: grid; grid-template-columns: 1fr 11cqw 1fr 11cqw 1fr; grid-template-rows: auto 5.4cqw auto; align-items: center; }
+  .st { padding: 1.1cqw 1.5cqw; font-size: 2.6cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1; display: flex; flex-direction: column; gap: .5cqw; }
+  .st small { font-size: 1.4cqw; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); }
+  .st.draft { border: .2cqw dashed var(--ink); }
+  .st.prov { background: #e8e4da; }
+  .st.conf { background: var(--ink); color: var(--paper); }
+  .st.conf small { color: rgba(243,240,232,.7); }
+  .st.contra { background: var(--accent); color: var(--paper); }
+  .st.contra small { color: rgba(255,255,255,.85); }
+  .st.ret { border: .2cqw solid var(--ink-3); color: var(--ink-3); }
+  .st.ret s { text-decoration-thickness: .25cqw; }
+    .ar { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 1.4cqw; line-height: 1.25; color: var(--ink-2); padding: 0 .6cqw; }
+  .ar i { font-style: normal; font-size: 2.6cqw; font-weight: 800; color: var(--ink); line-height: 1; }
+  .down { grid-column: 3 / 6; grid-row: 2; display: flex; align-items: center; justify-content: center; gap: 1.2cqw; color: var(--accent); font-size: 1.45cqw; font-weight: 700; }
+  .down span { display: flex; align-items: center; gap: 1.2cqw; }
+  .down i { font-style: normal; font-size: 2.8cqw; font-weight: 800; line-height: 1; }
+  .ar.back i { color: var(--ink-3); }
+  .lc .contra { grid-column: 3 / 6; grid-row: 3; flex-direction: row; justify-content: space-between; align-items: baseline; }
+  .lc .ret { grid-column: 1; grid-row: 3; }
+  .lc .back { grid-column: 2; grid-row: 3; }
+
+  /* Mid: ladder | model strip */
+  .mid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1cqw; text-wrap: balance; }
+  .rung { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .7cqw 0 .6cqw; border-bottom: .12cqw solid var(--rule); }
+  .rung h3 { font-size: 1.75cqw; font-weight: 700; letter-spacing: -.01em; }
+  .rung .num { font-size: 2.9cqw; }
+  .rung .num small { font-size: 1.8cqw; }
+  .rung .bar { grid-column: 1 / -1; height: .6cqw; background: rgba(17,17,17,.08); margin-top: .6cqw; }
+  .rung .bar i { display: block; height: 100%; background: var(--ink); }
+  .rung.base h3, .rung.base .num { color: var(--ink-3); }
+  .rung.base .bar i { background: var(--ink-3); }
+  .mdl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .75cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .mdl b { font-size: 1.85cqw; font-weight: 800; letter-spacing: -.01em; }
+  .mdl b small { display: block; font-size: 1.4cqw; font-weight: 500; color: var(--ink-3); margin-top: .3cqw; }
+  .mdl .num { font-size: 3.8cqw; }
+  .mdl .num small { font-size: 2.2cqw; }
+  .mdl.bad b, .mdl.bad .num { color: var(--accent); }
+  .mid .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.1cqw; text-wrap: pretty; }
+
+  /* Apply */
+  .apply { margin-top: 2.4cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .5cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 1.8cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UIC &amp; Microsoft</span><span>09 / 38 · Workshop: Test-Time Continual Learning</span></div>
+
+    <h1>Agent knowledge must <em>earn trust.</em></h1>
+    <p class="lede"><strong>KEEL: Holding a Steady Course.</strong> Successes become skills, failures become lessons, and later evidence promotes or retires each one.</p>
+
+    <div class="lc-head label"><span>The life of one claim</span><span>Moved only by verifier evidence</span></div>
+    <div class="lc" role="img" aria-label="Claim lifecycle: draft to provisional with independent support from another task; provisional to confirmed when later use passes checks; provisional or confirmed to contradicted on direct counter-evidence; contradicted to retired when a grounded replacement is accepted.">
+      <div class="st draft">Draft<small>new skill or lesson</small></div>
+      <div class="ar"><i>→</i>another task agrees</div>
+      <div class="st prov">Provisional<small>usable, watched</small></div>
+      <div class="ar"><i>→</i>later use passes</div>
+      <div class="st conf">Confirmed<small>trusted</small></div>
+      <div class="down"><span><i>↓</i>direct counter-evidence from a later task<i>↓</i></span></div>
+      <div class="st ret"><s>Retired</s><small>replaced under a new ID</small></div>
+      <div class="ar back"><i>←</i>a fix is accepted</div>
+      <div class="st contra">Contradicted<small>quarantined</small></div>
+    </div>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>Ablation</span><span>Pass rate · Claude Opus 4.6</span></div>
+        <h2>Skills and lessons both count.</h2>
+        <div class="rung"><h3>Full KEEL</h3><span class="num">65.7<small>%</small></span></div>
+        <div class="rung"><h3>Lessons only</h3><span class="num">63.9<small>%</small></span></div>
+        <div class="rung"><h3>Skills only</h3><span class="num">59.0<small>%</small></span></div>
+        <div class="rung base"><h3>SkillFlow (prior method)</h3><span class="num">53.6<small>%</small></span></div>
+        <div class="rung base"><h3>No skills</h3><span class="num">44.0<small>%</small></span></div>
+      </section>
+      <section>
+        <div class="sec-head label"><span>By model</span><span>vs. no skills</span></div>
+        <h2>It needs a strong model.</h2>
+        <div class="mdl"><b>Opus 4.6<small>medium reasoning</small></b><span class="num">+21.7<small>pp</small></span></div>
+        <div class="mdl"><b>Sonnet 4.6<small>medium reasoning</small></b><span class="num">+17.5<small>pp</small></span></div>
+        <div class="mdl bad"><b>Haiku 4.5<small>no extended thinking</small></b><span class="num">−8.4<small>pp</small></span></div>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>Agent knowledge bases</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Put a status on every learning.</h3><p>Show the lifecycle badge and its evidence in the UI.</p></li>
+        <li><span class="num">02</span><h3>Promote on a second source.</h3><p>Require another task or analyst before “confirmed.”</p></li>
+        <li><span class="num">03</span><h3>Store “don’t do this” too.</h3><p>Design a lessons view beside the playbooks.</p></li>
+        <li><span class="num">04</span><h3>Gate learning by model.</h3><p>Test each model tier before turning self-learning on.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>One harness.</b><p>All runs use Terminus-2; workshop-stage work.</p></li>
+        <li><b><span class="num out">02</span>Small-model drop.</b><p>Haiku’s loss is reported, not explained.</p></li>
+        <li><b><span class="num out">03</span>Costs more.</b><p>KEEL runs sit at higher cost per task.</p></li>
+        <li><b><span class="num out">04</span>Short sequences.</b><p>Only 8 tasks per workflow family shown.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Who gets to change a status?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Can a person overrule it?</h3><p>Should an expert confirm or retire a claim?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Why does Haiku get worse?</h3><p>Bad drafts, or misreading good ones?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>What happens at scale?</h3><p>Does retrieval hold up as the bank grows?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

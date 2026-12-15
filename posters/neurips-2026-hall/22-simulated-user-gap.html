@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 · Real vs. Simulated Users</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is a distance: how far simulated users sit from real ones.
+    So the hero is a ladder on one shared scale, starting from the noise
+    floor (real users vs. other real users) and ending at the weakest
+    simulator. The empty space between rows is the point.
+  - The gap has two directions (behaviors missed, behaviors invented), so
+    the middle is a split, each side carrying its own research action.
+  - The mitigation (pair simulators) is a short rules strip with the bad
+    rule struck through; its gain is small, so it is not the hero.
+  Left off on purpose: part of the photo was blocked by a person, so the
+  writing-domain combination values, the cluster word clouds and the
+  conclusion's full wording are not used. Only coding-domain JS values are
+  shown (one metric, one domain) so every number appears once. KL values,
+  the per-model table and the pairwise heatmap are too detailed for a poster.
+-->
+<style>
+  .sheet { padding-top: 4.2cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.4cqw 0 1.4cqw; }
+  .lede { max-width: 94%; margin-bottom: 2.2cqw; }
+
+  /* Hero: gap ladder */
+  .ladder-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: .6cqw; }
+  .ladder-head span:last-child { color: var(--ink-3); }
+  .rung { display: grid; grid-template-columns: 24cqw 1fr 11cqw; column-gap: 2cqw; align-items: center; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .rung h3 { font-size: 1.9cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+  .rung h3 span { display: block; font-size: 1.4cqw; font-weight: 500; color: var(--ink-2); margin-top: .3cqw; letter-spacing: 0; }
+  .track { height: 2.2cqw; background: rgba(17,17,17,.06); position: relative; }
+  .track i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); }
+  .rung.floor .track i { background: var(--ink); }
+  .rung.mid .track i { background: #8f8a80; }
+  .rung.worst .track i { background: var(--accent); }
+  .rung .num { font-size: 4cqw; text-align: right; }
+  .rung.worst .num { color: var(--accent); }
+  .rung.floor .num { color: var(--ink); }
+  .scale-note { display: flex; justify-content: space-between; font-size: 1.4cqw; color: var(--ink-3); margin-top: .7cqw; padding-left: 26cqw; padding-right: 13cqw; }
+
+  /* Split: two directions of the gap */
+  .split-head { margin: 2.4cqw 0 1cqw; }
+  .split-head h2 { font-size: 3cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; }
+  .side { display: flex; flex-direction: column; }
+  .side-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: 1cqw; }
+  .inv .side-head { border-color: var(--accent); color: var(--accent); }
+  .side h3 { font-size: 2.3cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.12; margin-bottom: .7cqw; text-wrap: balance; }
+  .side > p { font-size: 1.55cqw; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+  .act { margin-top: 1cqw; padding: 1.2cqw 1.6cqw; background: #e8e4da; flex: 1; }
+  .inv .act { background: #f6dcd6; }
+  .act .label { display: block; margin-bottom: .7cqw; }
+  .act p { font-size: 1.65cqw; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
+
+  /* Pairing rules strip */
+  .pair { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; column-gap: 2.6cqw; align-items: start; margin-top: 2.2cqw; border-top: .35cqw solid var(--ink); padding-top: 1.3cqw; }
+  .pair .intro h3 { font-size: 2.2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; margin-bottom: .5cqw; }
+  .pair .intro p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); }
+  .rule b { display: block; font-size: 1.35cqw; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5cqw; }
+  .rule p { font-size: 1.7cqw; font-weight: 700; line-height: 1.22; letter-spacing: -.01em; }
+  .rule.no b, .rule.no p { color: var(--accent); }
+  .rule.no p { text-decoration: line-through; text-decoration-thickness: .18cqw; }
+
+  /* Apply */
+  .apply { margin-top: 2.2cqw; }
+  .apply .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 4cqw; row-gap: 1.4cqw; }
+  .apply li { display: grid; grid-template-columns: 4.4cqw 1fr; column-gap: 1.2cqw; align-items: baseline; }
+  .apply li .num { font-size: 3cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UIUC · Microsoft Research · BAIR</span><span>22 / 38 · Conference poster</span></div>
+
+    <h1>Simulated users <em>aren’t your users.</em></h1>
+    <p class="lede"><strong>Measuring and Mitigating the Distributional Gap Between Real and Simulated User Behaviors.</strong> Behaviors clustered, then compared.</p>
+
+    <div class="ladder-head label"><span>Distance from real users · coding · JS divergence</span><span>Lower is closer</span></div>
+    <div class="rung floor"><h3>Real vs. real<span>the noise floor</span></h3><div class="track"><i style="width:4.3%"></i></div><span class="num">.028</span></div>
+    <div class="rung"><h3>Best pair<span>Gemini 3.1 Pro + GPT-5.4</span></h3><div class="track"><i style="width:34.8%"></i></div><span class="num">.226</span></div>
+    <div class="rung mid"><h3>Best single<span>Gemini 3.1 Pro</span></h3><div class="track"><i style="width:37.8%"></i></div><span class="num">.246</span></div>
+    <div class="rung worst"><h3>Weakest listed<span>Qwen3.5-2B</span></h3><div class="track"><i style="width:93.5%"></i></div><span class="num">.608</span></div>
+
+    <div class="split-head"><h2>The gap runs both ways.</h2></div>
+    <div class="split">
+      <section class="side">
+        <div class="side-head label"><span>Missed</span><span>Low recall</span></div>
+        <h3>Things real users do that simulators never show.</h3>
+        <div class="act"><span class="label">Apply → keep real users</span><p>Recruit for the edges. Underrepresented users are who simulators drop.</p></div>
+      </section>
+      <section class="side inv">
+        <div class="side-head label"><span>Invented</span><span>Low precision</span></div>
+        <h3>Things simulators do that real users don’t.</h3>
+        <div class="act"><span class="label accent">Apply → check before you build</span><p>Trace every simulated pain point back to a real transcript.</p></div>
+      </section>
+    </div>
+
+    <div class="pair">
+      <div class="intro"><h3>Narrow it: pair simulators.</h3><p>The gain is real but small.</p></div>
+      <div class="rule"><b>Yes</b><p>Pair the ones closest to real users.</p></div>
+      <div class="rule"><b>Yes</b><p>Pair ones that behave differently.</p></div>
+      <div class="rule no"><b>No</b><p>Pair ones that behave alike.</p></div>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>UX research with synthetic users</span></div>
+      <ol>
+        <li><span class="num">01</span><div><h3>Measure your own noise floor.</h3><p>Compare real sessions to real sessions first, then simulated to real.</p></div></li>
+        <li><span class="num">02</span><div><h3>Report the gap with the finding.</h3><p>Name the simulator and its distance from real users.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Two domains.</b><p>Coding and writing chats only.</p></li>
+        <li><b><span class="num out">02</span>LLM-made labels.</b><p>An LLM describes each behavior before clustering.</p></li>
+        <li><b><span class="num out">03</span>Clusters set the gap.</b><p>Facets and k-means choices shape the score.</p></li>
+        <li><b><span class="num out">04</span>Gap isn’t impact.</b><p>Effect on product decisions isn’t measured.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Synthetic users, real decisions</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Which behaviors vanish?</h3><p>What do real users do that no simulator shows?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>How many real chats?</h3><p>How large a real sample sets a trustworthy baseline?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Does a smaller gap pay?</h3><p>Do assistants tuned on closer simulators serve real users better?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

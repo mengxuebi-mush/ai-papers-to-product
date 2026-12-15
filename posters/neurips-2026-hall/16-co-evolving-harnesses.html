@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 · Co-Evolving Harnesses and Models</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is a fork in the road: after the harness is tuned around a weak
+    model, there are two ways to train the model next, and they go opposite
+    directions. So the hero is a trunk (harness tuning) that splits into two
+    branches: copy the expert (red, down) vs. fix one turn (ink, up).
+  - The "why" is two options compared on the same failure metrics, so the
+    left body column is a small face-off table (base / copy / fix).
+  - The fix is a procedure, so the right column is four numbered steps.
+  Left off on purpose: the expert's own harness gain (84.4 -> 93.6) and edit
+  usage, the Gemma (-14.5) and baseline-harness (+6.5) imitation rows, the
+  per-task bar chart (values not readable precisely), and the knowledge vs.
+  planning error split (too fine for a poster). Note the two hero numbers have
+  different bases (all 7 tasks vs. the 6 with headroom); the caption says so.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.4cqw; }
+  .lede { max-width: 82%; margin-bottom: 2.4cqw; }
+
+  /* Hero: the fork */
+  .fork { display: grid; grid-template-columns: 33% 5% 1fr; align-items: stretch; }
+  .trunk { background: var(--ink); color: var(--paper); padding: 1.6cqw 1.8cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .trunk .label { color: rgba(243,240,232,.7); display: block; margin-bottom: 1cqw; }
+  .trunk .num { font-size: 4.2cqw; white-space: nowrap; display: block; }
+  .trunk .num .from { color: rgba(243,240,232,.5); }
+  .trunk .num small { font-size: 2.8cqw; }
+  .trunk p { font-size: 1.5cqw; line-height: 1.35; margin-top: .9cqw; color: rgba(243,240,232,.8); }
+  .joint { position: relative; }
+  .joint::before { content: ""; position: absolute; left: 0; width: 50%; top: 50%; border-top: .35cqw solid var(--ink); }
+  .joint::after { content: ""; position: absolute; left: 50%; right: 0; top: 25%; bottom: 25%; border: .35cqw solid var(--ink); border-right: 0; }
+  .branches { display: grid; grid-template-rows: 1fr 1fr; gap: 1.2cqw; }
+  .branch { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 2cqw; padding: 1.1cqw 1.8cqw; border: .35cqw solid var(--ink); }
+  .branch.copy { border-color: var(--accent); background: #f6dcd6; }
+  .branch .label { display: block; margin-bottom: .5cqw; color: var(--ink-3); }
+  .branch.copy .label { color: var(--accent); }
+  .branch h3 { font-size: 2.1cqw; font-weight: 800; line-height: 1.1; letter-spacing: -.015em; }
+  .branch .num { font-size: 5.6cqw; white-space: nowrap; }
+  .branch .num small { font-size: 2.4cqw; letter-spacing: 0; margin-left: .4cqw; }
+  .branch.copy .num { color: var(--accent); }
+  .fork-cap { font-size: 1.45cqw; color: var(--ink-2); margin-top: 1.1cqw; text-align: right; }
+
+  /* Body: why | fix */
+  .mid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.4cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .sec-head span:last-child { color: var(--ink-3); }
+  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.3cqw; text-wrap: balance; }
+
+  .face { width: 100%; border-collapse: collapse; }
+  .face th { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); text-align: right; padding: 0 0 .8cqw; }
+  .face th:first-child { text-align: left; }
+  .face th.copy { color: var(--accent); }
+  .face td { border-top: .12cqw solid var(--rule); padding: 1.3cqw 0; text-align: right; }
+  .face td:first-child { text-align: left; font-size: 1.7cqw; font-weight: 700; line-height: 1.2; }
+  .face td .num { font-size: 3cqw; }
+  .face td + td { padding-left: 1.4cqw; }
+  .face td .num small { font-size: 1.8cqw; }
+  .face td.base .num { color: var(--ink-3); }
+  .face td.copy .num { color: var(--accent); }
+  .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.2cqw; text-wrap: pretty; }
+  .note b { color: var(--ink); }
+
+  .steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5cqw; }
+  .steps li { flex: 1 1 calc(50% - .5cqw); background: #e8e4da; padding: 1cqw 1.2cqw 1.1cqw; }
+  .steps li:last-child { background: var(--ink); color: var(--paper); }
+  .steps li:last-child p { color: rgba(243,240,232,.75); }
+  .steps b { display: flex; align-items: baseline; gap: .8cqw; font-size: 1.9cqw; font-weight: 800; letter-spacing: -.01em; }
+  .steps b .num { font-size: 2.4cqw; }
+  .steps p { font-size: 1.45cqw; line-height: 1.32; color: var(--ink-2); margin-top: .4cqw; }
+
+  /* Apply */
+  .apply { margin-top: 2cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 1.6cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Salesforce AI</span><span>16 / 38 · CLEA Workshop</span></div>
+
+    <h1>Copying a stronger model <em>made it worse.</em></h1>
+    <p class="lede"><strong>Co-Evolving Harnesses and Models.</strong> Once the harness fits a weak model, coaching only its own failing turns beats imitating a stronger expert.</p>
+
+    <div class="fork">
+      <div class="trunk">
+        <span class="label">Step 1 · tune harness</span>
+        <span class="num"><span class="from">29.2</span> → 78.0<small>%</small></span>
+        <p>Weak model’s success. Same model; new prompts, tools, hooks, context.</p>
+      </div>
+      <div class="joint" aria-hidden="true"></div>
+      <div class="branches">
+        <div class="branch copy">
+          <div><span class="label">Step 2, option A · imitate</span><h3>Train on the expert’s full runs</h3></div>
+          <span class="num">−14.9<small>pts</small></span>
+        </div>
+        <div class="branch fix">
+          <div><span class="label">Step 2, option B · correct</span><h3>Expert rewrites only the bad turn</h3></div>
+          <span class="num">+8.2<small>pts</small></span>
+        </div>
+      </div>
+    </div>
+    <p class="fork-cap">Imitation: worse on all 7 tasks. Correction: better on all 6 with headroom (p &lt; 0.01).</p>
+
+    <div class="mid">
+      <section>
+        <div class="sec-head label"><span>Why copying fails</span><span>Evolved harness</span></div>
+        <h2>It copies the plans, not the skill.</h2>
+        <table class="face">
+          <thead><tr><th>% of runs</th><th>Base</th><th class="copy">Copy</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Never finish</td><td class="base"><span class="num">2.2<small>%</small></span></td><td class="copy"><span class="num">12.2<small>%</small></span></td><td><span class="num">0.6<small>%</small></span></td></tr>
+            <tr><td>Fail</td><td class="base"><span class="num">17.8<small>%</small></span></td><td class="copy"><span class="num">33.9<small>%</small></span></td><td><span class="num">10.3<small>%</small></span></td></tr>
+          </tbody>
+        </table>
+        <p class="note">The harness supplies the knowledge; <b>imitation adds plans the weak model can’t execute.</b></p>
+      </section>
+
+      <section>
+        <div class="sec-head label"><span>The fix</span><span>Automated, per round</span></div>
+        <h2>Coach the turn that broke.</h2>
+        <ol class="steps">
+          <li><b><span class="num">1</span>Localize</b><p>Find the turn where a failed run breaks.</p></li>
+          <li><b><span class="num">2</span>Correct</b><p>The expert rewrites only that turn.</p></li>
+          <li><b><span class="num">3</span>Verify</b><p>Keep it if the weak model then finishes.</p></li>
+          <li><b><span class="num">4</span>Train</b><p>LoRA on verified turns + own successes.</p></li>
+        </ol>
+        <p class="note">Same loop without expert rewrites: <b>+0.9</b>, not significant.</p>
+      </section>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For agent design and roadmap</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Fund the harness before the model.</h3><p>Prompts, tools, hooks and context are designed product surface.</p></li>
+        <li><span class="num">02</span><h3>Review the turn that broke.</h3><p>Design run-review tools that jump straight to the failing step.</p></li>
+        <li><span class="num">03</span><h3>Accept a fix only if it finishes.</h3><p>Replay from the corrected step before trusting a correction.</p></li>
+        <li><span class="num">04</span><h3>Track stalled runs on their own.</h3><p>Copied plans raised never-finished runs, not just failures.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Seven tasks.</b><p>One enterprise suite, mean of 3 runs.</p></li>
+        <li><b><span class="num out">02</span>One model pair.</b><p>Qwen3-Coder and Gemini-3.1-Pro, mostly.</p></li>
+        <li><b><span class="num out">03</span>Needs headroom.</b><p>Not run on the near-solved browser task.</p></li>
+        <li><b><span class="num out">04</span>Rule-labeled.</b><p>Failure types labeled by fixed rules, 3 tasks.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Coach, don’t clone</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>How reliable is localizing?</h3><p>What if a failed run breaks in several turns?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Do rounds keep paying off?</h3><p>Does the gain stack, or flatten after round two?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Could a human be the expert?</h3><p>Would an operator’s one-turn fix train it as well?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

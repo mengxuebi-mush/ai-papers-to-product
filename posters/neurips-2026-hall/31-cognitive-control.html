@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>31 · Cognitive Control in Transformers</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - It's a position paper whose evidence is one collapse: the same model reads
+    the word at 92% but names the ink at 15%, below chance (25%), once the list
+    gets long. So the hero is a ladder of three bars against a red chance line.
+  - The core claim is that five failures share one signature (the stronger
+    signal beats the authorized rule). That's a ledger: failure / rule that
+    should govern / what wins, with the winner in red.
+  - The proposed fix is a contrast (vote vs veto), drawn as two boxes beside it.
+  Left off: the Claude 3.5 Sonnet series and the other Stroop conditions (one
+  model is enough to show the collapse), the 61% -> 10% forged-role result
+  (a cited side result), the brain-network figure and the three criteria /
+  three predictions (too detailed for a poster; they feed the questions).
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.3cqw; }
+  .lede { max-width: 92%; margin-bottom: 2.4cqw; }
+
+  /* Hero: load-collapse ladder against chance */
+  .hero-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
+  .hero-head span:last-child { color: var(--ink-3); }
+  .ladder { position: relative; display: grid; gap: .7cqw; margin-bottom: 2.8cqw; }
+  .rung { display: grid; grid-template-columns: 27cqw 1fr; align-items: center; column-gap: 2cqw; }
+  .rung h3 { font-size: 1.95cqw; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+  .rung h3 small { display: block; font-size: 1.4cqw; font-weight: 500; color: var(--ink-2); letter-spacing: 0; margin-top: .2cqw; }
+  .track { position: relative; height: 4.3cqw; }
+  .bar { height: 100%; background: var(--ink); display: flex; align-items: center; justify-content: flex-end; padding-right: 1.4cqw; }
+  .bar .num { font-size: 3.8cqw; color: var(--paper); }
+  .bar .num small { font-size: 2.6cqw; }
+  .bar.low { background: var(--accent); justify-content: flex-start; padding: 0; overflow: visible; }
+  .bar.low .num { color: var(--accent); position: absolute; left: calc(25% + 1.2cqw); top: 50%; transform: translateY(-50%); white-space: nowrap; }
+  .chance { position: absolute; top: -.6cqw; bottom: -.6cqw; left: calc(27cqw + 2cqw + (100% - 29cqw) * .25); border-left: .25cqw dashed var(--accent); pointer-events: none; }
+  .chance span { position: absolute; bottom: -2.6cqw; left: -.1cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+
+  /* Body: ledger | vote vs veto */
+  .body { margin-top: 2.2cqw; }
+  .fix { margin-top: 1.6cqw; }
+  .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
+  .body h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
+  .ledger { width: 100%; border-collapse: collapse; }
+  .ledger th { text-align: left; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: .7cqw; }
+  .ledger td { font-size: 1.7cqw; line-height: 1.2; padding: .7cqw 1.5cqw .7cqw 0; white-space: nowrap; border-top: .12cqw solid var(--rule); vertical-align: top; }
+  .ledger td:first-child { font-weight: 800; }
+  .ledger td:nth-child(2) { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: .12cqw; }
+  .ledger td:last-child { color: var(--accent); font-weight: 700; padding-right: 0; }
+
+  .vv { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
+  .vv > div { padding: 1.1cqw 1.5cqw; }
+  .vote { background: #f6dcd6; border-left: .5cqw solid var(--accent); }
+  .veto { background: var(--ink); color: var(--paper); }
+  .vv .label { display: block; margin-bottom: .5cqw; }
+  .vote .label { color: var(--accent); }
+  .veto .label { color: var(--accent-on-dark); }
+  .vv h3 { font-size: 2.1cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; margin-bottom: .5cqw; }
+  .vv p { font-size: 1.5cqw; line-height: 1.38; }
+  .vote p { color: var(--ink-2); }
+  .veto p { color: rgba(243,240,232,.78); }
+
+  /* Apply */
+  .apply { margin-top: 2.2cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
+  .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Limitations */
+  .limits { margin: 1.8cqw 0 2.2cqw; }
+  .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
+  .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
+  .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
+  .limits b { display: flex; align-items: baseline; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
+  .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 1.6cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> CUNY · Texas A&amp;M</span><span>31 / 38 · OpenReview <span style="text-transform:none;letter-spacing:.02em">2jo7yvaZN4</span></span></div>
+
+    <h1>Models obey the loudest signal, <em>not the rule.</em></h1>
+    <p class="lede"><strong>Why Transformer-Based Language Models Need Explicit Mechanisms of Cognitive Control.</strong> Models often know the rule, but under competition it loses.</p>
+
+    <div class="hero-head label"><span>Stroop test · GPT-4o · name the ink, not the word</span><span>Incongruent lists</span></div>
+    <div class="ladder" role="img" aria-label="GPT-4o reads words at 92%, names ink at 91% on 5-word lists, and at 15% on 40-word lists, below 25% chance">
+      <div class="rung"><h3>Reading the word<small>40-word list</small></h3><div class="track"><div class="bar" style="width:92%"><span class="num">92<small>%</small></span></div></div></div>
+      <div class="rung"><h3>Naming the ink<small>5-word list</small></h3><div class="track"><div class="bar" style="width:91%"><span class="num">91<small>%</small></span></div></div></div>
+      <div class="rung"><h3>Naming the ink<small>40-word list</small></h3><div class="track"><div class="bar low" style="width:15%"><span class="num">15<small>%</small></span></div></div></div>
+      <div class="chance"><span>Chance 25%</span></div>
+    </div>
+    
+    <div class="body">
+      <div class="sec-head label"><span>One signature across failures</span><span class="accent">The stronger signal wins</span></div>
+      <table class="ledger">
+        <thead><tr><th>Failure</th><th>Rule that should govern</th><th>What wins instead</th></tr></thead>
+        <tbody>
+          <tr><td>Stroop</td><td>Name the ink color</td><td>The word</td></tr>
+          <tr><td>Instruction conflict</td><td>New instruction</td><td>Earlier context</td></tr>
+          <tr><td>Prompt injection</td><td>System instruction</td><td>Instruction smuggled into content</td></tr>
+          <tr><td>Long-context drift</td><td>System instruction</td><td>Later context</td></tr>
+        </tbody>
+      </table>
+      <div class="fix">
+        <div class="vv">
+          <div class="vote"><span class="label">Today · the rule gets a vote</span><h3>Rule and noise share one stream.</h3><p>Violations rise as conflict grows.</p></div>
+          <div class="veto"><span class="label">Proposed, not built · a veto</span><h3>Task state kept apart.</h3><p>Only an authorized update changes it.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="apply">
+      <div class="sec-head label"><span>Apply at work</span><span>For agents over machine data</span></div>
+      <ol>
+        <li><span class="num">01</span><h3>Enforce authority outside the prompt.</h3><p>Permissions and approvals live in the product.</p></li>
+        <li><span class="num">02</span><h3>Treat logs as data, never orders.</h3><p>Ingested text can carry instructions.</p></li>
+        <li><span class="num">03</span><h3>Test at full load, not clean demos.</h3><p>Control breaks in long, conflicting sessions.</p></li>
+        <li><span class="num">04</span><h3>Show the active rules to users.</h3><p>Only an authorized edit changes the goal.</p></li>
+      </ol>
+    </div>
+
+    <div class="limits">
+      <div class="label"><span>Limitations</span><span>A position, not a result</span></div>
+      <ol>
+        <li><b><span class="num out">01</span>Unbuilt fix.</b><p>The augmented model is only a sketch.</p></li>
+        <li><b><span class="num out">02</span>A toy proxy.</b><p>Colored words in one image stand in for real tasks.</p></li>
+        <li><b><span class="num out">03</span>Older models.</b><p>GPT-4o era; newer models got five items.</p></li>
+        <li><b><span class="num out">04</span>Ambiguous errors.</b><p>A miss can’t say if the rule was lost or ignored.</p></li>
+      </ol>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Who holds the rule?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Who authorizes an update?</h3><p>How would the model tell a real rule change from injected text?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Is writing code a bypass?</h3><p>GPT-5 Thinking solved it with code. Does that count as control?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>What would refute you first?</h3><p>Which prediction is cheapest to test on today’s models?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

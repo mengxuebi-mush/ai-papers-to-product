@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 · Aligning LMs with Selective Prediction</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The finding is about hitting a target: "be right 75% of the time on the
+    questions you choose to answer." So the hero is a target line on an
+    accuracy axis, one row per training method. RLVR never reaches it; RLCR
+    passes on validation then drops below on test (the flip, in red); RLSR
+    holds. The coverage cost (3.0% answered) is stated right under it, so
+    the win isn't oversold.
+  - The core idea is "calibration is not selection": two rewards compared on
+    the same metrics. So the body is a face-off (RLCR vs RLSR), metrics as
+    rows, the better cell filled black. RLCR keeps its calibration win.
+  - Apply actions are product moves for an assistant that can abstain.
+  Left off on purpose: the BigMath block and the BASE / RLVR rows of the
+  results table (the face-off needs only the two rewards), the per-dataset
+  risk-coverage curves (unreadable on the photo), the reward formulas, and
+  the 57–59% answer-all baseline beyond one axis label.
+  Source: photo of the poster. No arXiv ID printed; the top bar uses the
+  project page.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.2cqw; margin: 2.2cqw 0 1.3cqw; }
+  .lede { max-width: 88%; margin-bottom: 2.2cqw; }
+
+  /* Hero: target chart */
+  .tgt-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.6cqw; }
+  .tgt-head span:last-child { color: var(--accent); }
+  .chart { position: relative; display: grid; grid-template-columns: 11cqw 1fr; }
+  .chart .names { display: grid; grid-template-rows: repeat(3, 5.6cqw); }
+  .chart .names b { display: flex; align-items: center; font-size: 2.2cqw; font-weight: 800; letter-spacing: -.01em; }
+  .plot { position: relative; height: 16.8cqw; border-bottom: .2cqw solid var(--ink); }
+  /* axis 55% .. 85% → 0 .. 100% */
+  .zone { position: absolute; top: 0; bottom: 0; left: 66.67%; right: 0; background: rgba(17,17,17,.06); }
+  .all { position: absolute; top: 0; bottom: 0; left: 6.67%; width: 6.67%; background: #cfcabf; }
+  .target { position: absolute; top: -1.2cqw; bottom: 0; left: 66.67%; border-left: .3cqw dashed var(--accent); }
+  .lane { position: absolute; left: 0; right: 0; height: 5.6cqw; }
+  .lane.l1 { top: 0; } .lane.l2 { top: 5.6cqw; } .lane.l3 { top: 11.2cqw; }
+  .seg { position: absolute; top: 50%; height: .35cqw; transform: translateY(-50%); background: var(--ink-3); }
+  .dot { position: absolute; top: 50%; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; transform: translate(-50%, -50%); }
+  .dot.hollow { border: .35cqw solid var(--ink-3); background: var(--paper); }
+  .dot.fail { background: var(--accent); }
+  .dot.hold { background: var(--ink); box-shadow: 0 0 0 .5cqw var(--paper), 0 0 0 .8cqw var(--ink); }
+  .stop { position: absolute; top: 50%; height: 2.6cqw; border-left: .35cqw solid var(--accent); transform: translateY(-50%); }
+  .tag { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; display: flex; align-items: baseline; gap: .8cqw; background: var(--paper); padding: 0 .6cqw; }
+  .tag .num { font-size: 3.4cqw; }
+  .tag small { font-size: 1.45cqw; color: var(--ink-2); font-weight: 600; }
+  .tag.red .num { color: var(--accent); }
+  .tag.dim { background: none; }
+  .tag.dim .num { color: var(--ink-3); font-size: 2.6cqw; }
+  .axis { grid-column: 2; position: relative; height: 3cqw; font-size: 1.4cqw; color: var(--ink-3); font-weight: 600; }
+  .axis span { position: absolute; top: .7cqw; transform: translateX(-50%); }
+  .axis span.t { color: var(--accent); font-weight: 800; }
+  .cost { display: grid; grid-template-columns: auto 1fr; column-gap: 2.4cqw; align-items: center; margin-top: 1cqw; padding: .9cqw 1.6cqw; background: #f6dcd6; }
+  .cost .num { font-size: 3.8cqw; color: var(--accent); }
+  .cost .num small { font-size: 2.6cqw; }
+  .cost p { font-size: 1.6cqw; line-height: 1.35; color: var(--ink); }
+  .cost p b { font-weight: 800; }
+
+  /* Face-off */
+  .face { margin-top: 2.4cqw; }
+  .face-top { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; align-items: end; margin-bottom: 1.4cqw; }
+  .face-top h2 { font-size: 3.2cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.02; }
+  .face-top p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+  .ft { display: grid; grid-template-columns: 1fr 17cqw 17cqw; border-top: .35cqw solid var(--ink); }
+  .ft > div { padding: .6cqw 1.4cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: center; }
+  .ft .h { font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; justify-content: center; flex-direction: column; text-align: center; }
+  .ft .h small { font-size: 1.35cqw; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: .2cqw; }
+  .ft .m { font-size: 1.75cqw; font-weight: 700; letter-spacing: -.01em; padding-left: 0; }
+  .ft .m small { font-size: 1.4cqw; font-weight: 500; color: var(--ink-3); margin-left: .8cqw; }
+  .ft .v { justify-content: center; }
+  .ft .v .num { font-size: 2.7cqw; }
+  .ft .win { background: var(--ink); color: var(--paper); }
+
+  /* Apply + limits side by side */
+  .lower { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 4cqw; margin: 2.4cqw 0 2cqw; }
+  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .limits .sec-head { border-color: var(--rule); color: var(--ink-3); }
+  .lower ol { list-style: none; }
+  .apply li { display: grid; grid-template-columns: 4.2cqw 1fr; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .apply li .num { font-size: 2.6cqw; }
+  .apply h3 { font-size: 1.85cqw; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; margin-bottom: .3cqw; }
+  .apply p { font-size: 1.5cqw; line-height: 1.35; color: var(--ink-2); }
+  .limits li { display: grid; grid-template-columns: 4.2cqw 1fr; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .limits .num { font-size: 2.4cqw; -webkit-text-stroke-width: .16cqw; }
+  .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .3cqw; }
+  .limits p { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
+
+  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
+  .band-head { margin-bottom: 1.6cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> U of Minnesota</span><span>07 / 38 · sun-umn.github.io/RLSR</span></div>
+
+    <h1>Abstaining well is <em>its own skill.</em></h1>
+    <p class="lede"><strong>Aligning Language Models with Selective Prediction.</strong> RLSR rewards ranking confidence well; confident wrong answers cost most. Qwen2.5-7B.</p>
+
+    <div class="tgt-head label"><span>MedQA · accuracy on the questions it chooses to answer</span><span>Target 75%</span></div>
+    <div class="chart" role="img" aria-label="Against a 75% accuracy target: RLVR peaks at 66.6% and never reaches it. RLCR reaches 81.0% on validation but 72.2% on test. RLSR holds 78.9% on test.">
+      <div class="names"><b>RLVR</b><b>RLCR</b><b>RLSR</b></div>
+      <div class="plot">
+        <div class="zone"></div>
+        <div class="all"></div>
+        <div class="target"></div>
+        <div class="lane l1">
+          <div class="seg" style="left:13.33%;width:25.33%"></div>
+          <div class="stop" style="left:38.67%"></div>
+          <div class="tag red" style="left:41%"><span class="num">66.6%</span><small>best it gets</small></div>
+        </div>
+        <div class="lane l2">
+          <div class="seg" style="left:13.33%;width:73.33%"></div>
+          <div class="dot hollow" style="left:86.67%"></div>
+          <div class="tag dim" style="left:90%"><span class="num">81.0</span></div>
+          <div class="dot fail" style="left:57.33%"></div>
+          <div class="tag red" style="left:24%"><span class="num">72.2%</span><small>on test</small></div>
+        </div>
+        <div class="lane l3">
+          <div class="seg" style="left:13.33%;width:66.33%"></div>
+          <div class="dot hold" style="left:79.67%"></div>
+          <div class="tag" style="left:84%"><span class="num">78.9%</span></div>
+        </div>
+      </div>
+      <div class="axis"><span style="left:6.67%">answer all</span><span style="left:16.67%">60%</span><span style="left:50%">70%</span><span class="t" style="left:66.67%">75%</span><span style="left:83.33%">80%</span></div>
+    </div>
+    <div class="cost">
+      <span class="num">3.0<small>%</small></span>
+      <p><b>The catch: RLSR holds it by answering only 3.0% of questions.</b> Hollow: threshold set on validation. Filled: test.</p>
+    </div>
+
+    <div class="face">
+      <div class="face-top">
+        <h2>Calibration is not selection.</h2>
+        <p>Same training; only the reward differs. Trained on HotPotQA. Better cell in black.</p>
+      </div>
+      <div class="ft">
+        <div class="h"></div><div class="h">RLCR<small>rewards calibration</small></div><div class="h">RLSR<small>rewards ranking</small></div>
+        <div class="m">Ranking error<small>AURC · in-domain</small></div><div class="v"><span class="num">0.51</span></div><div class="v win"><span class="num">0.44</span></div>
+        <div class="m">Ranking error<small>AURC · out-of-domain</small></div><div class="v"><span class="num">0.46</span></div><div class="v win"><span class="num">0.41</span></div>
+        <div class="m">Accuracy, top 10% sure<small>in-domain</small></div><div class="v"><span class="num">53.5%</span></div><div class="v win"><span class="num">66.0%</span></div>
+        <div class="m">Calibration error<small>ECE · in-domain</small></div><div class="v win"><span class="num">0.05</span></div><div class="v"><span class="num">0.24</span></div>
+      </div>
+    </div>
+
+    <div class="lower">
+      <section class="apply">
+        <div class="sec-head label"><span>Apply at work</span><span>Saying “not sure”</span></div>
+        <ol>
+          <li><span class="num">01</span><div><h3>Design abstain as a real answer.</h3><p>“Not sure, here’s why” with a next step, not an error.</p></div></li>
+          <li><span class="num">02</span><div><h3>Let admins set the accuracy bar.</h3><p>The agent answers only what clears it.</p></div></li>
+          <li><span class="num">03</span><div><h3>Re-check thresholds on live data.</h3><p>RLCR passed validation, then missed on test.</p></div></li>
+          <li><span class="num">04</span><div><h3>Report coverage beside accuracy.</h3><p>A metric pair for PM reviews: answered %, right %.</p></div></li>
+        </ol>
+      </section>
+      <section class="limits">
+        <div class="sec-head label"><span>Limitations</span></div>
+        <ol>
+          <li><span class="num out">01</span><div><b>Few answers survive.</b><p>It hits the target by skipping almost all.</p></div></li>
+          <li><span class="num out">02</span><div><b>One 7B model.</b><p>Larger models weren’t shown.</p></div></li>
+          <li><span class="num out">03</span><div><b>QA, not agents.</b><p>Single answers; no tools or multi-step work.</p></div></li>
+          <li><span class="num out">04</span><div><b>Whole curve, not a target.</b><p>Authors note it doesn’t train for a chosen risk.</p></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>Answer only what you can stand behind</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Does it carry to agents?</h3><p>Can each step of a tool-using run abstain?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Can users set the bar?</h3><p>Train for one chosen risk instead of the curve?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>Why so little coverage?</h3><p>A MedQA effect, or a 7B ceiling?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>

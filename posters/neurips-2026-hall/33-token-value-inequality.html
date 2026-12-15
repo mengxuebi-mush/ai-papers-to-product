@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>33 · Token Value Inequality</title>
+<link rel="stylesheet" href="poster.css">
+<!--
+  Layout built from this paper's content:
+  - The poster was hand-assembled from paper cards; its charts and results
+    table are too small to read in the photo. So this page carries no result
+    numbers at all and leans on the method idea.
+  - The idea is a sort: each token in a reasoning trace is core or redundant,
+    and redundant ones are within or over a length budget. So the hero is a
+    strip of tokens in three states, with the core window boxed, and under it
+    three columns, one rule per kind of token.
+  - The two training variants (KL anchoring, reward shaping) are a thin pair;
+    the signals they tracked are a list of names, no values.
+  Left off: every number on the board (results table, training curves,
+  ablations, out-of-domain plot) because none is legible; the schematic's
+  per-token values (illustrative only); the full loss formulas.
+-->
+<style>
+  .sheet { padding-top: 4.5cqw; }
+  h1 { font-size: 8.4cqw; margin: 2.8cqw 0 1.6cqw; }
+  .lede { max-width: 84%; margin-bottom: 3.2cqw; }
+
+  /* Hero: token strip */
+  .strip-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 2.4cqw; }
+  .strip-head span:last-child:not(:first-child) { color: var(--ink-3); }
+  .strip { display: flex; align-items: center; justify-content: space-between; position: relative; padding: 2cqw 0; }
+  .tok { width: 5cqw; height: 5cqw; border-radius: 50%; flex: none; }
+  .tok.core { background: var(--ink); }
+  .tok.in { background: transparent; border: .35cqw solid var(--ink-3); }
+  .tok.over { background: var(--accent); }
+  .window { position: absolute; top: .6cqw; bottom: .6cqw; border: .3cqw solid var(--ink); border-radius: 4cqw; }
+  .window span { position: absolute; top: -2.4cqw; left: 2cqw; background: var(--paper); padding: 0 .8cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .budget { position: absolute; top: -1.2cqw; bottom: -1.2cqw; border-left: .25cqw dashed var(--accent); }
+  .budget span { position: absolute; top: -2.2cqw; left: .8cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+
+  /* Rules: one per kind of token */
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; margin-top: 3.4cqw; }
+  .rule { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
+  .rule.over { border-color: var(--accent); }
+  .rule .key { display: flex; align-items: center; gap: 1cqw; margin-bottom: 1cqw; }
+  .rule .key i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; flex: none; }
+  .rule.core .key i { background: var(--ink); }
+  .rule.in .key i { border: .3cqw solid var(--ink-3); }
+  .rule.over .key i { background: var(--accent); }
+  .rule .key .label { line-height: 1.2; }
+  .rule.over .key .label { color: var(--accent); }
+  .rule h3 { font-size: 2.6cqw; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin-bottom: .8cqw; }
+  .rule.over h3 { color: var(--accent); }
+  .rule p { font-size: 1.55cqw; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+
+  /* Definition strip */
+  .def { display: grid; grid-template-columns: auto 1fr; column-gap: 3cqw; align-items: center; margin-top: 2.8cqw; padding: 1.8cqw 2.2cqw; background: var(--ink); color: var(--paper); }
+  .def .label { color: var(--accent-on-dark); display: block; margin-bottom: .5cqw; }
+  .def h3 { font-size: 3.2cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+  .def p { font-size: 1.65cqw; line-height: 1.4; color: rgba(243,240,232,.82); }
+  .def p b { color: var(--paper); }
+
+  /* Two variants + tracked signals */
+  .how { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 3cqw; margin-top: 2.6cqw; }
+  .how > div { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
+  .how .label { display: block; color: var(--ink-3); margin-bottom: .6cqw; }
+  .how h4 { font-size: 1.95cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; margin-bottom: .4cqw; }
+  .how p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
+
+  /* Apply + limits side by side: both short for this paper */
+  .lower { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin: 2.6cqw 0 2.4cqw; }
+  .lower section { display: flex; flex-direction: column; }
+  .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; }
+  .apply .sec-head span:last-child { color: var(--accent); }
+  .limits .sec-head { border-color: var(--rule); border-top-width: .2cqw; color: var(--ink-3); }
+  .lower ol { list-style: none; }
+  .lower li { display: grid; grid-template-columns: 4.4cqw 1fr; align-items: baseline; padding: .8cqw 0; }
+  .lower li + li { border-top: .12cqw solid var(--rule); }
+  .apply li .num { font-size: 2.8cqw; }
+  .limits li .num { font-size: 2.6cqw; -webkit-text-stroke-width: .16cqw; }
+  .lower h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .3cqw; }
+  .lower p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
+
+  .band { margin-top: auto; padding-top: 2.8cqw; padding-bottom: 3.2cqw; }
+  .band-head { margin-bottom: 2cqw; }
+</style>
+</head>
+<body>
+  <main class="poster"><div class="sheet">
+    <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> RIT · MIT-IBM · Meta · Rutgers</span><span>33 / 38 · Poster A722</span></div>
+
+    <h1>Not every reasoning token <em>earns its keep.</em></h1>
+    <p class="lede"><strong>On the Token Value Inequality in Efficient Reasoning.</strong> A few core tokens carry the reasoning. Protect them; let RL trim the rest.</p>
+
+    <div class="strip-head label"><span>One reasoning trace, token by token · schematic</span></div>
+    <div class="strip" role="img" aria-label="A row of tokens: a boxed window of core tokens, redundant tokens around them, and redundant tokens past the length budget in red">
+      <i class="tok in"></i><i class="tok in"></i><i class="tok core"></i><i class="tok core"></i><i class="tok in"></i><i class="tok core"></i><i class="tok core"></i><i class="tok in"></i><i class="tok in"></i><i class="tok over"></i><i class="tok over"></i><i class="tok over"></i>
+      <div class="window" style="left:15.6%;width:53.4%"><span>Core window</span></div>
+      <div class="budget" style="left:75.2%"><span>Length budget</span></div>
+    </div>
+
+    <div class="rules">
+      <div class="rule core"><div class="key"><i></i><span class="label">Core token</span></div><h3>Protect it.</h3><p>Kept anchored to the base model, so training can’t erode it.</p></div>
+      <div class="rule in"><div class="key"><i></i><span class="label">Redundant, in budget</span></div><h3>Leave it.</h3><p>Trained as usual. Under the limit, it costs little.</p></div>
+      <div class="rule over"><div class="key"><i></i><span class="label">Redundant, over budget</span></div><h3>Cut it.</h3><p>Anchor released and pushed down, harder the further past the limit.</p></div>
+    </div>
+
+    <div class="def">
+      <div><span class="label">How a token counts as core</span><h3>TokenProbe</h3></div>
+      <p>Score each token’s log-probability against the trace’s own average. <b>Above average = core.</b> TokenProbe is the share of tokens that clear it.</p>
+    </div>
+
+    <div class="how">
+      <div><span class="label">Variant 1</span><h4>Selective KL anchoring</h4><p>Changes which tokens stay tied to the base model.</p></div>
+      <div><span class="label">Variant 2</span><h4>Reward shaping</h4><p>Bonus for core tokens, penalty for overrun.</p></div>
+      <div><span class="label">Tracked in training</span><h4>Length, TokenProbe, overruns</h4><p>Plus out-of-domain transfer and a compression limit.</p></div>
+    </div>
+
+    <div class="lower">
+      <section class="apply">
+        <div class="sec-head label"><span>Apply at work</span><span>General lessons</span></div>
+        <ol>
+          <li><span class="num">01</span><div><h3>Say what must survive a cut.</h3><p>Asking for brevity? Name the evidence it keeps.</p></div></li>
+          <li><span class="num">02</span><div><h3>Track overruns against a budget.</h3><p>A too-long rate beats an average length.</p></div></li>
+          <li><span class="num">03</span><div><h3>Ask what “cheaper” dropped.</h3><p>For any efficiency claim, check accuracy held.</p></div></li>
+        </ol>
+      </section>
+      <section class="limits">
+        <div class="sec-head label"><span>Limitations</span><span>What this page can’t show</span></div>
+        <ol>
+          <li><span class="num out">01</span><div><h3>No readable results.</h3><p>Charts and table were illegible in the photo.</p></div></li>
+          <li><span class="num out">02</span><div><h3>Confident isn’t important.</h3><p>High log-probability is a proxy for value.</p></div></li>
+          <li><span class="num out">03</span><div><h3>Training-time only.</h3><p>Needs RL on the model; no prompt-level fix.</p></div></li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="band">
+      <div class="band-head label"><span>Ask the authors</span><span>How short is too short?</span></div>
+      <div class="qs">
+        <div class="q"><span class="qn">Q1</span><h3>Why is “sure” the same as “core”?</h3><p>Can a surprising token be the key step?</p></div>
+        <div class="q"><span class="qn">Q2</span><h3>Where is the compression limit?</h3><p>At what length does accuracy start to fall?</p></div>
+        <div class="q"><span class="qn">Q3</span><h3>What transfers out of domain?</h3><p>Which tasks kept the savings, and which lost them?</p></div>
+      </div>
+    </div>
+  </div></main>
+</body>
+</html>
