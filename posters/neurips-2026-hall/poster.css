@@ -42,7 +42,7 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  padding: 5.5cqw 5.5cqw 0;
+  padding: 5.5cqw 5.5cqw 4.5cqw;
 }
 
 .top {
@@ -69,17 +69,17 @@ h1 em { font-style: normal; color: var(--accent); }
 /* Outlined numerals: stroke first, paper fill on top hides contour overlaps */
 .num.out { color: var(--paper); -webkit-text-stroke: .3cqw var(--ink); paint-order: stroke fill; }
 
-/* Dark band at the foot of every poster */
-.band {
-  background: var(--ink); color: var(--paper);
-  margin: 0 -5.5cqw; padding: 4cqw 5.5cqw 4.4cqw;
-}
-.band-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.6cqw; }
-.band-head span:last-child:not(:first-child) { color: var(--accent-on-dark); }
-.qs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; }
-.qn { font-size: 1.4cqw; font-weight: 700; color: var(--accent-on-dark); letter-spacing: .06em; margin-bottom: 1cqw; display: block; border-top: .2cqw solid var(--accent-on-dark); padding-top: 1cqw; }
-.q h3 { font-size: 2.3cqw; line-height: 1.12; font-weight: 700; letter-spacing: -.015em; margin-bottom: 1cqw; text-wrap: balance; }
-.q p { font-size: 1.55cqw; line-height: 1.42; color: rgba(243,240,232,.72); text-wrap: pretty; }
+/* "In plain words": the first block under the headline, above any chart.
+   The paper's core argument in everyday language, then who should read it and who can skip it,
+   so a reader who stops at the top third still knows whether the paper matters to them.
+   Everything below it on the poster is the evidence. */
+.gist { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
+.gist > .label { display: block; margin-bottom: 1.1cqw; }
+.gist-text { font-size: 2.5cqw; line-height: 1.32; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
+.fit { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4cqw; margin-top: 1.5cqw; }
+.fit p { font-size: 1.65cqw; line-height: 1.35; color: var(--ink-2); border-top: .12cqw solid var(--rule); padding-top: .9cqw; text-wrap: pretty; }
+.fit .label { display: block; margin-bottom: .35cqw; color: var(--ink-3); }
+.fit p:first-child .label { color: var(--accent); }
 
 @media print {
   body { background: none; padding: 0; display: block; }

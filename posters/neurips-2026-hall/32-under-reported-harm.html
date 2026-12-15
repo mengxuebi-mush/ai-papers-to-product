@@ -20,11 +20,14 @@
   story), the reliability kappas except the 0.38 for hedging (named as a
   limit), the PRISMA exclusion counts, and the in-progress full-text check
   (no results on the poster yet).
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The odds-ratio tilt and bars below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.3cqw; margin: 2.4cqw 0 1.3cqw; }
-  .lede { max-width: 90%; margin-bottom: 2.4cqw; }
+  .lede { max-width: 90%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: tilt around 1x on a log axis */
   .tilt-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.6cqw; }
@@ -88,7 +91,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 2.2cqw 0 2.4cqw; }
+  .limits { margin-top: 2.2cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -96,8 +99,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 1.8cqw; }
 </style>
 </head>
 <body>
@@ -105,7 +106,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Stanford Medicine</span><span>32 / 38 · HAIC Workshop</span></div>
 
     <h1>AI’s harms get <em>hedged, not tested.</em></h1>
-    <p class="lede"><strong>Under-reported Harm.</strong> 6,063 claims from abstracts on AI assistance and learning, harm vs. benefit inside one paper.</p>
+    <p class="lede"><strong>Under-reported Harm.</strong> 6,063 abstract claims on AI assistance and learning.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Research on AI and learning reports harms more loosely than benefits. Within the same paper, harms are more often hedged as “may hurt” and less often tested. So the evidence can look rosier than it is.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>cite AI studies in decisions or write readouts on an AI feature’s risks.</p>
+        <p><span class="label">Skip it if you</span>need evidence of actual harm; this measures how studies report, not harm.</p>
+      </div>
+    </section>
 
     <div class="tilt-head label"><span>Harm claims vs. benefit claims, same paper</span><span>Odds ratio · 95% CI · log scale</span></div>
     <div class="tilt" role="img" aria-label="Harm claims are marked significant at 0.14 times the odds of benefit claims, and hedged at 2.02 times">
@@ -160,14 +170,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Is the gap in the papers or the abstracts?</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>What does the full text say?</h3><p>Are untested harms tested deeper in the paper?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Why hedge harms?</h3><p>Weaker designs, reviewer pressure, or authors’ caution?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Beyond learning?</h3><p>Would workplace productivity studies show the same tilt?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

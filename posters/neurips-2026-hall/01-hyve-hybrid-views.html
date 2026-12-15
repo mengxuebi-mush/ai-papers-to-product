@@ -16,6 +16,8 @@
   - The ablation is "only the full system passes both tests": a scorecard,
     full HYVE row in black, failing cells in red.
   - Apply actions are framed for an assistant that reads search results.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The charts below are the evidence for it.
   Left off: the full results table (12 benchmarks × 3 models × 3 metrics is
   a handout, and its rows are hard to align in the photo). Token cost of the
   "no postprocessing" ablation and its latency aren't printed, shown as "—".
@@ -24,7 +26,8 @@
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.2cqw; margin: 2.6cqw 0 1.5cqw; }
-  .lede { max-width: 100%; margin-bottom: 2.4cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: two charts, same request */
   .hero { display: grid; grid-template-columns: 1fr 1fr; column-gap: .6cqw; }
@@ -82,7 +85,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -90,8 +93,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -99,7 +100,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cisco</span><span>01 / 38 · OpenReview <span style="text-transform:none;letter-spacing:.02em">VqKTNdjUqP</span></span></div>
 
     <h1>Show the model less. <em>Keep every value.</em></h1>
-    <p class="lede"><strong>HYVE: Hybrid Views for LLM Context Engineering over Machine Data.</strong> The model reads a compact view; exact values are filled in after. 50–90% fewer tokens, same or better quality.</p>
+    <p class="lede"><strong>HYVE: Hybrid Views for LLM Context Engineering over Machine Data.</strong> 50–90% fewer tokens, same or better answers.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Logs and metrics are too long to paste into a prompt, so the model quietly drops values. HYVE shows the model a short summary and keeps the full data aside. The system, not the model, fills in the exact numbers.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build an assistant that answers questions over logs, metrics or search results.</p>
+        <p><span class="label">Skip it if you</span>only send short text to the model, not large data payloads.</p>
+      </div>
+    </section>
 
     <div class="hero" role="img" aria-label="Same 778-point chart request: GPT-4.1 alone outputs 40 to 120 points per series; with HYVE all 778 are restored">
       <div class="panel bad">
@@ -158,14 +168,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>At the poster</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Can users see the backfill?</h3><p>Store values versus model-written ones?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Does it work on live data?</h3><p>Streaming results, not one fixed payload?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>When does the view mislead?</h3><p>Failures from a field the view dropped?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

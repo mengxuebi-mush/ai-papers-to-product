@@ -77,3 +77,13 @@
 **Which:** the poster review's Tier 1 (hall 01–07), the two papers its starting set pairs with them (KEEL, Loyalty Capture), and the three finished Agent trust posters that are direct agent-design guidance (memory, defense architecture, instruction-following). Unwritten posters get no star until they're read.
 
 **Why a star, not a separate section:** relevance is a property of a paper, not a place. A section would bring back the split that the single posters page removed.
+
+## "In plain words" replaces "Ask the authors" on every poster (2026-12-15)
+
+**Decided:** every poster drops the dark "Ask the authors" band at the foot. Right under the headline and paper title, above the first chart, each poster now has an **In plain words** block: 2–3 everyday sentences on what the paper argues and why it matters (no jargon, no numbers), then "Useful if you…" and "Skip it if you…". The lede shrank to the paper title plus at most one result. Everything below the block (hero, mechanism, apply, limitations) is the evidence for it.
+
+**Why:** NeurIPS is over, so questions for the authors no longer have anyone to go to. And the charts made a reader decode the argument before knowing whether the paper was for them. The test now: someone who reads only the top third knows what the paper says and whether it matters to them.
+
+**How:** `.gist` / `.fit` live in the shared `poster.css` (the band's styles are gone from it), and every poster passes the fit check at 560, 870 and 1165px. A strict pass, where no section may shrink, makes sure no hero was squashed to make room.
+
+**Rejected:** moving the questions into the limitations (they'd still be questions for a session that's over), and a dark block at the top (it fought the black hero panels for attention).

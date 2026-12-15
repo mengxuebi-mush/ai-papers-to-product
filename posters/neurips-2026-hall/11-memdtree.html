@@ -15,6 +15,8 @@
     fact) over the two kinds of memory.
   - The poster admits where it slips (past-event recall, a 40-try loop,
     citations that only prove a record exists). That sits beside the tree in red.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The charts below are the evidence for it.
   Left off: per-game bars (Remnant / Mark / Metropolis; wide error bars, one tie),
   50/63 vs 45/63 (same result as 79.4% vs 71.4%), 63 tasks / 76 records,
   the step-31 / step-39 delivery example, and the 8.5x figure (the bar shows it).
@@ -23,7 +25,8 @@
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 82%; margin-bottom: 2.1cqw; }
+  .lede { max-width: 100%; margin-bottom: 1.8cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: token budget drawn to scale */
   .budget-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
@@ -85,15 +88,13 @@
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.5cqw 0 1.6cqw; }
+  .limits { margin-top: 1.5cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
   .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
   .limits p { font-size: 1.4cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -101,7 +102,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cornell, ModelBest, Tsinghua</span><span>11 / 38 · Agent memory</span></div>
 
     <h1>Cite the fact, <em>skip the full history.</em></h1>
-    <p class="lede"><strong>MemDTree: Fact-Anchored Memory–Decision Trees.</strong> Each plan branch must cite a stored fact. It keeps pace with full history on far fewer tokens.</p>
+    <p class="lede"><strong>MemDTree: Fact-Anchored Memory–Decision Trees.</strong> Matches full history on far fewer tokens.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Long-running agents usually reread their whole history at every step, which is slow and costly. MemDTree keeps a short list of facts and a tree of plans, and every planned step must point to the fact it relies on.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>design agents for long investigations that explain each step.</p>
+        <p><span class="label">Skip it if you</span>build short chats that never outgrow the context.</p>
+      </div>
+    </section>
 
     <div class="budget-head label"><span>Tokens, drawn to scale</span><span>Long Context vs. MemDTree</span></div>
     <div class="bench">
@@ -151,7 +161,7 @@
       <div class="sec-head label"><span>Apply at work</span><span>For agents on long investigations</span></div>
       <ol>
         <li><span class="num">01</span><h3>Show the fact behind each step.</h3><p>Link every planned step to the event or alert it relies on.</p></li>
-        <li><span class="num">02</span><h3>Separate lessons from live state.</h3><p>Lessons accumulate; host status overwrites. Show them apart.</p></li>
+        <li><span class="num">02</span><h3>Separate lessons from live state.</h3><p>Lessons pile up; host status overwrites. Show both.</p></li>
         <li><span class="num">03</span><h3>Park failed paths, keep the goal.</h3><p>Let users see set-aside paths and why they stopped.</p></li>
         <li><span class="num">04</span><h3>Keep raw history one click away.</h3><p>Summaries lose past-event detail; let both open the log.</p></li>
       </ol>
@@ -165,15 +175,6 @@
         <li><b>Game worlds.</b><p>Text games and a simulated campus, not real work.</p></li>
         <li><b>StuLife is preliminary.</b><p>Two days, one run per method.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Evidence you can point at</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Why does past-event recall drop?</h3><p>Is “keep only the latest value” erasing history?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Can a citation be checked for relevance?</h3><p>Not just that the record exists?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>What breaks the 40-try loop?</h3><p>Should a failure count force a new branch?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

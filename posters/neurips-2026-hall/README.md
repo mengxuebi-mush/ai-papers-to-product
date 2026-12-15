@@ -49,6 +49,6 @@ These posters were made from photos of the authors’ own posters at the session
 
 ## How the posters are built
 
-- `poster.css` is the same shared base as the Agent trust posters: the 2:3 sheet, top bar, headline, numerals and the dark question band.
+- `poster.css` is the same shared base as the Agent trust posters: the 2:3 sheet, top bar, headline, numerals and the “In plain words” block under the headline.
 - Each poster lays itself out in its own `<style>` block, shaped by that paper's main finding.
 - Every poster was fit-checked at 560, 870 and 1165px poster widths, so nothing is cut off on a laptop.

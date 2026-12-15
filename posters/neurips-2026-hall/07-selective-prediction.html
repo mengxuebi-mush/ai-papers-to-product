@@ -23,11 +23,14 @@
   the 57–59% answer-all baseline beyond one axis label.
   Source: photo of the poster. No arXiv ID printed; the top bar uses the
   project page.
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The target chart and face-off are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.2cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 88%; margin-bottom: 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: target chart */
   .tgt-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.6cqw; }
@@ -79,7 +82,7 @@
   .ft .win { background: var(--ink); color: var(--paper); }
 
   /* Apply + limits side by side */
-  .lower { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 4cqw; margin: 2.4cqw 0 2cqw; }
+  .lower { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 4cqw; margin-top: 2.4cqw; }
   .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .apply .sec-head span:last-child { color: var(--accent); }
   .limits .sec-head { border-color: var(--rule); color: var(--ink-3); }
@@ -93,8 +96,6 @@
   .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .3cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
 
-  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 1.6cqw; }
 </style>
 </head>
 <body>
@@ -102,7 +103,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> U of Minnesota</span><span>07 / 38 · sun-umn.github.io/RLSR</span></div>
 
     <h1>Abstaining well is <em>its own skill.</em></h1>
-    <p class="lede"><strong>Aligning Language Models with Selective Prediction.</strong> RLSR rewards ranking confidence well; confident wrong answers cost most. Qwen2.5-7B.</p>
+    <p class="lede"><strong>Aligning Language Models with Selective Prediction.</strong> Only RLSR holds its target.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">A model allowed to say “I’m not sure” is only useful if it skips the right questions. This paper trains a model to sort its own answers from surest to shakiest, so it answers only what it can stand behind.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>design assistants that should say “not sure” instead of guessing.</p>
+        <p><span class="label">Skip it if you</span>use off-the-shelf models and can’t change how they’re trained.</p>
+      </div>
+    </section>
 
     <div class="tgt-head label"><span>MedQA · accuracy on the questions it chooses to answer</span><span>Target 75%</span></div>
     <div class="chart" role="img" aria-label="Against a 75% accuracy target: RLVR peaks at 66.6% and never reaches it. RLCR reaches 81.0% on validation but 72.2% on test. RLSR holds 78.9% on test.">
@@ -171,14 +181,6 @@
       </section>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Answer only what you can stand behind</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Does it carry to agents?</h3><p>Can each step of a tool-using run abstain?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Can users set the bar?</h3><p>Train for one chosen risk instead of the curve?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Why so little coverage?</h3><p>A MedQA effect, or a 7B ceiling?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

@@ -19,11 +19,14 @@
   Left off on purpose: the per-model Hit@1 table and the encoding grid (too
   detailed for a poster), the per-model latency multipliers (95x-720x), and
   the training-loss details. All numbers are read from the poster photo.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The request bars and stats below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.6cqw 0 1.5cqw; }
-  .lede { max-width: 92%; margin-bottom: 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: request anatomy */
   .req { display: grid; grid-template-columns: 1fr 25cqw; column-gap: 2.4cqw; align-items: end; padding: 1.1cqw 0 1.2cqw; border-top: .35cqw solid var(--ink); }
@@ -67,7 +70,7 @@
   .mid .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.2cqw; text-wrap: pretty; }
 
   /* Apply */
-  .apply { margin-top: 2.2cqw; }
+  .apply { margin-top: 2.6cqw; }
   .apply .sec-head span:last-child { color: var(--accent); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
@@ -75,7 +78,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 2.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -83,8 +86,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.8cqw; padding-bottom: 3.2cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -92,7 +93,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Amazon · AWS Marketplace</span><span>21 / 38 · Conference paper</span></div>
 
     <h1>Personalize once, not on <em>every request.</em></h1>
-    <p class="lede"><strong>AURA: Amortized, User-Conditioned Reranking Adapters.</strong> In 27% of cases the right answer depended on the account. AURA caches each profile as a small adapter.</p>
+    <p class="lede"><strong>AURA: Amortized, User-Conditioned Reranking Adapters.</strong> Personal, with almost no delay.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Tailored assistants usually paste the customer’s profile into every request, which is slow. AURA builds each profile into the model once, as a small reusable piece. Answers stay personal, without the delay.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build assistants whose answer depends on the customer.</p>
+        <p><span class="label">Skip it if you</span>only use hosted model APIs that can’t take adapters.</p>
+      </div>
+    </section>
 
     <div class="req inj">
       <div>
@@ -154,15 +164,6 @@
         <li><b><span class="num out">03</span>Uneven baselines.</b><p>AURA is trained; the baselines are zero-shot.</p></li>
         <li><b><span class="num out">04</span>Narrow scope.</b><p>One marketplace domain, models up to 8B.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Whose context, and when?</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>How fresh must it be?</h3><p>When an account changes, how soon is the adapter rebuilt?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Does it hold at scale?</h3><p>With dozens of candidates instead of three?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Can a user see it?</h3><p>How would you explain what an adapter learned?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

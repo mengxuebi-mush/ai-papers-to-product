@@ -15,6 +15,8 @@
     count) beside a model strip where the small model gets worse (red).
     The +21.7 gain is shown once, in the model strip; the ladder carries
     absolute pass rates.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The charts below are the evidence for it.
   Left off on purpose: Table 1's GPT-5.6 Sol and GPT-5.4 rows and all
   SkillFlow deltas (the ladder shows SkillFlow once), the cost-vs-pass-rate
   and task-position charts (exact values unreadable on the photo), and the
@@ -25,6 +27,7 @@
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
   .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: lifecycle state diagram */
   .lc-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
@@ -80,7 +83,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -88,8 +91,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 1.8cqw; }
 </style>
 </head>
 <body>
@@ -97,7 +98,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UIC &amp; Microsoft</span><span>09 / 38 · Workshop: Test-Time Continual Learning</span></div>
 
     <h1>Agent knowledge must <em>earn trust.</em></h1>
-    <p class="lede"><strong>KEEL: Holding a Steady Course.</strong> Successes become skills, failures become lessons, and later evidence promotes or retires each one.</p>
+    <p class="lede"><strong>KEEL: Holding a Steady Course.</strong> Big gains on strong models, a loss on small ones.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Agents that learn from past tasks can save bad habits and keep trusting them. KEEL treats every saved tip as unproven until later tasks back it up, and retires it once evidence turns against it.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build agents that save playbooks or lessons from past runs.</p>
+        <p><span class="label">Skip it if you</span>run one-off agents that keep no memory between tasks.</p>
+      </div>
+    </section>
 
     <div class="lc-head label"><span>The life of one claim</span><span>Moved only by verifier evidence</span></div>
     <div class="lc" role="img" aria-label="Claim lifecycle: draft to provisional with independent support from another task; provisional to confirmed when later use passes checks; provisional or confirmed to contradicted on direct counter-evidence; contradicted to retired when a grounded replacement is accepted.">
@@ -149,15 +159,6 @@
         <li><b><span class="num out">03</span>Costs more.</b><p>KEEL runs sit at higher cost per task.</p></li>
         <li><b><span class="num out">04</span>Short sequences.</b><p>Only 8 tasks per workflow family shown.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Who gets to change a status?</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Can a person overrule it?</h3><p>Should an expert confirm or retire a claim?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Why does Haiku get worse?</h3><p>Bad drafts, or misreading good ones?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>What happens at scale?</h3><p>Does retrieval hold up as the bank grows?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

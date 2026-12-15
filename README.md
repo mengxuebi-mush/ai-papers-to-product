@@ -96,7 +96,7 @@ Items still being verified are listed in the site footer.
 
 ## Posters
 
-**[Paper posters](https://mengxuebi-mush.github.io/ai-papers-to-product/posters/)** ([`posters/index.html`](posters/index.html)): one poster per NeurIPS 2026 paper, covering the essence, core idea, limitations, how to apply it, and questions for the authors. Every poster is on this one page, grouped by topic, with a Covers / List switch; the list carries each paper's authors, link and one-line takeaway. Unwritten posters stay as dashed "to read" placeholders.
+**[Paper posters](https://mengxuebi-mush.github.io/ai-papers-to-product/posters/)** ([`posters/index.html`](posters/index.html)): one poster per NeurIPS 2026 paper, opening with the paper’s argument in plain words and who it’s for, then the evidence, how to apply it, and the limitations. Every poster is on this one page, grouped by topic, with a Covers / List switch; the list carries each paper's authors, link and one-line takeaway. Unwritten posters stay as dashed "to read" placeholders.
 
 The poster files live in two folders by where I found the paper: [`posters/neurips-2026/`](posters/neurips-2026/) (eight agent-trust papers picked before the conference) and [`posters/neurips-2026-hall/`](posters/neurips-2026-hall/) (38 papers from the poster sessions, read from the authors’ posters, so check the paper before citing a number). Their old `index.html` reading lists now forward to the posters page, so existing links still work. A new poster goes in a folder and gets a cover and list row on the posters page.
 

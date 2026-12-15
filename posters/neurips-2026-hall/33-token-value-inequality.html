@@ -19,11 +19,14 @@
   Left off: every number on the board (results table, training curves,
   ablations, out-of-domain plot) because none is legible; the schematic's
   per-token values (illustrative only); the full loss formulas.
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The token strip and rules below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.8cqw 0 1.6cqw; }
-  .lede { max-width: 84%; margin-bottom: 3.2cqw; }
+  .lede { max-width: 84%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: token strip */
   .strip-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 2.4cqw; }
@@ -68,7 +71,7 @@
   .how p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
 
   /* Apply + limits side by side: both short for this paper */
-  .lower { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin: 2.6cqw 0 2.4cqw; }
+  .lower { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.6cqw; }
   .lower section { display: flex; flex-direction: column; }
   .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; }
   .apply .sec-head span:last-child { color: var(--accent); }
@@ -81,8 +84,6 @@
   .lower h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .3cqw; }
   .lower p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.8cqw; padding-bottom: 3.2cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -90,7 +91,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> RIT · MIT-IBM · Meta · Rutgers</span><span>33 / 38 · Poster A722</span></div>
 
     <h1>Not every reasoning token <em>earns its keep.</em></h1>
-    <p class="lede"><strong>On the Token Value Inequality in Efficient Reasoning.</strong> A few core tokens carry the reasoning. Protect them; let RL trim the rest.</p>
+    <p class="lede"><strong>On the Token Value Inequality in Efficient Reasoning.</strong> Protect core tokens; let training trim the rest.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Reasoning models think out loud at length, and many of those words add cost but little value. This paper trains models to write shorter reasoning while protecting the few steps that carry the answer, rather than trimming evenly.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>fine-tune reasoning models or set length limits on model reasoning.</p>
+        <p><span class="label">Skip it if you</span>only call hosted models; the fix needs retraining, not prompting.</p>
+      </div>
+    </section>
 
     <div class="strip-head label"><span>One reasoning trace, token by token · schematic</span></div>
     <div class="strip" role="img" aria-label="A row of tokens: a boxed window of core tokens, redundant tokens around them, and redundant tokens past the length budget in red">
@@ -135,14 +145,6 @@
       </section>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>How short is too short?</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Why is “sure” the same as “core”?</h3><p>Can a surprising token be the key step?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Where is the compression limit?</h3><p>At what length does accuracy start to fall?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>What transfers out of domain?</h3><p>Which tasks kept the savings, and which lost them?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

@@ -21,11 +21,14 @@
   (base unclear), the raw-log end value (read off a chart, no label), and
   the 86.6% looser-replay variant. Curve shapes are schematic; only the
   labeled endpoints are the paper's numbers.
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The ladder and charts below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.6cqw 0 1.5cqw; }
-  .lede { max-width: 100%; margin-bottom: 2.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: the evidence ladder */
   .ladder-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1cqw; }
@@ -78,7 +81,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -86,8 +89,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -95,7 +96,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cisco</span><span>02 / 38 · CLEA Workshop</span></div>
 
     <h1>Old logs become <em>honest test worlds.</em></h1>
-    <p class="lede"><strong>RECAST: Dynamic Replay for Counterfactual Agentic Simulation.</strong> Turns an agent’s tool-call log into a runnable world. 95.6% of logs become usable (hand-built simulator: 11.4%).</p>
+    <p class="lede"><strong>RECAST: Dynamic Replay for Counterfactual Agentic Simulation.</strong> 95.6% of logs become usable.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Testing an IT-operations agent needs a safe world it can act in. RECAST rebuilds one from a past agent’s logs and answers only what the logs or network rules support. What it never saw, it refuses rather than invents.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>test or train agents that run network or IT operations tasks.</p>
+        <p><span class="label">Skip it if you</span>have no past tool-call logs or domain rules to rebuild from.</p>
+      </div>
+    </section>
 
     <div class="ladder-head label"><span>Every answer carries its evidence</span><span>A switch with two BGP peers</span></div>
     <div class="rung r1"><span class="tag">Recorded</span><p class="rule"><b>“Is port p1 up?”</b>In the log: replay it.</p><span class="ans">up</span></div>
@@ -147,14 +157,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>At the poster</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Who writes the rules?</h3><p>Expert hours per new domain?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Do operators see the labels?</h3><p>Or are they used only for scoring?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Would SOC logs work?</h3><p>Security investigations instead of network ops?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>
