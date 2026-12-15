@@ -11,75 +11,62 @@
     table are too small to read in the photo. So this page carries no result
     numbers at all and leans on the method idea.
   - The idea is a sort: each token in a reasoning trace is core or redundant,
-    and redundant ones are within or over a length budget. So the hero is a
-    strip of tokens in three states, with the core window boxed, and under it
-    three columns, one rule per kind of token.
+    and redundant ones are within or over a length budget. Three columns, one
+    rule per kind of token.
+  - Round 2: headline states the problem and the fix concretely. The schematic
+    token strip was cut (it only repeated the rules and the core block). "What
+    this paper is about" is the only dark block; the TokenProbe strip is a tint.
   - The two training variants (KL anchoring, reward shaping) are a thin pair;
     the signals they tracked are a list of names, no values.
   Left off: every number on the board (results table, training curves,
   ablations, out-of-domain plot) because none is legible; the schematic's
   per-token values (illustrative only); the full loss formulas.
-  "In plain words" sits above the hero: the argument without numbers, and who
-  should or shouldn't read on. The token strip and rules below are its evidence.
+  "What this paper is about" sits above the rules: the argument without numbers,
+  and who should or shouldn't read on.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.4cqw; margin: 2.8cqw 0 1.6cqw; }
-  .lede { max-width: 84%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
-
-  /* Hero: token strip */
-  .strip-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 2.4cqw; }
-  .strip-head span:last-child:not(:first-child) { color: var(--ink-3); }
-  .strip { display: flex; align-items: center; justify-content: space-between; position: relative; padding: 2cqw 0; }
-  .tok { width: 5cqw; height: 5cqw; border-radius: 50%; flex: none; }
-  .tok.core { background: var(--ink); }
-  .tok.in { background: transparent; border: .35cqw solid var(--ink-3); }
-  .tok.over { background: var(--accent); }
-  .window { position: absolute; top: .6cqw; bottom: .6cqw; border: .3cqw solid var(--ink); border-radius: 4cqw; }
-  .window span { position: absolute; top: -2.4cqw; left: 2cqw; background: var(--paper); padding: 0 .8cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-  .budget { position: absolute; top: -1.2cqw; bottom: -1.2cqw; border-left: .25cqw dashed var(--accent); }
-  .budget span { position: absolute; top: -2.2cqw; left: .8cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  /* The dark core block and the evidence divider come from poster.css. */
+  .gist { margin-bottom: 3.4cqw; }
 
   /* Rules: one per kind of token */
-  .rules { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; margin-top: 3.4cqw; }
-  .rule { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
-  .rule.over { border-color: var(--accent); }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; }
+  .rule { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; }
   .rule .key { display: flex; align-items: center; gap: 1cqw; margin-bottom: 1cqw; }
   .rule .key i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; flex: none; }
-  .rule.core .key i { background: var(--ink); }
+  .rule.core .key i { background: var(--ink-2); }
   .rule.in .key i { border: .3cqw solid var(--ink-3); }
   .rule.over .key i { background: var(--accent); }
-  .rule .key .label { line-height: 1.2; }
+  .rule .key .label { line-height: 1.2; color: var(--ink-3); }
   .rule.over .key .label { color: var(--accent); }
-  .rule h3 { font-size: 2.6cqw; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin-bottom: .8cqw; }
-  .rule.over h3 { color: var(--accent); }
+  .rule h3 { font-size: 2.2cqw; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin-bottom: .8cqw; }
   .rule p { font-size: 1.55cqw; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 
   /* Definition strip */
-  .def { display: grid; grid-template-columns: auto 1fr; column-gap: 3cqw; align-items: center; margin-top: 2.8cqw; padding: 1.8cqw 2.2cqw; background: var(--ink); color: var(--paper); }
-  .def .label { color: var(--accent-on-dark); display: block; margin-bottom: .5cqw; }
-  .def h3 { font-size: 3.2cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
-  .def p { font-size: 1.65cqw; line-height: 1.4; color: rgba(243,240,232,.82); }
-  .def p b { color: var(--paper); }
+  .def { display: grid; grid-template-columns: auto 1fr; column-gap: 3cqw; align-items: center; margin-top: 3.4cqw; padding: 1.6cqw 2.2cqw; background: #e8e4da; color: var(--ink); }
+  .def .label { color: var(--ink-3); display: block; margin-bottom: .5cqw; }
+  .def h3 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+  .def p { font-size: 1.65cqw; line-height: 1.4; color: var(--ink-2); }
+  .def p b { color: var(--ink); }
 
   /* Two variants + tracked signals */
-  .how { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 3cqw; margin-top: 2.6cqw; }
+  .how { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 3cqw; margin-top: 3.4cqw; }
   .how > div { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
   .how .label { display: block; color: var(--ink-3); margin-bottom: .6cqw; }
   .how h4 { font-size: 1.95cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.12; margin-bottom: .4cqw; }
   .how p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
 
   /* Apply + limits side by side: both short for this paper */
-  .lower { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.6cqw; }
+  .lower { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 3.4cqw; }
   .lower section { display: flex; flex-direction: column; }
-  .sec-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .sec-head { display: flex; justify-content: space-between; color: var(--ink-3); border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; }
   .limits .sec-head { border-color: var(--rule); border-top-width: .2cqw; color: var(--ink-3); }
   .lower ol { list-style: none; }
   .lower li { display: grid; grid-template-columns: 4.4cqw 1fr; align-items: baseline; padding: .8cqw 0; }
   .lower li + li { border-top: .12cqw solid var(--rule); }
-  .apply li .num { font-size: 2.8cqw; }
+  .apply li .num { font-size: 2.2cqw; color: var(--ink-3); }
   .limits li .num { font-size: 2.6cqw; -webkit-text-stroke-width: .16cqw; }
   .lower h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .3cqw; }
   .lower p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
@@ -90,24 +77,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> RIT · MIT-IBM · Meta · Rutgers</span><span>33 / 38 · Poster A722</span></div>
 
-    <h1>Not every reasoning token <em>earns its keep.</em></h1>
-    <p class="lede"><strong>On the Token Value Inequality in Efficient Reasoning.</strong> Protect core tokens; let training trim the rest.</p>
+    <h1>Making reasoning models brief can cut key steps. <em>Protect them; trim the excess.</em></h1>
+    <p class="lede"><strong>On the Token Value Inequality in Efficient Reasoning.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Reasoning models think out loud at length, and many of those words add cost but little value. This paper trains models to write shorter reasoning while protecting the few steps that carry the answer, rather than trimming evenly.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Many words in a model’s reasoning add cost but little value. The method finds the few that carry the answer, keeps them fixed, and cuts only what runs past a length limit.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>fine-tune reasoning models or set length limits on model reasoning.</p>
         <p><span class="label">Skip it if you</span>only call hosted models; the fix needs retraining, not prompting.</p>
       </div>
     </section>
 
-    <div class="strip-head label"><span>One reasoning trace, token by token · schematic</span></div>
-    <div class="strip" role="img" aria-label="A row of tokens: a boxed window of core tokens, redundant tokens around them, and redundant tokens past the length budget in red">
-      <i class="tok in"></i><i class="tok in"></i><i class="tok core"></i><i class="tok core"></i><i class="tok in"></i><i class="tok core"></i><i class="tok core"></i><i class="tok in"></i><i class="tok in"></i><i class="tok over"></i><i class="tok over"></i><i class="tok over"></i>
-      <div class="window" style="left:15.6%;width:53.4%"><span>Core window</span></div>
-      <div class="budget" style="left:75.2%"><span>Length budget</span></div>
-    </div>
+    <p class="ev label">The evidence</p>
 
     <div class="rules">
       <div class="rule core"><div class="key"><i></i><span class="label">Core token</span></div><h3>Protect it.</h3><p>Kept anchored to the base model, so training can’t erode it.</p></div>

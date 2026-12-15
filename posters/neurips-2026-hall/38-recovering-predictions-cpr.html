@@ -15,7 +15,11 @@
     truth. Drawn as one simple wedge diagram beside three steps.
   - The rest of the evidence is a small before/after table on the other
     three tasks for the same method, with the one place regret rose in red.
-  - "In plain words" sits above the hero: the argument without numbers, and who
+  - Round 2: headline states the problem and the fix concretely. "What this paper
+    is about" is the only dark block and now explains the cone idea in words, so
+    the cone diagram was cut; the table runs full width, and the evidence is
+    toned down (grey bars, smaller numbers, grey labels, red only where regret rose).
+  - "What this paper is about" sits above the hero: the argument without numbers, and who
     should or shouldn't read on. The bars and table below are its evidence.
   Left off on purpose: the other four DFL methods (PFYL, DBB, LAVA, PEAR;
   the poster says MSE drops for all five, which is stated once in words),
@@ -25,47 +29,33 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2.4cqw 0 1.4cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: what moves vs what stays */
-  .hero-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; }
-  .hero-head span:last-child { color: var(--ink-3); }
+  .hero-head { display: flex; justify-content: space-between; border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.3cqw; color: var(--ink-3); }
   .pairs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; }
   .pair h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin-bottom: .3cqw; }
   .pair .sub { font-size: 1.45cqw; color: var(--ink-2); margin-bottom: 1.2cqw; }
   .bar-row { display: grid; grid-template-columns: 7cqw 1fr; column-gap: 1cqw; align-items: center; margin-bottom: .7cqw; }
   .bar-row .who { font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-  .bar-row .b { display: grid; grid-template-columns: minmax(0,1fr) 12.5cqw; column-gap: 1cqw; align-items: center; }
-  .bar-row .b i { display: block; height: 4.4cqw; }
-  .bar-row .b .num { font-size: 3.1cqw; white-space: nowrap; text-align: right; }
+  .bar-row .b { display: grid; grid-template-columns: minmax(0,1fr) 9.5cqw; column-gap: 1cqw; align-items: center; }
+  .bar-row .b i { display: block; height: 3.2cqw; }
+  .bar-row .b .num { font-size: 2.3cqw; white-space: nowrap; text-align: right; }
   .before .b i { background: #bdb8ad; }
   .before .b .num { color: var(--ink-3); }
-  .after .b i { background: var(--ink); }
-  .moves .after .b i { background: var(--accent); }
-  .moves .after .b .num { color: var(--accent); }
+  .after .b i { background: var(--ink-2); }
   .pair .verdict { font-size: 1.6cqw; font-weight: 800; margin-top: .6cqw; letter-spacing: -.005em; }
-  .moves .verdict { color: var(--accent); }
   .hero-cap { font-size: 1.45cqw; color: var(--ink-3); margin-top: 1.2cqw; }
 
-  /* Middle: idea | other tasks */
-  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
-  .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--ink-3); }
-  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; text-wrap: balance; }
-  .cone { display: grid; grid-template-columns: 14cqw 1fr; column-gap: 1.8cqw; align-items: center; }
-  .cone svg { width: 100%; height: auto; display: block; }
-  .cone ol { list-style: none; display: grid; gap: .9cqw; }
-  .cone li { font-size: 1.5cqw; line-height: 1.3; color: var(--ink-2); }
-  .cone li b { display: block; font-size: 1.85cqw; color: var(--ink); font-weight: 800; letter-spacing: -.01em; }
-  .key { display: flex; gap: 1.6cqw; margin-top: 1cqw; font-size: 1.4cqw; color: var(--ink-2); }
-  .key i { display: inline-block; width: 1.2cqw; height: 1.2cqw; border-radius: 50%; margin-right: .5cqw; vertical-align: -.1cqw; }
-
+  /* Other tasks */
+  .mid { margin-top: 2.2cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
+  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
   .tbl { display: grid; grid-template-columns: 1.3fr 1.4fr 1.4fr; }
-  .tbl > span { padding: .8cqw .4cqw; border-bottom: .12cqw solid var(--rule); font-size: 1.65cqw; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .tbl .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: .35cqw solid var(--ink); }
+  .tbl > span { padding: .6cqw .4cqw; border-bottom: .12cqw solid var(--rule); font-size: 1.65cqw; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tbl .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: .2cqw solid var(--ink); }
   .tbl .from { color: var(--ink-3); font-weight: 400; }
   .tbl .up { color: var(--accent); font-weight: 800; }
   .tbl-cap { font-size: 1.45cqw; color: var(--ink-2); margin-top: 1cqw; line-height: 1.35; }
@@ -73,9 +63,8 @@
 
   /* Apply */
   .apply { margin-top: 2.4cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -94,19 +83,21 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UNIST · LinqAlpha</span><span>38 / 38 · Workshop on ML×OR</span></div>
 
-    <h1>Fix the forecast, <em>keep the decision.</em></h1>
-    <p class="lede"><strong>Recovering Predictions without Regretting Decisions.</strong> Better forecasts at no cost to decisions.</p>
+    <h1>Models tuned for decisions give bad forecasts. <em>Fix them, keep the decisions.</em></h1>
+    <p class="lede"><strong>Recovering Predictions without Regretting Decisions.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Models tuned to pick good actions, like routes or schedules, often give forecasts far from reality, so nobody trusts the numbers. A cheap extra step pulls the forecasts back toward the data without changing the actions.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Many different forecasts lead to the same routing or scheduling decision. So one cheap step swaps in the forecast closest to the data, and the decision stays put.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build forecasting models that drive choices like pricing, routing or scheduling.</p>
         <p><span class="label">Skip it if you</span>only use off-the-shelf models; this is optimization research on synthetic data.</p>
       </div>
     </section>
 
-    <div class="hero-head label"><span>SPO+ on Energy-1 · before → after the fix</span><span>Lower is better</span></div>
+    <p class="ev label">The evidence</p>
+
+    <div class="hero-head label"><span>SPO+ on Energy-1 · mean of 5 seeds · before → after</span><span>Lower is better · to scale</span></div>
     <div class="pairs">
       <div class="pair moves">
         <h2>Prediction error</h2>
@@ -123,32 +114,10 @@
         <p class="verdict">Unchanged.</p>
       </div>
     </div>
-    <p class="hero-cap">Bars to scale. Mean of 5 seeds on a synthetic task.</p>
 
     <div class="mid">
       <section>
-        <div class="sec-head label"><span>The idea</span><span>Optimality cone</span></div>
-        <h2>Many forecasts, one decision.</h2>
-        <div class="cone">
-          <div class="fig"><svg viewBox="0 0 100 100" role="img" aria-label="A wedge of forecasts that all lead to the same decision. The forecast moves inside the wedge toward the truth.">
-            <polygon points="8,92 96,20 96,96" fill="#e8e4da" stroke="#111" stroke-width="1.2"/>
-            <circle cx="88" cy="84" r="5" fill="#bdb8ad" stroke="#111" stroke-width="1"/>
-            <circle cx="62" cy="52" r="5" fill="#111"/>
-            <circle cx="56" cy="34" r="5" fill="#e0301e"/>
-            <line x1="84" y1="80" x2="66" y2="57" stroke="#111" stroke-width="1.6" stroke-dasharray="3 2"/>
-          </svg></div>
-          <ol>
-            <li><b>Keep the decision.</b>Find forecasts with the same choice.</li>
-            <li><b>Move toward truth.</b>Pick the one closest to the data.</li>
-            <li><b>One convex fix.</b>Refit the last layer only.</li>
-          </ol>
-        </div>
-        <div class="key"><span><i style="background:#bdb8ad;border:.12cqw solid #111"></i>trained forecast</span><span><i style="background:#111"></i>corrected</span><span><i style="background:#e0301e"></i>truth</span></div>
-      </section>
-
-      <section>
         <div class="sec-head label"><span>Other tasks</span><span>Same method, SPO+</span></div>
-        <h2>Error falls on every task.</h2>
         <div class="tbl">
           <span class="h">Task</span><span class="h">MSE</span><span class="h">Regret %</span>
           <span>Shortest path</span><span><span class="from">8.58 →</span> 4.36</span><span><span class="from">4.40 →</span> <span class="up">4.77</span></span>

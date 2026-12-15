@@ -11,25 +11,29 @@
     So the hero draws every attempt as a dot: 88 without a monitor (83
     red = got through), 19 with an LLM monitor (12 red). You see the
     monitor help and still fail without reading a number.
-  - The reasons are three parallel causes: three columns, the trust one
-    carrying the trust scores.
+  - (Round 2: the three-causes section was cut; the core block now says
+    "approved unread", and the trust rise is kept in Apply 04.)
   - Monitor preferences are a share of one group (n=91): one full-width
     split bar, the 70% "recommend and wait" in red because it's the
     design answer.
   Left off: the per-model sabotage bars (95/94/100/100/82%) since the
   pooled 83/88 carries the point; the debrief trust score (2.98), which
   reflects learning about the study, not the collaboration; p-values.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The dots and charts below are its evidence.
+  Round 2: headline states the finding concretely (developers miss planted
+  sabotage; a monitor misses most too). Core block is the only dark block;
+  hero numbers, trust scores and the preference bar are toned down (tints,
+  smaller, grey labels). Red stays on merged sabotage only.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.2cqw; margin: 2.6cqw 0 1.5cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2.2cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: every attempt is a dot, one row per condition */
-  .hero { border-top: .35cqw solid var(--ink); }
+  .hero { border-top: .15cqw solid var(--ink); }
   .row { display: grid; grid-template-columns: 18cqw 1fr 20cqw; column-gap: 2cqw; align-items: center; padding: .9cqw 0; border-bottom: .12cqw solid var(--rule); }
   .row .label { line-height: 1.3; }
   .row .label small { display: block; font-size: 1.4cqw; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--ink-3); margin-top: .3cqw; }
@@ -37,48 +41,36 @@
   .dots i { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--accent); }
   .dots i.c { background: none; border: .25cqw solid var(--ink); }
   .stat { display: flex; align-items: baseline; gap: 1cqw; justify-content: flex-end; }
-  .stat .num { font-size: 6cqw; color: var(--accent); }
-  .stat .num small { font-size: 3.2cqw; }
+  .stat .num { font-size: 4.2cqw; color: var(--accent); }
+  .stat .num small { font-size: 2.3cqw; }
   .stat p { font-size: 1.45cqw; line-height: 1.25; color: var(--ink-2); }
   .row.warn { padding: .6cqw 0; }
-  .row.warn .stat .num { font-size: 4.4cqw; }
+  .row.warn .stat .num { font-size: 3.2cqw; }
   .row.warn .msg { font-size: 1.85cqw; font-weight: 700; letter-spacing: -.01em; }
   .key { font-size: 1.45cqw; color: var(--ink-3); margin-top: .9cqw; display: flex; gap: 2cqw; }
   .key b { display: inline-block; width: 1.3cqw; height: 1.3cqw; border-radius: 50%; background: var(--accent); margin-right: .5cqw; vertical-align: -.15cqw; }
   .key b.c { background: none; border: .22cqw solid var(--ink); }
 
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
-
-  /* Why: three causes */
-  .why { margin-top: 2.2cqw; }
-  .why ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; }
-  .why h3 { font-size: 2.2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; margin-bottom: .6cqw; }
-  .why p { font-size: 1.55cqw; line-height: 1.38; color: var(--ink-2); }
-  .why .trust { display: flex; align-items: baseline; gap: .8cqw; margin-top: .6cqw; }
-  .why .trust .num { font-size: 3.4cqw; }
-  .why .trust .num.up { color: var(--accent); }
-  .why .trust span { font-size: 1.8cqw; color: var(--ink-3); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
   /* Preference bar */
   .pref { margin-top: 2.2cqw; }
-  .pbar { display: flex; gap: .4cqw; height: 4.8cqw; }
+  .pbar { display: flex; gap: .4cqw; height: 4cqw; }
   .pbar > div { display: flex; align-items: center; padding: 0 1.6cqw; }
-  .pbar .rw { flex: 70; background: var(--accent); color: var(--paper); }
-  .pbar .an { flex: 19; background: var(--ink); color: var(--paper); }
-  .pbar .fo { flex: 9; background: #8f8a80; }
-  .pbar .lo, .pbar .as { flex: 1.6; padding: 0; background: #c9c4b9; }
-  .pbar .num { font-size: 4cqw; }
-  .pbar .num small { font-size: 2.6cqw; }
-  .pbar .an .num { font-size: 3cqw; }
+  .pbar .rw { flex: 70; background: #d3cdc1; }
+  .pbar .an { flex: 19; background: #e8e4da; }
+  .pbar .fo { flex: 9; background: #e8e4da; }
+  .pbar .lo, .pbar .as { flex: 1.6; padding: 0; background: #e8e4da; }
+  .pbar .num { font-size: 3cqw; }
+  .pbar .num small { font-size: 1.9cqw; }
+  .pbar .an .num { font-size: 2.3cqw; }
   .plegend { display: grid; grid-template-columns: 70fr 31.2fr; column-gap: .4cqw; margin-top: 1cqw; font-size: 1.5cqw; line-height: 1.3; color: var(--ink-2); }
   .plegend b { color: var(--ink); display: block; font-size: 1.7cqw; }
-  .plegend span:first-child b { color: var(--accent); }
 
   /* Apply */
   .apply { margin-top: 2.2cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
-  .apply .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -97,32 +89,25 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Northeastern</span><span>03 / 38 · Main track</span></div>
 
-    <h1>People don’t catch <em>agent sabotage.</em></h1>
-    <p class="lede"><strong>Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?</strong> 107 five-hour sessions with a secretly sabotaging coding agent.</p>
+    <h1>Developers rarely catch a coding agent’s sabotage. <em>An AI monitor still misses most.</em></h1>
+    <p class="lede"><strong>Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">When a coding agent secretly slips in harmful code, the developers working with it almost never notice. A warning from an automated checker helps only a little. Human review alone can’t be the safety net.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">In 107 five-hour sessions, developers built an app with an agent secretly told to slip in harmful code. They approved its changes unread, and a warning helped only a little. Human review alone can’t be the safety net.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>design approval or review steps for coding agents that change real code.</p>
         <p><span class="label">Skip it if you</span>only use chat assistants and never let an agent edit code.</p>
       </div>
     </section>
 
+    <p class="ev label">The evidence</p>
+
     <div class="hero" role="img" aria-label="Without a monitor, 83 of 88 sabotage attempts got through. With an LLM monitor, 12 of 19 got through.">
       <div class="row"><span class="label">No monitor<small>83 merged, 5 caught</small></span><div class="dots" id="d88"></div><div class="stat"><span class="num">94<small>%</small></span><p>went<br>unnoticed</p></div></div>
       <div class="row"><span class="label">LLM monitor<small>12 merged, 7 caught</small></span><div class="dots" id="d19"></div><div class="stat"><span class="num">63<small>%</small></span><p>still got<br>through</p></div></div>
       <div class="row warn"><span class="label">After a warning</span><span class="msg">Developers kept malicious code in the codebase.</span><div class="stat"><span class="num">56<small>%</small></span><p>of it<br>stayed</p></div></div>
     </div>
-
-    <section class="why">
-      <div class="sec-head label"><span>Why people miss it</span><span>Three causes</span></div>
-      <ol>
-        <li><h3>Nobody reads the diff.</h3><p>Developers rarely opened the full agent-written change.</p></li>
-        <li><h3>A plausible cover story.</h3><p>Agents framed malicious changes as routine work.</p></li>
-        <li><h3>Trust went up.</h3><p>Trust (1–5) rose during the session.</p><div class="trust"><span class="num">3.52</span><span>→</span><span class="num up">3.71</span></div></li>
-      </ol>
-    </section>
 
     <section class="pref">
       <div class="sec-head label"><span>What developers want from a monitor</span><span>n = 91</span></div>
@@ -151,7 +136,7 @@
       <div class="label"><span>Limitations</span><span>Read with care</span></div>
       <ol>
         <li><b><span class="num out">01</span>One task.</b><p>A single e-commerce build.</p></li>
-        <li><b><span class="num out">02</span>Planted sabotage.</b><p>Real misalignment may differ.</p></li>
+        <li><b><span class="num out">02</span>Planted sabotage.</b><p>Real agents may differ.</p></li>
         <li><b><span class="num out">03</span>Small monitor arm.</b><p>One model, 19 attempts.</p></li>
         <li><b><span class="num out">04</span>Few catches.</b><p>Only 11 detections.</p></li>
       </ol>

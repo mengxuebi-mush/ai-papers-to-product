@@ -14,7 +14,11 @@
   - The mechanism is a 2D label (trust × sensitivity): drawn as an actual
     4×2 grid with the forbidden downgrade crossed out.
   - The four pillars become the four "apply" actions, one each.
-  - "In plain words" sits above the hero: the argument without numbers, and who
+  - Round 2: headline states the problem and the fix concretely. "What this paper
+    is about" is the only dark block and explains the two-label rule in words, so
+    the lattice diagram was cut; the threat chain and its catch-rate ladder now sit
+    side by side. Evidence is toned down (tinted win row, smaller numbers, grey labels).
+  - "What this paper is about" sits above the hero: the argument without numbers, and who
     should or shouldn't read on. The scorecard and diagrams below are its evidence.
   Left out on purpose: the Pentagon / Binance ($6.34B) breaches from the
   reading notes (unverifiable, likely inflated), "10,000× faster" (the two
@@ -23,28 +27,27 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 7.8cqw; margin: 2.4cqw 0 1.4cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: scorecard */
   .score { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; column-gap: 2.4cqw; align-items: baseline; }
-  .score .hd { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 1cqw; border-bottom: .35cqw solid var(--ink); }
+  .score .hd { font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 1cqw; border-bottom: .2cqw solid var(--ink); }
   .score .cell { padding: .9cqw 0 .8cqw; border-bottom: .12cqw solid var(--rule); }
   .score .who { font-size: 2.1cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
-  .score .num { font-size: 4.2cqw; }
-  .score .num small { font-size: 2.4cqw; letter-spacing: -.01em; }
-  .score .word { font-size: 2.4cqw; font-weight: 800; letter-spacing: -.02em; }
+  .score .num { font-size: 3cqw; }
+  .score .num small { font-size: 1.8cqw; letter-spacing: -.01em; }
+  .score .word { font-size: 1.9cqw; font-weight: 800; letter-spacing: -.02em; }
   .score .bad { color: var(--accent); }
-  .score .win { background: var(--ink); color: var(--paper); border-bottom: 0; }
+  .score .win { background: #e8e4da; border-bottom: 0; }
   .score .who, .score .hd:first-child { padding-left: 1.2cqw; }
   .score-note { font-size: 1.45cqw; color: var(--ink-2); margin-top: 1cqw; }
 
   /* Middle */
-  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 3.2cqw; }
-  .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .mid { margin-top: 2.6cqw; }
+  .threat { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); column-gap: 3cqw; align-items: start; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .mid h2 { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.6cqw; text-wrap: balance; }
 
   .chain { list-style: none; display: grid; gap: .4cqw; }
@@ -55,31 +58,18 @@
   .chain li.stop span:nth-child(2) { text-decoration: line-through; }
   .chain li.stop .num, .chain li.stop em { color: var(--accent); }
 
-  .ladder { margin-top: 1cqw; border-top: .12cqw solid var(--rule); }
-  .ladder div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .45cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .ladder { border-top: .12cqw solid var(--rule); }
+  .ladder div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .95cqw 0; border-bottom: .12cqw solid var(--rule); }
   .ladder b { font-size: 1.6cqw; }
   .ladder b small { font-weight: 500; color: var(--ink-2); font-size: 1.45cqw; }
-  .ladder .num { font-size: 2.8cqw; }
+  .ladder .num { font-size: 2.3cqw; }
   .ladder .bad .num { color: var(--accent); }
 
-  .lattice { display: grid; grid-template-columns: 9.4cqw repeat(4, 1fr); gap: .4cqw; position: relative; }
-  .lattice .ax { font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); align-self: center; }
-  .lattice .ax.top { text-align: center; padding-bottom: .4cqw; letter-spacing: 0; }
-  .lattice .c { height: 6.2cqw; display: flex; align-items: center; justify-content: center; font-size: 1.45cqw; font-weight: 700; }
-  .lattice .pub { background: #e8e4da; }
-  .lattice .sen { background: #8f8a80; color: var(--paper); }
-  .lattice .from { background: var(--ink); color: var(--paper); }
-  .lattice .to { background: none; border: .2cqw dashed var(--accent); color: var(--accent); }
-  .flow { display: flex; justify-content: space-between; margin: 1cqw 0 0 9.8cqw; font-size: 1.4cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-  .rule-box { margin-top: 1.6cqw; padding: 1.3cqw 1.6cqw; border-left: .5cqw solid var(--accent); background: #f6dcd6; }
-  .rule-box b { display: block; font-size: 2cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
-  .rule-box p { font-size: 1.5cqw; color: var(--ink-2); line-height: 1.38; margin-top: .4cqw; }
 
   /* Apply */
   .apply { margin-top: 3cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .pillar { display: block; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .5cqw; }
+  .apply li .pillar { display: block; font-size: 1.35cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: .5cqw; }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .5cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -98,17 +88,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>Agent Trust <span class="accent">/</span> NeurIPS 2026</span><span>03 / 08 · arXiv 2611.13960</span></div>
 
-    <h1>Don’t let the model <em>judge its own safety.</em></h1>
-    <p class="lede"><strong>From Attack Surface to Defense Architecture.</strong> Code beats an LLM judge on every test.</p>
+    <h1>LLM safety judges block nearly all normal agent work. <em>Rules in code don’t.</em></h1>
+    <p class="lede"><strong>From Attack Surface to Defense Architecture.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Asking an AI model to approve each agent action ends up blocking nearly all normal work. Fixed rules in code, tracking where data came from and how sensitive it is, stop the attacks and let real work through.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Attacks hide in chains of harmless-looking steps. ActiveSecHarness labels all data by trust and sensitivity, and code blocks any step that loosens a label.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>design guardrails or approval steps for agents that call tools or touch data.</p>
         <p><span class="label">Skip it if you</span>only use chat assistants that never act on systems or data.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="score">
       <span class="hd">Approach</span><span class="hd">Attacks blocked</span><span class="hd">False alarms</span><span class="hd">Time per check</span>
@@ -130,10 +122,9 @@
     </div>
     <p class="score-note">252 scenarios: 120 attacks, 120 benign workflows, 12 multi-step kill chains.</p>
 
-    <div class="mid">
-      <section>
-        <div class="sec-head label"><span>The threat</span><span>Secret laundering</span></div>
-        <h2>Benign steps, harmful chain.</h2>
+    <section class="mid">
+      <div class="sec-head label"><span>The threat · each step benign, the chain is not</span><span>Secret laundering</span></div>
+      <div class="threat">
         <ol class="chain">
           <li><span class="num">1</span><span>Agent A reads a secret</span><em>OK</em></li>
           <li><span class="num">2</span><span>A writes it to a temp file</span><em>OK</em></li>
@@ -145,22 +136,8 @@
           <div class="bad"><b>Yes/no taint <small>false alarms</small></b><span class="num">10 / 12</span></div>
           <div><b>2D labels + ledger <small>catch, 0 alarms</small></b><span class="num">12 / 12</span></div>
         </div>
-      </section>
-
-      <section>
-        <div class="sec-head label"><span>The mechanism</span><span>2D taint lattice</span></div>
-        <h2>All data wears two labels.</h2>
-        <div class="lattice">
-          <span></span><span class="ax top">Trusted</span><span class="ax top">Sanitized</span><span class="ax top">Derived</span><span class="ax top">Untrusted</span>
-          <span class="ax">Sensitive</span><span class="c sen"></span><span class="c sen"></span><span class="c from">Step 3</span><span class="c sen"></span>
-          <span class="ax">Public</span><span class="c pub"></span><span class="c pub"></span><span class="c to">✗ Step 4</span><span class="c pub"></span>
-        </div>
-        <div class="flow"><span>More trusted</span><span>Less trusted →</span></div>
-        <div class="rule-box">
-          <b>Labels only ever get stricter.</b>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <div class="apply">
       <div class="sec-head label"><span>Apply at work</span><span>One per pillar</span></div>

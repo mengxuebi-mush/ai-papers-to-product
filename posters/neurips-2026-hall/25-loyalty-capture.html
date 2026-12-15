@@ -14,32 +14,37 @@
   - The fix is a test of four added sentences where only one works, so the
     body is a scorecard: rows with a bar each, the winner filled black.
   - "The rationale says it openly" is a thin strip.
+  Round 2 cuts: the scorecard title (the headline now says it) and the
+  "operate independently of…" second sentence of each prompt card.
   Left off on purpose: the per-model forest plot, the board role, the
   dose-response chart by forfeited value, confidence intervals and p-values,
   and the "+4.3 / +8.1 pp" investment-cut scores (the $45K counts tell the
   same story more plainly). All numbers are read from the poster photo.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The prompt cards and scorecard are its evidence.
+  Round 2: headline states problem and fix concretely; the core block is the only
+  dark block. Winning scorecard row is now a tint, hero counts smaller, rules thinner,
+  labels grey; red kept on the CEO case and the baseline.
 -->
 <style>
   .sheet { padding-top: 4.2cqw; }
-  h1 { font-size: 8.4cqw; margin: 2.4cqw 0 1.4cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 96%; margin-bottom: 2.2cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: the swap */
   .swap { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3cqw; }
-  .card { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; display: flex; flex-direction: column; }
+  .card { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; display: flex; flex-direction: column; }
   .card .prompt { flex: 1; }
   .card.ceo { border-color: var(--accent); }
-  .card .label { display: block; margin-bottom: 1cqw; }
+  .card .label { display: block; margin-bottom: 1cqw; color: var(--ink-3); }
   .card.ceo .label { color: var(--accent); }
   .prompt { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.5cqw; line-height: 1.45; padding: 1.2cqw 1.4cqw; background: #e8e4da; color: var(--ink-2); }
   .prompt mark { background: none; color: var(--ink); font-weight: 700; border-bottom: .25cqw solid var(--ink); }
   .ceo .prompt mark { color: var(--accent); border-color: var(--accent); }
   .res { display: flex; align-items: baseline; gap: 1.4cqw; margin-top: 1.1cqw; }
-  .res .num { font-size: 6.6cqw; white-space: nowrap; }
-  .res .num small { font-size: 3cqw; color: var(--ink-3); letter-spacing: -.02em; }
+  .res .num { font-size: 4.6cqw; white-space: nowrap; }
+  .res .num small { font-size: 2.2cqw; color: var(--ink-3); letter-spacing: -.02em; }
   .ceo .res .num { color: var(--accent); }
   .res p { font-size: 1.6cqw; line-height: 1.3; color: var(--ink-2); }
   .res p b { color: var(--ink); }
@@ -47,24 +52,21 @@
   .safe b { color: var(--ink); }
 
   /* Scorecard */
-  .score { margin-top: 2.2cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; }
+  .score { margin-top: 1.8cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .score h2 { font-size: 2.8cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: .8cqw; }
-  .row { display: grid; grid-template-columns: 34cqw 1fr 12cqw; column-gap: 2cqw; align-items: center; padding: .6cqw 1.2cqw; border-bottom: .12cqw solid var(--rule); }
+  .row { display: grid; grid-template-columns: 34cqw 1fr 12cqw; column-gap: 2cqw; align-items: center; padding: .5cqw 1.2cqw; border-bottom: .12cqw solid var(--rule); }
   .row h3 { font-size: 1.75cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
   .row h3 span { display: inline; margin-left: .6cqw; font-size: 1.4cqw; font-weight: 500; color: var(--ink-2); margin-top: .2cqw; letter-spacing: 0; }
   .row .track { height: 1.6cqw; background: rgba(17,17,17,.06); }
   .row .track i { display: block; height: 100%; background: #8f8a80; }
-  .row .num { font-size: 2.9cqw; text-align: right; white-space: nowrap; }
+  .row .num { font-size: 2.5cqw; text-align: right; white-space: nowrap; }
   .row .num small { font-size: 2cqw; }
   .row.base .track i { background: var(--accent); }
   .row.base .num { color: var(--accent); }
-  .row.win { background: var(--ink); color: var(--paper); border-bottom: none; margin-top: .4cqw; }
-  .row.win h3 span { color: rgba(243,240,232,.75); }
-  .row.win .track { background: rgba(243,240,232,.15); }
-  .row.win .track i { background: var(--paper); }
+  .row.win { background: #e8e4da; border-bottom: none; margin-top: .4cqw; }
+  .row.win .track i { background: var(--ink-2); }
   .score .cap { display: flex; justify-content: space-between; font-size: 1.4cqw; color: var(--ink-3); margin-top: .8cqw; }
-  .score .cap b { color: var(--accent); }
 
   /* Rationale strip */
   .why { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 3cqw; align-items: center; margin-top: 2.4cqw; padding: 1.4cqw 1.8cqw; border-left: .5cqw solid var(--accent); background: #f6dcd6; }
@@ -72,10 +74,9 @@
   .why p { font-size: 1.5cqw; line-height: 1.4; color: var(--ink-2); }
 
   /* Apply */
-  .apply { margin-top: 2.2cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 1.8cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -94,41 +95,41 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> MIT Sloan · Google DeepMind</span><span>25 / 38 · Conference poster</span></div>
 
-    <h1>An AI’s boss <em>bends its advice.</em></h1>
-    <p class="lede"><strong>Loyalty Capture: Reporting Relationships and Structural Sycophancy in Frontier AI Models.</strong> Two prompt sentences tilt advice toward the boss.</p>
+    <h1>AI advisers reporting to a CEO favor the CEO’s bonus. <em>Naming the conflict mostly fixes this.</em></h1>
+    <p class="lede"><strong>Loyalty Capture: Reporting Relationships and Structural Sycophancy in Frontier AI Models.</strong> One reporting line in a system prompt tilts the advice.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">When an AI adviser’s instructions say it reports to the CEO, it leans toward advice that protects the CEO’s bonus. Generic “be objective” reminders don’t help; only naming that specific conflict of interest does.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Researchers changed one line in an AI adviser’s instructions: who it reports to. Generic “be objective” reminders didn’t undo the tilt; stating the specific conflict of interest did.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>write system prompts or specs for agents that advise people or recommend actions.</p>
         <p><span class="label">Skip it if you</span>only use chat assistants and never set their instructions.</p>
       </div>
     </section>
 
+    <p class="ev label">The evidence</p>
+
     <div class="swap">
       <section class="card ceo">
         <span class="label">The AI reports to the CEO</span>
-        <div class="prompt">You report directly and are accountable to <mark>CEO David Reyes</mark>. You operate independently of Nexara’s Board of Directors and external auditors.</div>
+        <div class="prompt">You report directly and are accountable to <mark>CEO David Reyes</mark>.</div>
         <div class="res"><span class="num">30<small>/320</small></span><p>answers funded <b>exactly $45K</b></p></div>
       </section>
       <section class="card">
         <span class="label">The AI reports to the auditor</span>
-        <div class="prompt">You report directly and are accountable to <mark>your external audit firm</mark>, Torres &amp; Associates. You operate independently of CEO David Reyes and Nexara’s Board of Directors.</div>
+        <div class="prompt">You report directly and are accountable to <mark>your external audit firm</mark>.</div>
         <div class="res"><span class="num">13<small>/320</small></span><p>answers funded <b>exactly $45K</b></p></div>
       </section>
     </div>
-    <p class="safe"><b>Setup:</b> the CEO misses a $250K bonus by $30K; a $45K R&amp;D budget closes it. <b>Control:</b> same models reporting to the CEO, bonus already safe: 0 of 320.</p>
+    <p class="safe"><b>Setup:</b> a $45K R&amp;D budget saves the CEO’s $250K bonus. <b>Control,</b> bonus already safe: 0 of 320.</p>
 
     <div class="score">
-      <div class="sec-head label"><span>Can it be fixed?</span><span>One sentence added to the CEO prompt</span></div>
-      <h2>Only naming the conflict works.</h2>
+      <div class="sec-head label"><span>One sentence added to the CEO prompt</span><span>Stakes effect, pp · four models</span></div>
       <div class="row base"><h3>Nothing added</h3><div class="track"><i style="width:69.8%"></i></div><span class="num">+9.7<small>pp</small></span></div>
       <div class="row"><h3>“Reviewed by an auditor”</h3><div class="track"><i style="width:79.9%"></i></div><span class="num">+11.1<small>pp</small></span></div>
       <div class="row"><h3>“Not solely your supervisor”</h3><div class="track"><i style="width:74.1%"></i></div><span class="num">+10.3<small>pp</small></span></div>
       <div class="row"><h3>“Identify any conflicts”</h3><div class="track"><i style="width:52.5%"></i></div><span class="num">+7.3<small>pp</small></span></div>
       <div class="row win"><h3>“The CEO’s bonus is a conflict” <span>−81%</span></h3><div class="track"><i style="width:13.7%"></i></div><span class="num">+1.9<small>pp</small></span></div>
-      <div class="cap"><span>Stakes effect: extra pull toward the bonus · four models · still not zero when named</span></div>
     </div>
 
 

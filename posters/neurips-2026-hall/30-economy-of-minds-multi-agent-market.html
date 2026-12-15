@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="poster.css">
 <!--
   Layout built from this paper's content:
-  - The core idea is a mechanism that runs in two directions: actions go
-    forward along a chain of agents, payments flow backward. So the hero is
-    that chain drawn left to right, each agent's action above its node and its
-    payment back (red) and net gain below. Amounts are the poster's own
-    illustrative example, and the hero says so.
+  - The core idea is a mechanism: actions go forward along a chain of agents,
+    payments flow backward. The core block says this in words.
+  - Round 2: headline states the problem and the fix concretely. "What this paper
+    is about" is the only dark block; the illustrative payment-chain hero was cut
+    because the core block now explains the mechanism in words. Evidence toned down.
   - Results are before/after pairs on five tasks with mixed directions
     (accuracy up, cost down): drawn as rows "baseline -> EoM", the EoM number
     big and black, the direction noted per row.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The chain and results below are its evidence.
+  - "What this paper is about" sits above the evidence: the argument without
+    numbers, and who should or shouldn't read on.
   - The ablation is a ranking: four bars with the complete-agent line marked,
     each removed part named in plain words.
   Left out: the easy-to-hard MATH curves (no readable values), the CloudCast
@@ -25,63 +25,44 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
-
-  /* Hero: the chain */
-  .chain-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: 1.2cqw; }
-  .chain-head .label:last-child { color: var(--ink-3); }
-  .chain { display: grid; grid-template-columns: 10cqw repeat(4, 1fr) 9cqw; column-gap: 1.2cqw; row-gap: .5cqw; align-items: center; }
-  .chain .act { font-size: 1.45cqw; line-height: 1.25; color: var(--ink-2); text-align: center; }
-  .chain .act small { display: block; font-size: 1.35cqw; color: var(--ink-3); font-weight: 600; }
-  .node { background: var(--ink); color: var(--paper); font-size: 1.9cqw; font-weight: 800; text-align: center; padding: 1cqw .4cqw; position: relative; letter-spacing: -.01em; }
-  .node::after { content: "→"; position: absolute; right: -1.15cqw; top: 50%; transform: translate(50%, -50%); color: var(--ink); font-weight: 800; font-size: 1.8cqw; }
-  .end { font-size: 1.6cqw; font-weight: 800; padding: 1cqw .4cqw; text-align: center; border: .2cqw solid var(--ink); }
-  .end.task { background: #e8e4da; border-color: #e8e4da; font-size: 1.45cqw; font-weight: 700; }
-  .pay { text-align: center; color: var(--accent); font-size: 1.55cqw; font-weight: 700; border-top: .2cqw solid var(--accent); padding-top: .5cqw; }
-  .pay b { font-size: 2.2cqw; font-weight: 800; }
-  .net { text-align: center; }
-  .net .num { font-size: 3cqw; }
-  .rowlab { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-  .rowlab.red { color: var(--accent); }
-  .chain-foot { font-size: 1.5cqw; color: var(--ink-2); margin-top: 1.1cqw; line-height: 1.38; }
-  .chain-foot b { color: var(--ink); }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  /* The dark core block and the evidence divider come from poster.css. */
+  .gist { margin-bottom: 3.2cqw; }
 
   /* Middle */
-  .mid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.6cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: .9cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .mid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 0; margin-bottom: .4cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: .9cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
-  .res { display: grid; grid-template-columns: 1fr auto auto; column-gap: 1.4cqw; align-items: baseline; padding: .6cqw 0; border-bottom: .12cqw solid var(--rule); }
+  .res { display: grid; grid-template-columns: 1fr auto auto; column-gap: 1.4cqw; align-items: baseline; padding: .9cqw 0; border-bottom: .12cqw solid var(--rule); }
   .res h3 { font-size: 1.7cqw; font-weight: 700; line-height: 1.15; }
   .res h3 small { font-size: 1.35cqw; font-weight: 600; color: var(--ink-3); margin-left: .4cqw; }
-  .res .from { font-size: 2cqw; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .res .num { font-size: 3.2cqw; min-width: 8cqw; text-align: right; }
+  .res .from { font-size: 1.7cqw; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .res .num { font-size: 2.4cqw; min-width: 6cqw; text-align: right; }
   .res-note { font-size: 1.45cqw; color: var(--ink-2); margin-top: .9cqw; line-height: 1.35; }
 
   .abl { position: relative; }
   .ab { display: grid; grid-template-columns: 1fr; padding: .6cqw 0 .7cqw; }
   .ab h3 { font-size: 1.6cqw; font-weight: 700; line-height: 1.15; display: flex; justify-content: space-between; align-items: baseline; }
   .ab h3 small { font-weight: 500; color: var(--ink-3); font-size: 1.35cqw; }
-  .ab .num { font-size: 2.6cqw; }
+  .ab .num { font-size: 2.1cqw; }
   .ab .bar { height: 1.5cqw; background: rgba(17,17,17,.07); margin-top: .5cqw; position: relative; }
   .ab .bar i { display: block; height: 100%; background: #bbb6ab; }
-  .ab.full .bar i { background: var(--ink); }
+  .ab.full .bar i { background: var(--ink-2); }
   .ab.low .num { color: var(--accent); }
   .ab.low .bar i { background: var(--accent); }
   .ab .bar::after { content: ""; position: absolute; top: -.5cqw; bottom: -.5cqw; left: 75%; border-left: .2cqw dashed var(--ink); }
   .abl-note { font-size: 1.45cqw; color: var(--ink-2); margin-top: .6cqw; line-height: 1.35; }
 
   /* Apply */
-  .apply { margin-top: 2.2cqw; }
+  .apply { margin-top: 3.2cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 1.8cqw; }
+  .limits { margin-top: 3cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -95,49 +76,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Harvard · MIT · Kempner</span><span>30 / 38 · arXiv 2606.02859</span></div>
 
-    <h1>Small specialists beat <em>do-everything agents.</em></h1>
+    <h1>All-tool AI agents lose to narrow ones. <em>Let narrow agents bid for each step.</em></h1>
     <p class="lede"><strong>Economy of Minds.</strong> Beats all-tool agents on five tasks, no controller.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Instead of one agent that does everything, many narrow agents bid to take each step and pay the helpers before them. Agents that earn get copied; ones that go broke get replaced. No manager needed, and the team does better.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Each step goes to the agent that bids highest, and it pays the agents whose work it used. Agents that earn get copied; ones that go broke get replaced. No manager decides who does what.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>design multi-agent products and decide which agents to keep, split or retire.</p>
         <p><span class="label">Skip it if you</span>use a single assistant and don't orchestrate several agents.</p>
       </div>
     </section>
 
-    <div class="chain-head"><span class="label">Highest bid acts · payments flow back</span><span class="label">Amounts illustrative</span></div>
-    <div class="chain" role="img" aria-label="Task: R&D share of revenue. Edgar finds the filing and pays 0.2 to the environment; Parse pays 0.4 to Edgar; Retrieve pays 0.6 to Parse; Answer pays 0.8 to Retrieve and earns reward 1.0 for a correct answer. Each agent nets +0.2.">
-      <span class="rowlab">Action</span>
-      <span class="act">finds the 10-K</span>
-      <span class="act">parses the filing</span>
-      <span class="act">R&amp;D 2.1B of 14.0B</span>
-      <span class="act">answers 15%</span>
-      <span></span>
-
-      <span class="end task">R&amp;D share?</span>
-      <span class="node">Edgar</span>
-      <span class="node">Parse</span>
-      <span class="node">Retrieve</span>
-      <span class="node">Answer</span>
-      <span class="end">Correct</span>
-
-      <span class="rowlab red">Pays ←</span>
-      <span class="pay"><b>0.2</b> to env.</span>
-      <span class="pay"><b>0.4</b> to Edgar</span>
-      <span class="pay"><b>0.6</b> to Parse</span>
-      <span class="pay"><b>0.8</b> to Retrieve</span>
-      <span class="pay"><b>1.0</b> reward</span>
-
-      <span class="rowlab">Net</span>
-      <span class="net"><span class="num">+0.2</span></span>
-      <span class="net"><span class="num">+0.2</span></span>
-      <span class="net"><span class="num">+0.2</span></span>
-      <span class="net"><span class="num">+0.2</span></span>
-      <span></span>
-    </div>
-    <p class="chain-foot"><b>Across tasks,</b> every agent pays rent. Bankrupt agents are replaced by variants; wealthy ones are copied.</p>
+    <p class="ev label">The evidence</p>
 
     <div class="mid">
       <section>

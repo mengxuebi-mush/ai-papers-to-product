@@ -11,84 +11,65 @@
     latency for a near-equal score. Two options on three metrics, so the hero
     is a face-off: metrics as rows, full compute vs. ELSA3D as columns, the
     winner's column black, the one small loss in red (honest about the cost).
-  - The mechanism is a layered system: each kind of word routes to its own
-    level of 3D detail (coarse / middle / fine). Drawn as a three-layer stack
-    with the routing share as a bar.
+  - Round 2: headline states the problem and the fix concretely. The routing
+    stack (word kind -> level of detail) was cut: the core block now says the
+    mechanism. "What this paper is about" is the only dark block; the winning
+    column and row are tints, numbers smaller. Cut for fit: the lede's "also beats"
+    line and the scorecard heading (now in its section label).
   - Comparison with other unified models is a scorecard where one row wins
-    every column: kept small, winner row filled black.
+    every column: kept small, winner row tinted.
   Left off on purpose: the "-20% FD / +2.74 CLIP / 2x" summary tiles (they
   restate table numbers already shown), the cross-attention baseline row
   (keeps the face-off to two options), text-to-3D CLIP for the other models
   (its ELSA3D value already sits in the hero), and the qualitative galleries.
   No arXiv ID was printed; the poster's print ID is used.
-  "In plain words" sits above the hero: the argument without numbers, and who
-  should or shouldn't read on. The face-off and routing stack are its evidence.
+  "What this paper is about" sits above the hero: the argument without numbers,
+  and who should or shouldn't read on. The face-off and scorecard are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.8cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 84%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  /* The dark core block and the evidence divider come from poster.css. */
+  .gist { margin-bottom: 2.4cqw; }
 
   /* Hero: face-off */
   .face { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
-  .face > div { padding: .7cqw 1.8cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: baseline; }
-  .face .hd { border-bottom: .35cqw solid var(--ink); padding-top: 0; padding-bottom: 1cqw; }
+  .face > div { padding: .5cqw 1.8cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: baseline; }
+  .face .hd { color: var(--ink-3); border-bottom: .2cqw solid var(--ink); padding-top: 0; padding-bottom: 1cqw; }
   .face .m { flex-direction: column; justify-content: center; align-items: flex-start; padding-left: 0; }
   .face .m b { font-size: 2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
   .face .m span { display: block; font-size: 1.4cqw; font-weight: 400; letter-spacing: 0; color: var(--ink-3); margin-top: .3cqw; }
-  .face .v .num { font-size: 4.8cqw; }
-  .face .v .num small { font-size: 2.8cqw; margin-left: .3cqw; }
+  .face .v .num { font-size: 3.3cqw; }
+  .face .v .num small { font-size: 2cqw; margin-left: .3cqw; }
   .face .full { color: var(--ink-3); }
-  .face .win { background: var(--ink); color: var(--paper); border-bottom-color: rgba(243,240,232,.2); }
-  .face .win.hd { border-bottom-color: var(--ink); color: var(--accent-on-dark); }
-  .face .win .bad { color: var(--accent-on-dark); }
+  .face .win { background: #e8e4da; color: var(--ink); }
+  .face .win.hd { border-bottom-color: var(--ink); color: var(--ink-2); }
+  .face .win .bad { color: var(--accent); }
   .face-cap { font-size: 1.5cqw; color: var(--ink-2); margin-top: 1cqw; line-height: 1.35; }
   .face-cap b { color: var(--accent); }
 
   /* Middle */
-  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.2cqw; }
-  .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--ink-3); }
-  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
-
-  .stack { display: grid; gap: .5cqw; }
-  .lay { padding: .8cqw 1.4cqw; }
-  .lay .row { display: flex; justify-content: space-between; align-items: baseline; }
-  .lay b { font-size: 2cqw; font-weight: 800; letter-spacing: -.01em; }
-  .lay .ex { font-size: 1.45cqw; }
-  .lay .bar { height: .7cqw; margin-top: .6cqw; background: rgba(17,17,17,.12); }
-  .lay .bar i { display: block; height: 100%; background: var(--ink); }
-  .lay .share { font-size: 1.5cqw; font-weight: 700; margin-left: auto; letter-spacing: .02em; }
-  .lay .row { gap: 1cqw; }
-  .l1 { background: #e8e4da; }
-  .l1 .ex { color: var(--ink-2); }
-  .l2 { background: #8f8a80; color: var(--paper); }
-  .l3 { background: var(--ink); color: var(--paper); }
-  .l2 .bar, .l3 .bar { background: rgba(243,240,232,.22); }
-  .l2 .bar i, .l3 .bar i { background: var(--paper); }
-  .l2 .ex, .l3 .ex { color: rgba(243,240,232,.8); }
-  .stack-cap { font-size: 1.45cqw; color: var(--ink-2); margin-top: 1cqw; line-height: 1.35; }
+  .mid { margin-top: 1.8cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
   .score { display: grid; grid-template-columns: minmax(0,1.7fr) repeat(3, minmax(0,1fr)); }
-  .score > span { padding: .6cqw .6cqw; border-bottom: .12cqw solid var(--rule); font-size: 1.6cqw; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .score > span { padding: .5cqw .6cqw; border-bottom: .12cqw solid var(--rule); font-size: 1.6cqw; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .score > span.n { text-align: left; padding-left: 0; }
-  .score .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: .35cqw solid var(--ink); line-height: 1.2; white-space: normal !important; }
-  .score .w { background: var(--ink); color: var(--paper); font-weight: 800; border-bottom: 0; }
+  .score .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border-bottom: .2cqw solid var(--ink); line-height: 1.2; white-space: normal !important; }
+  .score .w { background: #e8e4da; color: var(--ink); font-weight: 800; border-bottom: 0; }
   .score .w.n { padding-left: .8cqw; }
   .score-cap { font-size: 1.45cqw; color: var(--ink-2); margin-top: 1cqw; line-height: 1.35; }
 
   /* Apply */
-  .apply { margin-top: 2cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 1.7cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 1.6cqw; }
+  .limits { margin-top: 1.4cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -102,17 +83,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UIUC · PLAN Lab</span><span>36 / 38 · Poster PA-149339</span></div>
 
-    <h1>Half the compute, <em>near-full quality.</em></h1>
-    <p class="lede"><strong>ELSA3D: Elastic Semantic Anchoring for Unified 3D Understanding and Generation.</strong> Also beats three unified 3D models on every metric.</p>
+    <h1>Text-to-3D models treat every word the same. <em>Route each to the detail it describes.</em></h1>
+    <p class="lede"><strong>ELSA3D: Elastic Semantic Anchoring for Unified 3D Understanding and Generation.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Text-to-3D models spend the same effort on every word. This one sends each word only to the level of detail it describes (overall shape, parts or surface), so it runs much faster at nearly the same quality.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">“Castle”, “wheels” and “wooden” describe different levels of a shape. ELSA3D sends each word only to its level, so it runs faster at nearly the same quality.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build 3D or generative tools where speed per request matters to users.</p>
         <p><span class="label">Skip it if you</span>don’t work with 3D content or model architecture.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="face" role="img" aria-label="Full compute: 1,284 GFLOPs, 34.6 s, CLIP 39.18. ELSA3D: 632 GFLOPs, 17.2 s, CLIP 39.01.">
       <div class="m hd label">Text → 3D</div>
@@ -135,19 +118,7 @@
 
     <div class="mid">
       <section>
-        <div class="sec-head label"><span>The mechanism</span><span>Learned routing</span></div>
-        <h2>Each word goes to its own scale.</h2>
-        <div class="stack">
-          <div class="lay l1"><div class="row"><b>Global</b><span class="ex">castle, vehicle</span><span class="share">79% → coarse</span></div><div class="bar"><i style="width:79%"></i></div></div>
-          <div class="lay l2"><div class="row"><b>Structure</b><span class="ex">wheels, wings</span><span class="share">52% → middle</span></div><div class="bar"><i style="width:52%"></i></div></div>
-          <div class="lay l3"><div class="row"><b>Appearance</b><span class="ex">metallic, wooden</span><span class="share">75% → fine</span></div><div class="bar"><i style="width:75%"></i></div></div>
-        </div>
-        <p class="stack-cap">Share of routing to that scale. Routers also skip layers.</p>
-      </section>
-
-      <section>
-        <div class="sec-head label"><span>Against others</span><span>Unified 3D models</span></div>
-        <h2>It leads on every column.</h2>
+        <div class="sec-head label"><span>Against other unified 3D models</span><span>ELSA3D leads every column</span></div>
         <div class="score">
           <span class="n h">Model</span><span class="h">Text→3D FD ↓</span><span class="h">Image→3D CLIP ↑</span><span class="h">Caption S-BERT ↑</span>
           <span class="n">Trellis</span><span>21.61</span><span>85.03</span><span>–</span>
@@ -171,7 +142,7 @@
     <div class="limits">
       <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
       <ol>
-        <li><b><span class="num out">01</span>Metrics, not people.</b><p>No human preference study on the poster.</p></li>
+        <li><b><span class="num out">01</span>Metrics only.</b><p>No human preference study on the poster.</p></li>
         <li><b><span class="num out">02</span>Objects only.</b><p>Single assets; rooms and layouts untested.</p></li>
         <li><b><span class="num out">03</span>Not quite free.</b><p>Routing gives up a little score vs. full compute.</p></li>
         <li><b><span class="num out">04</span>Few baselines.</b><p>Three unified models compared.</p></li>

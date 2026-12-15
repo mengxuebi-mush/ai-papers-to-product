@@ -16,8 +16,10 @@
     (dropped). Drawn as two answer-twice rows, beside the conservation-law
     check that catches bugs both programs share.
   - Growth and the human check are secondary: a thin strip.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The charts below are the evidence for it.
+  - Round 2: headline states the problem and the fix concretely. The
+    answer-twice worked example was cut: "What this paper is about" now says it
+    in words and is the only dark block. The conservation-law result is a single
+    row. Evidence is toned down (tint winning row, smaller numbers, grey labels).
   Left off: the per-model bar charts (values not printed on bars), +n operator
   counts per round, and the merchant toy tables for group_max/group_mean.
   "Correct ones rejected" is not reported for reward, self-consistency and
@@ -26,55 +28,41 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2cqw 0 1.2cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 1.8cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: scorecard */
   .score { display: grid; grid-template-columns: 1fr 15cqw 15cqw; }
   .score > div { padding: .55cqw 1.4cqw; border-bottom: .12cqw solid var(--rule); display: flex; flex-direction: column; justify-content: center; }
-  .score .hd { border-bottom: .35cqw solid var(--ink); padding-top: 0; }
+  .score .hd { border-bottom: .2cqw solid var(--ink); padding-top: 0; color: var(--ink-3); }
   .score .hd.r { align-items: flex-end; text-align: right; }
   .score .rule { padding-left: 0; font-size: 1.8cqw; font-weight: 700; line-height: 1.15; }
   .score .rule span { font-size: 1.4cqw; font-weight: 500; color: var(--ink-3); }
+  .score .hd.rule { font-size: 1.4cqw; font-weight: 700; justify-content: flex-end; }
   .score .c { align-items: flex-end; }
-  .score .num { font-size: 3.8cqw; }
-  .score .num small { font-size: 1.8cqw; letter-spacing: 0; color: var(--ink-3); font-weight: 700; }
+  .score .num { font-size: 2.8cqw; }
+  .score .num small { font-size: 1.5cqw; letter-spacing: 0; color: var(--ink-3); font-weight: 700; }
   .score .bad .num { color: var(--accent); }
   .score .nr { font-size: 1.5cqw; font-weight: 700; color: var(--ink-3); letter-spacing: .06em; }
-  .score .win { background: var(--ink); color: var(--paper); border-bottom: 0; }
+  .score .win { background: #e8e4da; border-bottom: 0; }
   .score .win.rule { padding-left: 1.4cqw; }
-  .score .win.rule span { color: rgba(243,240,232,.65); }
-  .score .win .num small { color: rgba(243,240,232,.6); }
   .score-cap { font-size: 1.4cqw; color: var(--ink-2); margin-top: .9cqw; }
   .score-cap b { color: var(--ink); }
 
-  /* Mechanism */
-  .mid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2cqw; }
-  .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
-  .mid h2 { font-size: 2.5cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.08; margin-bottom: 1.2cqw; }
-  .twice { display: grid; grid-template-columns: 11cqw 1fr 10cqw; column-gap: 1cqw; align-items: stretch; margin-bottom: .9cqw; }
-  .twice q { font-size: 1.6cqw; font-weight: 700; line-height: 1.25; quotes: "“" "”"; align-self: center; }
-  .twice .ex { display: grid; gap: .4cqw; }
-  .twice code { font-family: ui-monospace, Menlo, monospace; font-size: 1.35cqw; padding: .45cqw .6cqw; background: #e8e4da; white-space: nowrap; }
-  .twice .verdict { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: .6cqw; }
-  .twice .verdict b { white-space: nowrap; font-size: 2cqw; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
-  .twice .verdict span { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: .4cqw; }
-  .twice .kept { background: var(--ink); color: var(--paper); }
-  .twice .drop { border: .25cqw solid var(--accent); color: var(--accent); }
-
-  .law { background: #e8e4da; padding: 1.2cqw 1.4cqw; flex: 1; display: flex; flex-direction: column; }
-  .law p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); }
-  .law code { font-family: ui-monospace, Menlo, monospace; font-size: 1.4cqw; display: block; margin: 0 0 1cqw; padding: .6cqw .8cqw; background: var(--paper); color: var(--ink); }
-  .law .num { font-size: 3.6cqw; display: block; margin-bottom: .4cqw; }
-  .law .num small { font-size: 1.8cqw; color: var(--ink-3); letter-spacing: 0; }
+  /* Conservation-law result: one row */
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
+  .lawrow { margin-top: 2cqw; }
+  .law { display: grid; grid-template-columns: auto auto 1fr; column-gap: 2cqw; align-items: baseline; }
+  .law code { font-family: ui-monospace, Menlo, monospace; font-size: 1.4cqw; padding: .6cqw .8cqw; background: #e8e4da; color: var(--ink); }
+  .law .num { font-size: 2.6cqw; }
+  .law .num small { font-size: 1.5cqw; color: var(--ink-3); letter-spacing: 0; }
+  .law p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
 
   /* Strip: growth + humans */
-  .strip { display: grid; grid-template-columns: repeat(3, 1fr) .2cqw repeat(2, 1fr); column-gap: 2cqw; margin-top: 1.8cqw; border-top: .35cqw solid var(--ink); padding-top: 1cqw; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr) .2cqw repeat(2, 1fr); column-gap: 2cqw; margin-top: 2cqw; border-top: .15cqw solid var(--ink); padding-top: 1cqw; }
   .strip .sep { background: var(--rule); }
-  .strip .num { font-size: 3cqw; display: block; white-space: nowrap; }
+  .strip .num { font-size: 2.3cqw; display: block; white-space: nowrap; }
   .strip .num .from { color: var(--ink-3); }
   .strip > div > span:last-child { display: block; font-size: 1.35cqw; font-weight: 600; color: var(--ink-2); margin-top: .5cqw; line-height: 1.25; }
   .strip-label { display: flex; justify-content: space-between; color: var(--ink-3); margin-top: .8cqw; }
@@ -82,7 +70,7 @@
   /* Apply */
   .apply { margin-top: 1.8cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -100,17 +88,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> PayPal AI</span><span>15 / 38 · CLEA Workshop</span></div>
 
-    <h1>Answer it twice, and <em>no bug gets through.</em></h1>
+    <h1>Most checks miss bugs in agent-written code. <em>Keep it only if two programs agree.</em></h1>
     <p class="lede"><strong>A Self-Improving Agent that Grows its Own DSL.</strong> Cross-checks stop every planted bug.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">An agent that answers data questions can teach itself new building blocks, but some will be quietly wrong. Here, a new block is kept only if two differently written answers agree and basic totals still add up.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">An agent that answers data questions grows its own building blocks. A new block is kept only if two differently written programs give the same answer and basic totals still add up.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build plain-language query features that must return exact numbers.</p>
         <p><span class="label">Skip it if you</span>only need conversational answers, not exact figures.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="score" role="table" aria-label="How many of 138 planted buggy operators each rule accepts">
       <div class="hd rule label">Rule for keeping a new operator</div>
@@ -135,28 +125,14 @@
     </div>
     <p class="score-cap"><b>Stress test:</b> 14 correct operators, each given one small planted bug (e.g. max for sum). Qwen3.6-35B-A3B.</p>
 
-    <div class="mid">
-      <section>
-        <div class="sec-head label"><span>Inner loop · questions</span><span>Agree to keep</span></div>
-        <div class="twice">
-          <q>What is my average sale?</q>
-          <div class="ex"><code>mean(amounts) = 15</code><code>sum(amounts)/len(amounts) = 15</code></div>
-          <div class="verdict kept"><b>15 = 15</b><span>Kept</span></div>
-        </div>
-        <div class="twice">
-          <q>What is my typical sale?</q>
-          <div class="ex"><code>median(amounts) = 10</code><code>mean(amounts) = 15</code></div>
-          <div class="verdict drop"><b>10 ≠ 15</b><span>Unclear</span></div>
-        </div>
-      </section>
-      <section>
-        <div class="sec-head label"><span>Outer loop · operators</span><span>Laws</span></div>
-        <div class="law">
-          <code>sum(per_group_sum) = all sales</code>
-          <p><span class="num">128<small> of 138</small></span>stopped even when both programs share the bug.</p>
-        </div>
-      </section>
-    </div>
+    <section class="lawrow">
+      <div class="sec-head label"><span>Conservation laws</span><span>The second check</span></div>
+      <div class="law">
+        <code>sum(per_group_sum) = all sales</code>
+        <span class="num">128<small> of 138</small></span>
+        <p>stopped even when both programs share the bug.</p>
+      </div>
+    </section>
 
     <div class="strip">
       <div><span class="num"><span class="from">10 →</span> 336</span><span>Merchant question types</span></div>

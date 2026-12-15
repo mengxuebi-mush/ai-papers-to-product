@@ -15,8 +15,10 @@
     fact) over the two kinds of memory.
   - The poster admits where it slips (past-event recall, a 40-try loop,
     citations that only prove a record exists). That sits beside the tree in red.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The charts below are the evidence for it.
+  - Round 2: headline states the problem and the result concretely. The tree
+    diagram ("How it works") was cut: "What this paper is about" now says it in
+    words and is the only dark block. "Where it slips" now runs full width.
+    Evidence is toned down (grey bars, smaller numbers, grey labels).
   Left off: per-game bars (Remnant / Mark / Metropolis; wide error bars, one tie),
   50/63 vs 45/63 (same result as 79.4% vs 71.4%), 63 tasks / 76 records,
   the step-31 / step-39 delivery example, and the 8.5x figure (the bar shows it).
@@ -24,13 +26,12 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.8cqw 0 1.8cqw; }
   .lede { max-width: 100%; margin-bottom: 1.8cqw; }
-  .gist { margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 3cqw; }
 
   /* Hero: token budget drawn to scale */
-  .budget-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.4cqw; }
-  .budget-head span:last-child { color: var(--accent); }
+  .budget-head { display: flex; justify-content: space-between; border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.4cqw; color: var(--ink-3); }
   .bench { display: grid; grid-template-columns: 15cqw 1fr 19cqw; column-gap: 2cqw; align-items: center; padding: .9cqw 0; border-bottom: .12cqw solid var(--rule); }
   .bench:last-child { border-bottom: 0; }
   .bench h3 { font-size: 2.1cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
@@ -38,52 +39,29 @@
   .bars { display: grid; gap: .6cqw; }
   .bar { height: 3.4cqw; display: flex; align-items: center; padding: 0 1.2cqw; font-size: 1.4cqw; font-weight: 700; white-space: nowrap; }
   .bar.lc { background: repeating-linear-gradient(135deg, #cfcabf 0 .5cqw, #e4e0d6 .5cqw 1cqw); color: var(--ink-2); }
-  .bar.md { background: var(--ink); color: var(--paper); position: relative; }
+  .bar.md { background: var(--ink-2); color: var(--paper); position: relative; }
   .bar.md b { position: absolute; left: 100%; margin-left: 1.2cqw; color: var(--ink); }
   .result { text-align: right; }
-  .result .num { font-size: 5.6cqw; display: block; }
-  .result .num small { font-size: 3cqw; }
+  .result .num { font-size: 3.9cqw; display: block; }
+  .result .num small { font-size: 2.2cqw; }
   .result p { font-size: 1.4cqw; color: var(--ink-2); margin-top: .5cqw; white-space: nowrap; }
   .result p b { color: var(--ink); }
 
-  /* Body: the tree | where it slips */
-  .mid { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2cqw; }
-  .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; }
-  .slips .sec-head { border-color: var(--accent); color: var(--accent); }
-  .mid h2 { font-size: 2.7cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
-
-  .tree { display: flex; flex-direction: column; }
-  .branches { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6cqw; }
-  .node { padding: .9cqw 1.2cqw; font-size: 1.5cqw; line-height: 1.3; }
-  .node b { display: block; font-size: 1.8cqw; font-weight: 800; letter-spacing: -.01em; }
-  .goal { background: #e8e4da; text-align: center; }
-  .stems { height: 2cqw; position: relative; }
-  .stems::before { content: ""; position: absolute; left: 25%; right: 25%; top: 1cqw; border-top: .2cqw solid var(--ink); }
-  .stems::after { content: ""; position: absolute; left: 50%; top: 0; height: 1cqw; border-left: .2cqw solid var(--ink); }
-  .stems i { position: absolute; top: 1cqw; height: 1cqw; border-left: .2cqw solid var(--ink); }
-  .stems i:first-child { left: 25%; } .stems i:last-child { left: 75%; }
-  .aside { border: .2cqw dashed var(--ink-3); color: var(--ink-3); }
-  .active { background: var(--ink); color: var(--paper); }
-  .cite { display: inline-block; margin-top: .5cqw; font-size: 1.35cqw; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  .active .cite { color: var(--accent-on-dark); }
-  .store { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.6cqw; margin-top: 1.2cqw; padding-top: 1cqw; border-top: .2cqw solid var(--ink); }
-  .store p { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
-  .store p b { display: block; color: var(--ink); font-size: 1.6cqw; }
-
-  .slip { padding: .8cqw 0 .9cqw; border-bottom: .12cqw solid var(--rule); }
-  .slip:last-child { border-bottom: 0; }
-  .slip .num { font-size: 4cqw; color: var(--accent); white-space: nowrap; }
-  .slip .num small { font-size: 2.4cqw; }
-  .slip .num .vs { color: var(--ink-3); font-size: 2.4cqw; letter-spacing: 0; }
+  /* Where it slips, full width */
+  .slips { margin-top: 2.6cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
+  .slip-row { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.6cqw; }
+  .slip { padding: 0 0 .9cqw; }
+  .slip .num { font-size: 3cqw; color: var(--accent); white-space: nowrap; }
+  .slip .num small { font-size: 1.9cqw; }
+  .slip .num .vs { color: var(--ink-3); font-size: 1.9cqw; letter-spacing: 0; }
   .slip p { font-size: 1.5cqw; line-height: 1.35; color: var(--ink-2); margin-top: .5cqw; text-wrap: pretty; }
   .slip p b { color: var(--ink); }
 
   /* Apply */
-  .apply { margin-top: 1.8cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 2.4cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -101,17 +79,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cornell, ModelBest, Tsinghua</span><span>11 / 38 · Agent memory</span></div>
 
-    <h1>Cite the fact, <em>skip the full history.</em></h1>
-    <p class="lede"><strong>MemDTree: Fact-Anchored Memory–Decision Trees.</strong> Matches full history on far fewer tokens.</p>
+    <h1>AI agents reread their whole history. <em>A short fact list works as well on far fewer tokens.</em></h1>
+    <p class="lede"><strong>MemDTree: Fact-Anchored Memory–Decision Trees.</strong> No retraining needed.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Long-running agents usually reread their whole history at every step, which is slow and costly. MemDTree keeps a short list of facts and a tree of plans, and every planned step must point to the fact it relies on.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Instead of the transcript, MemDTree keeps a short list of facts and a tree of plans. Each planned step must point to the fact it relies on, and failed approaches are set aside, not lost.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>design agents for long investigations that explain each step.</p>
         <p><span class="label">Skip it if you</span>build short chats that never outgrow the context.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="budget-head label"><span>Tokens, drawn to scale</span><span>Long Context vs. MemDTree</span></div>
     <div class="bench">
@@ -131,31 +111,14 @@
       <div class="result"><span class="num">79.4<small>%</small></span><p>task accuracy vs. <b>71.4%</b></p></div>
     </div>
 
-    <div class="mid">
-      <section class="how">
-        <div class="sec-head label"><span>How it works</span><span>No retraining</span></div>
-        <h2>Every branch must point at a fact.</h2>
-        <div class="tree">
-          <div class="node goal"><b>Main goal stays visible</b>even when an approach fails</div>
-          <div class="stems"><i></i><i></i></div>
-          <div class="branches">
-            <div class="node aside"><b>Approach A</b>set aside<br><span class="cite">cites fact 7</span></div>
-            <div class="node active"><b>Approach B</b>active<br><span class="cite">cites fact 19</span></div>
-          </div>
-          <div class="store">
-            <p><b>Knowledge</b>Reusable facts are added.</p>
-            <p><b>State</b>Only the latest value is kept.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="slips">
-        <div class="sec-head label"><span>Where it slips</span><span>The poster admits</span></div>
+    <section class="slips">
+      <div class="sec-head label"><span>Where it slips</span><span>The poster admits</span></div>
+      <div class="slip-row">
         <div class="slip"><span class="num">76.6<small>%</small> <span class="vs">vs</span> 93.4<small>%</small></span><p><b>Past-event questions</b>, vs. Long Context.</p></div>
         <div class="slip"><span class="num">40</span><p><b>Tries at a locked route</b>, lock already in memory.</p></div>
         <div class="slip"><span class="num">612</span><p><b>Branches cite real records.</b> The check doesn’t test relevance.</p></div>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <div class="apply">
       <div class="sec-head label"><span>Apply at work</span><span>For agents on long investigations</span></div>

@@ -87,3 +87,23 @@
 **How:** `.gist` / `.fit` live in the shared `poster.css` (the band's styles are gone from it), and every poster passes the fit check at 560, 870 and 1165px. A strict pass, where no section may shrink, makes sure no hero was squashed to make room.
 
 **Rejected:** moving the questions into the limitations (they'd still be questions for a session that's over), and a dark block at the top (it fought the black hero panels for attention).
+
+## Concrete headlines and a dark core block (2026-12-15), decided from a HYVE pilot
+
+**Decided:**
+- Every poster's headline now says what happens, to what, and the fix or result, in plain words. For example, "LLMs quietly drop values from large log data. *Let code fill them back in.*" replaces "Show the model less. *Keep every value.*"
+- The block under it is titled **What this paper is about**. It is the poster's only dark block.
+- Everything after a small "The evidence" divider is quieter: tints instead of black fills, smaller numbers, thin rules, grey labels, and red only on failures.
+- Diagrams that only repeated the core block's mechanism were cut. Covers on the hub and posters page take their headline from the poster file.
+
+**Why:**
+- The old headlines were slogans that made sense only after reading the poster.
+- With black hero panels, the core block competed for attention. The goal is for the top third to tell a reader what the paper says and whether it's for them; the rest supports it.
+
+**How:**
+- The headline style was picked from five options on the HYVE pilot (problem → fix, advice, method, concrete example, result). The user chose problem → fix.
+- Papers that are measurements with no fix state the finding instead.
+- Headline claims were checked against each poster's own numbers. One overclaim (AISPA) was rewritten.
+- All 42 pass a strict fit check, where no section may shrink, with at most about 5% of the width left empty at the bottom.
+
+**Rejected:** a light core block with a heavier hero (the eye went to the chart first), and keeping the mechanism diagrams under the core block (they said the same thing twice).

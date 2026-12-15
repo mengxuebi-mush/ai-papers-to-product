@@ -21,67 +21,52 @@
   (base unclear), the raw-log end value (read off a chart, no label), and
   the 86.6% looser-replay variant. Curve shapes are schematic; only the
   labeled endpoints are the paper's numbers.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The ladder and charts below are its evidence.
+  Round 2: the four-rung evidence ladder was cut; it repeated the mechanism the
+  core block now says in words (the made-up fabric name moved under the face-off).
+  Headline states the problem (LLM mocks invent answers) and the fix.
+  The core block is the only dark block; the RECAST column and numbers are toned down (tint, smaller, grey labels), red kept for failures.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.4cqw; margin: 2.6cqw 0 1.5cqw; }
-  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
-
-  /* Hero: the evidence ladder */
-  .ladder-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1cqw; }
-  .ladder-head span:last-child { color: var(--ink-3); }
-  .rung { display: grid; grid-template-columns: 17cqw 1fr auto; column-gap: 2cqw; align-items: center; padding: .7cqw 0; border-top: .12cqw solid var(--rule); }
-  .rung:last-of-type { border-bottom: .35cqw solid var(--accent); }
-  .tag { font-size: 1.6cqw; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .55cqw 1cqw; text-align: center; }
-  .r1 .tag { background: var(--ink); color: var(--paper); }
-  .r2 .tag { background: #6f6b63; color: var(--paper); }
-  .r3 .tag { border: .22cqw solid var(--ink); }
-  .r4 .tag { background: var(--accent); color: var(--paper); }
-  .rule { font-size: 1.55cqw; line-height: 1.3; color: var(--ink-2); }
-  .rule b { display: block; font-size: 1.85cqw; font-weight: 700; color: var(--ink); letter-spacing: -.01em; line-height: 1.15; margin-bottom: .2cqw; }
-  .ans { font-size: 3.2cqw; font-weight: 800; letter-spacing: -.03em; text-align: right; min-width: 15cqw; }
-  .r3 .ans { color: var(--ink-3); }
-  .r4 .ans { color: var(--accent); }
-  .mock { font-size: 1.55cqw; color: var(--ink-2); margin-top: 1cqw; }
-  .mock b { color: var(--accent); }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.8cqw; }
+  .gist { margin-bottom: 4.4cqw; }
 
   /* Body: face-off | training */
-  .body { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.2cqw; }
+  .body { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); column-gap: 4cqw; }
   .body section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .body h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.2cqw; }
 
   .face { display: grid; grid-template-columns: 1fr 10.5cqw 10.5cqw; }
   .face .h { white-space: nowrap; }
   .face > div { padding: .8cqw 1cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: baseline; }
   .face .h { font-size: 1.35cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: .2cqw solid var(--ink); }
-  .face .h.win { color: var(--paper); }
   .face .m { font-size: 1.55cqw; line-height: 1.25; padding-left: 0; }
-  .face .win { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .face .num { font-size: 3cqw; }
+  .face .win { background: #e8e4da; }
+  .face .num { font-size: 2.3cqw; }
   .face .num small { font-size: 1.7cqw; }
   .face .lose .num { color: var(--accent); }
+  .mock { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: .9cqw; }
+  .mock b { color: var(--accent); }
 
   .curve svg { width: 100%; height: 9cqw; display: block; }
   .curve .ends { display: flex; justify-content: space-between; align-items: baseline; margin-top: .6cqw; }
-  .curve .ends .num { font-size: 3.6cqw; }
+  .curve .ends .num { font-size: 2.6cqw; }
   .curve .ends span { font-size: 1.5cqw; color: var(--ink-2); }
   .curve .note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: .9cqw; }
-  .curve .note b { color: var(--accent); }
 
   /* Apply */
-  .apply { margin-top: 2.2cqw; }
+  .apply { margin-top: 4.4cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
-  .apply .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 1.8cqw; }
+  .limits { margin-top: 3.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -95,11 +80,11 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Cisco</span><span>02 / 38 · CLEA Workshop</span></div>
 
-    <h1>Old logs become <em>honest test worlds.</em></h1>
+    <h1>LLM mocks invent answers in ops-agent tests. <em>Rebuild the network from past logs.</em></h1>
     <p class="lede"><strong>RECAST: Dynamic Replay for Counterfactual Agentic Simulation.</strong> 95.6% of logs become usable.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
+      <span class="label">What this paper is about</span>
       <p class="gist-text">Testing an IT-operations agent needs a safe world it can act in. RECAST rebuilds one from a past agent’s logs and answers only what the logs or network rules support. What it never saw, it refuses rather than invents.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>test or train agents that run network or IT operations tasks.</p>
@@ -107,12 +92,7 @@
       </div>
     </section>
 
-    <div class="ladder-head label"><span>Every answer carries its evidence</span><span>A switch with two BGP peers</span></div>
-    <div class="rung r1"><span class="tag">Recorded</span><p class="rule"><b>“Is port p1 up?”</b>In the log: replay it.</p><span class="ans">up</span></div>
-    <div class="rung r2"><span class="tag">Entailed</span><p class="rule"><b>“Next hop for 203.0.113.0/24?”</b>Forced by a rule: local_pref 200 beats 100.</p><span class="ans">.11</span></div>
-    <div class="rung r3"><span class="tag">Possible</span><p class="rule"><b>“Both peers at local_pref 100?”</b>A tie the rules can’t break.</p><span class="ans">unknown</span></div>
-    <div class="rung r4"><span class="tag">Unavailable</span><p class="rule"><b>“What is the fabric name?”</b>Never observed: no evidence.</p><span class="ans">refused</span></div>
-    <p class="mock">An LLM mock answers all of these, <b>including a made-up fabric name.</b></p>
+    <p class="ev label">The evidence</p>
 
     <div class="body">
       <section>
@@ -123,6 +103,7 @@
           <div class="m">Fields with no evidence</div><div class="win"><span class="num">0<small>%</small></span></div><div class="lose"><span class="num">8<small>%</small></span></div>
           <div class="m">Time per answer</div><div class="win"><span class="num">4.8<small>ms</small></span></div><div class="lose"><span class="num">6.8<small>s</small></span></div>
         </div>
+        <p class="mock">Asked for a fabric name it never saw, RECAST refuses; <b>the LLM mock makes one up.</b></p>
       </section>
 
       <section class="curve">

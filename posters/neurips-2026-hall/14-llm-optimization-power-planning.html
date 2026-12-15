@@ -16,8 +16,10 @@
     boundary, and the validation-error loop going back to the model.
   - The per-task extra cost is a secondary strip of six numbers, keeping the
     one task where direct access was cheaper (−4%) in plain view.
-  - "In plain words" sits above the hero: the argument without numbers, and who
-    should or shouldn't read on. The charts below are the evidence for it.
+  - Round 2: headline states the problem and the fix concretely. The boundary
+    lanes diagram ("How it works") was cut: "What this paper is about" now names
+    the five tools in words and is the only dark block. Evidence is toned down
+    (tint MCP column, smaller numbers, grey labels).
   Left off: per-task token totals in thousands (the six % deltas carry the
   point; totals appear once in the hero), the CEP equation (not needed to act
   on the finding), and the token-weighting formula (named in the caption).
@@ -25,68 +27,49 @@
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.8cqw; margin: 2.2cqw 0 1.2cqw; }
-  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 3.2cqw 0 2cqw; }
+  .lede { max-width: 100%; margin-bottom: 3cqw; }
+  .gist { margin-bottom: 3.6cqw; padding-top: 3.6cqw; padding-bottom: 3.4cqw; }
 
   /* Hero: face-off */
   .faceoff { display: grid; grid-template-columns: 1.25fr 1fr 1fr; }
-  .faceoff > div { padding: .9cqw 1.6cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: center; }
-  .faceoff .h { border-bottom: .35cqw solid var(--ink); padding-top: 0; padding-bottom: 1cqw; }
+  .faceoff > div { padding: 1.1cqw 1.6cqw; border-bottom: .12cqw solid var(--rule); display: flex; align-items: center; }
+  .faceoff .h { border-bottom: .2cqw solid var(--ink); color: var(--ink-3); padding-top: 0; padding-bottom: 1cqw; }
   .faceoff .h.win { border-color: var(--ink); }
   .faceoff .m { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 1.75cqw; font-weight: 700; line-height: 1.2; padding-left: 0; }
   .faceoff .m span { display: block; font-size: 1.35cqw; font-weight: 500; color: var(--ink-3); margin-top: .2cqw; }
-  .faceoff .win { background: var(--ink); color: var(--paper); }
-  .faceoff .num { font-size: 4.6cqw; }
-  .faceoff .num small { font-size: 2.4cqw; letter-spacing: 0; }
+  .faceoff .win { background: #e8e4da; }
+  .faceoff .num { font-size: 3.2cqw; }
+  .faceoff .num small { font-size: 1.8cqw; letter-spacing: 0; }
   .faceoff .lose .num { color: var(--ink-3); }
   .faceoff .lose.bad .num { color: var(--accent); }
   .faceoff .word { font-size: 2.4cqw; font-weight: 800; letter-spacing: -.02em; }
   .faceoff .lose .word { color: var(--accent); }
-  .faceoff .h.lose { color: var(--ink-2); }
   .faceoff .last { border-bottom: 0; }
+  .faceoff .h.m { font-size: 1.4cqw; font-weight: 700; justify-content: flex-end; }
 
-  /* Boundary diagram */
-  .how { margin-top: 2.2cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
-  .lanes { display: grid; grid-template-columns: 1fr 3.4cqw 1.15fr 3.4cqw 1.2fr; align-items: stretch; }
-  .lane { padding: 1.2cqw 1.4cqw; }
-  .lane h3 { font-size: 2cqw; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; margin-bottom: .8cqw; }
-  .lane p { font-size: 1.45cqw; line-height: 1.35; color: var(--ink-2); }
-  .lane.llm { background: #e8e4da; }
-  .lane.tools { border: .25cqw dashed var(--accent); }
-  .lane.tools h3 { color: var(--accent); }
-  .lane.tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5cqw; margin-bottom: .8cqw; }
-  .lane.tools li { font-size: 1.4cqw; font-weight: 700; padding: .25cqw .7cqw; background: var(--paper); border: .15cqw solid var(--ink); }
-  .lane.tools .val { font-size: 1.4cqw; line-height: 1.35; color: var(--ink-2); border-top: .12cqw solid var(--rule); padding-top: .7cqw; }
-  .lane.tools .val b { color: var(--accent); }
-  .lane.opt { background: var(--ink); color: var(--paper); }
-  .lane.opt p { color: rgba(243,240,232,.72); }
-  .lane.llm .out { margin-top: .8cqw; padding-top: .7cqw; border-top: .12cqw solid var(--rule); color: var(--ink); font-weight: 600; }
-  .lane.opt .out { margin-top: .8cqw; padding-top: .7cqw; border-top: .12cqw solid rgba(243,240,232,.3); }
-  .arr { display: flex; align-items: center; justify-content: center; font-size: 2.6cqw; font-weight: 800; color: var(--ink); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
 
   /* Per-task strip */
-  .tasks { margin-top: 2cqw; }
+  .tasks { margin-top: 3.4cqw; }
   .tasks .label { display: flex; justify-content: space-between; color: var(--ink-3); margin-bottom: 1cqw; }
   .tasks ol { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 1.6cqw; }
-  .tasks li { border-top: .2cqw solid var(--ink); padding-top: .8cqw; }
-  .tasks .num { font-size: 3.2cqw; display: block; }
-  .tasks .num small { font-size: 2cqw; }
+  .tasks li { border-top: .15cqw solid var(--ink-3); padding-top: .8cqw; }
+  .tasks .num { font-size: 2.4cqw; display: block; }
+  .tasks .num small { font-size: 1.5cqw; }
   .tasks li.neg { border-color: var(--accent); }
   .tasks li.neg .num { color: var(--accent); }
   .tasks span:last-child { display: block; font-size: 1.4cqw; font-weight: 600; line-height: 1.25; margin-top: .5cqw; color: var(--ink-2); }
 
   /* Apply */
-  .apply { margin-top: 1.8cqw; }
+  .apply { margin-top: 3.4cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 1.5cqw; }
+  .limits { margin-top: 2.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -99,17 +82,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> CMU, Lawrence Livermore</span><span>14 / 38 · ML × OR Workshop</span></div>
 
-    <h1>Give the model tools, <em>not your code.</em></h1>
-    <p class="lede"><strong>LLMs + Optimization for Interactive Power Systems Planning.</strong> Same answers, lower cost, no new code.</p>
+    <h1>Letting AI edit power-planning code costs more. <em>Five checked tools give the same answers.</em></h1>
+    <p class="lede"><strong>LLMs + Optimization for Interactive Power Systems Planning.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Grid planners want to ask what-if questions in plain language. Rather than letting the AI edit the planning code, this paper gives it a few checked tools. Answers stay correct, cost less, and no new code needs review.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Grid planners ask what-if questions in plain language. The AI never touches the planning code, only five checked tools: inspect, modify, build, solve, query.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>decide how an AI assistant should call your product’s features or APIs.</p>
         <p><span class="label">Skip it if you</span>build agents whose job is to write new code.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="faceoff" role="table" aria-label="MCP tools vs direct codebase access, six tasks, Claude Opus 5">
       <div class="h m label">Six tasks · Claude Opus 5</div>
@@ -129,21 +114,6 @@
       <div class="lose bad last"><span class="num">90</span></div>
     </div>
 
-    <div class="how">
-      <div class="sec-head label"><span>How it works</span><span>The MCP boundary</span></div>
-      <div class="lanes">
-        <div class="lane llm"><h3>The LLM</h3><p>Reads the request, picks a tool, fills its arguments.</p><p class="out">Never sees the proprietary code.</p></div>
-        <div class="arr">→</div>
-        <div class="lane tools">
-          <h3>Five MCP tools</h3>
-          <ul><li>Inspect data</li><li>Modify inputs</li><li>Build</li><li>Solve</li><li>Query results</li></ul>
-          <p class="val"><b>Validation errors</b> go back to the LLM.</p>
-        </div>
-        <div class="arr">→</div>
-        <div class="lane opt"><h3>The optimizer</h3><p>Runs only validated requests: load data, apply changes, build, solve.</p><p class="out">Returns structured results the LLM explains.</p></div>
-      </div>
-    </div>
-
     <div class="tasks">
       <div class="label"><span>Extra cost of direct access, per task</span><span>One task went the other way</span></div>
       <ol>
@@ -159,10 +129,10 @@
     <div class="apply">
       <div class="sec-head label"><span>Apply at work</span><span>For agents over product capabilities</span></div>
       <ol>
-        <li><span class="num">01</span><h3>List the what-ifs users rerun.</h3><p>Each recurring question becomes one typed tool.</p></li>
+        <li><span class="num">01</span><h3>List the what‑ifs users rerun.</h3><p>Each recurring question becomes one typed tool.</p></li>
         <li><span class="num">02</span><h3>Write errors for the agent.</h3><p>Messages it can act on before a user sees them.</p></li>
         <li><span class="num">03</span><h3>Keep code behind the boundary.</h3><p>Expose actions, not source; nothing new to review.</p></li>
-        <li><span class="num">04</span><h3>Make the tool-building case.</h3><p>A one-time cost, repaid on every rerun.</p></li>
+        <li><span class="num">04</span><h3>Make the tool‑building case.</h3><p>A one-time cost, repaid on every rerun.</p></li>
       </ol>
     </div>
 

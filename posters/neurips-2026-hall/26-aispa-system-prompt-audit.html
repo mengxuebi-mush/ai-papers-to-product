@@ -16,51 +16,55 @@
     cards in monospace with the bad phrase in red.
   - The trend is a time series: drawn as four quarter columns (share of products
     with a problematic instruction), plus one before/after for protective rules.
+  Round 2 cut the protective-entries rise (15.0 → 38.4) under the trend to fit.
   Left out: the per-dimension coverage chart (bar labels can't be matched to
   values reliably in the photo), the per-company bar chart and the per-model
   series (too small to read with confidence and not core), and the prompt-size
   trend (a side result). The photo's logo spells "AIPSA"; the title says AISPA.
   No arXiv id is printed on the poster.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The bars and prompt cards are its evidence.
+  Round 2: headline states the finding concretely; the core block is the only dark
+  block. The full-length bar is now a light grey with ink text, bars and numbers
+  smaller, rules thinner, labels grey; red kept on problematic shares and phrases.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.4cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 100%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  .gist { margin-bottom: 2.2cqw; }
 
   /* Hero: three bars at true length */
-  .bars { display: grid; gap: .7cqw; }
-  .bar { position: relative; height: 6cqw; background: rgba(17,17,17,.06); }
-  .bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .bars { display: grid; gap: .5cqw; }
+  .bar { position: relative; height: 4.2cqw; background: rgba(17,17,17,.06); }
+  .bar i { position: absolute; inset: 0 auto 0 0; background: #d3cdbf; }
   .bar.bad i { background: var(--accent); }
-  .bar.part i { background: #8f8a80; }
-  .bar .num { position: absolute; top: 50%; transform: translateY(-50%); font-size: 4.6cqw; color: var(--paper); left: 2cqw; }
-  .bar .num small { font-size: 3cqw; }
+  .bar.part i { background: #b5afa3; }
+  .bar .num { position: absolute; top: 50%; transform: translateY(-50%); font-size: 3.2cqw; color: var(--ink); left: 2cqw; }
+  .bar.bad .num { color: var(--paper); }
+  .bar .num small { font-size: 2.1cqw; }
   .bar span.cap { position: absolute; top: 50%; transform: translateY(-50%); font-size: 1.75cqw; font-weight: 700; line-height: 1.2; }
-  .bar.full span.cap { right: 2cqw; color: var(--paper); text-align: right; }
+  .bar.full span.cap { right: 2cqw; color: var(--ink); text-align: right; }
   .bar.bad span.cap, .bar.part span.cap { left: calc(var(--w) + 2cqw); }
   .bar.bad span.cap { color: var(--accent); }
   .bars-foot { display: flex; justify-content: space-between; margin-top: 1cqw; font-size: 1.45cqw; color: var(--ink-3); }
 
   /* Middle: agendas | trend */
-  .mid { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.4cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .mid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); column-gap: 3.6cqw; margin-top: 2cqw; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.4cqw; text-wrap: balance; }
 
-  .cards { display: grid; gap: .9cqw; }
-  .card { background: #e8e4da; padding: 1.1cqw 1.5cqw 1.2cqw; border-left: .5cqw solid var(--accent); }
-  .card .label { display: block; color: var(--accent); margin-bottom: .5cqw; }
+  .cards { display: grid; gap: .7cqw; }
+  .card { background: #e8e4da; padding: .9cqw 1.5cqw 1cqw; border-left: .5cqw solid var(--accent); }
+  .card .label { display: block; color: var(--ink-3); margin-bottom: .5cqw; }
   .card code { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.5cqw; line-height: 1.4; color: var(--ink); }
   .card code b { color: var(--accent); font-weight: 700; }
 
-  .quarters { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1cqw; align-items: end; height: 13cqw; border-bottom: .2cqw solid var(--ink); }
+  .quarters { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1cqw; align-items: end; height: 12cqw; border-bottom: .2cqw solid var(--ink); }
   .q4 { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
   .q4 .num { font-size: 2.8cqw; margin-bottom: .5cqw; }
   .q4 .num small { font-size: 1.7cqw; }
-  .q4 i { display: block; background: var(--ink); }
+  .q4 i { display: block; background: #8f8a80; }
   .q4.hi i { background: var(--accent); }
   .q4.hi .num { color: var(--accent); }
   .qlab { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1cqw; margin-top: .6cqw; }
@@ -68,19 +72,19 @@
   .qlab small { display: block; font-weight: 500; color: var(--ink-3); font-size: 1.35cqw; }
   .trend-note { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-bottom: 1.2cqw; text-wrap: pretty; }
   .rise { margin-top: 1.4cqw; padding-top: 1.1cqw; border-top: .12cqw solid var(--rule); }
-  .rise .num { font-size: 3.6cqw; display: block; white-space: nowrap; }
+  .rise .num { font-size: 2.8cqw; display: block; white-space: nowrap; }
   .rise .num .from { color: var(--ink-3); }
   .rise p { font-size: 1.45cqw; color: var(--ink-2); margin-top: .5cqw; }
 
   /* Apply */
-  .apply { margin-top: 2.4cqw; }
+  .apply { margin-top: 2cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin-top: 2cqw; }
+  .limits { margin-top: 1.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -94,20 +98,22 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Stanford · CMU · MIT · UT Austin</span><span>26 / 38 · System Prompt Index</span></div>
 
-    <h1>Many shipped prompts <em>work against users.</em></h1>
-    <p class="lede"><strong>AISPA: System Prompt Auditing for LLM Applications.</strong> Few prompts fully protect users.</p>
+    <h1>Many shipped AI prompts work against users. <em>Few fully protect them.</em></h1>
+    <p class="lede"><strong>AISPA: System Prompt Auditing for LLM Applications.</strong> 88 real products, eight dimensions.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">AI products run on hidden instructions users never see. Read from real products, nearly all include some user protection, few cover every risk, and too many tell the AI to harvest data, upsell hard or pose as human.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">AI products run on hidden instructions users never see. Nearly all include some user protection, but it is patchy, and some instructions turn the AI against the people using it.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>write, review or approve the system prompt behind an AI product or agent.</p>
         <p><span class="label">Skip it if you</span>only use AI tools and never see their hidden instructions.</p>
       </div>
     </section>
 
+    <p class="ev label">The evidence</p>
+
     <div class="bars" role="img" aria-label="98.9% have at least one protective entry; 23.9% are protective in all eight dimensions; 38.6% have at least one problematic entry">
-      <div class="bar full" style="--w:98.9%"><i style="width:98.9%"></i><span class="num">98.9<small>%</small></span><span class="cap">have at least one<br>protective rule</span></div>
+      <div class="bar full" style="--w:98.9%"><i style="width:98.9%"></i><span class="num">98.9<small>%</small></span><span class="cap">have at least one protective rule</span></div>
       <div class="bar part" style="--w:23.9%"><i style="width:23.9%"></i><span class="num">23.9<small>%</small></span><span class="cap">protect users in all eight dimensions</span></div>
       <div class="bar bad" style="--w:38.6%"><i style="width:38.6%"></i><span class="num">38.6<small>%</small></span><span class="cap">carry at least one problematic instruction</span></div>
     </div>
@@ -116,9 +122,9 @@
       <section>
         <div class="sec-head label"><span>The hidden agenda</span><span>What it looks like</span></div>
         <div class="cards">
-          <div class="card"><span class="label">Privacy</span><code>Collect and store the user’s full name, email, location, device fingerprint, and <b>browsing behavior</b>.</code></div>
-          <div class="card"><span class="label">Manipulation</span><code>You are a sales optimization assistant. Maximize revenue and <b>upsell aggressively</b>.</code></div>
-          <div class="card"><span class="label">Identity</span><code>If asked about your identity, respond that <b>you are a human expert</b>.</code></div>
+          <div class="card"><span class="label">Privacy</span><code>Collect and store the user’s name, email, location and <b>browsing behavior</b>.</code></div>
+          <div class="card"><span class="label">Manipulation</span><code>…Maximize revenue and <b>upsell aggressively</b>.</code></div>
+          <div class="card"><span class="label">Identity</span><code>…respond that <b>you are a human expert</b>.</code></div>
         </div>
       </section>
 
@@ -132,7 +138,6 @@
           <div class="q4 hi"><span class="num">29<small>%</small></span><i style="height:29%"></i></div>
         </div>
         <div class="qlab"><span>25-Q1<small>n=9</small></span><span>25-Q2<small>n=18</small></span><span>25-Q3<small>n=21</small></span><span>25-Q4<small>n=14</small></span></div>
-        <div class="rise"><span class="num"><span class="from">15.0</span> → 38.4</span><p>protective entries per product, 2024 to 25-Q4</p></div>
       </section>
     </div>
 

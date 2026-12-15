@@ -21,59 +21,60 @@
   absolute pass rates (the deltas carry the point; each number shown once).
   Source: photo of the poster. No arXiv ID printed; the top bar uses the
   project site instead.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The bars and ladders below are its evidence.
+  Round 2: headline states the finding concretely (self-written skills lower
+  the pass rate; human-written ones raise it). Core block is the only dark
+  block; gain bars go dark grey, numbers shrink, heads go thin and grey.
+  Red stays on the losses and the weak rungs.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8cqw; margin: 2.2cqw 0 1.4cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 82%; margin-bottom: 2.2cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: diverging bars around the no-skills baseline */
-  .div-head { display: grid; grid-template-columns: 18cqw 26cqw 1fr; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
-  .div-head .l { color: var(--accent); text-align: right; padding-right: 1.4cqw; }
+  .div-head { display: grid; grid-template-columns: 18cqw 26cqw 1fr; border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; color: var(--ink-3); }
+  .div-head .l { text-align: right; padding-right: 1.4cqw; }
   .div-head .r { padding-left: 1.4cqw; }
   .div-head small { font-size: 1.4cqw; color: var(--ink-3); letter-spacing: .06em; margin-left: .8cqw; }
   .rows { position: relative; }
-  .row { display: grid; grid-template-columns: 18cqw 26cqw 1fr; align-items: center; height: 5.8cqw; }
+  .row { display: grid; grid-template-columns: 18cqw 26cqw 1fr; align-items: center; height: 4.8cqw; }
   .row + .row { border-top: .12cqw solid var(--rule); }
   .who b { display: block; white-space: nowrap; font-size: 1.85cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.05; }
   .who span { font-size: 1.45cqw; color: var(--ink-2); }
   .neg, .pos { display: flex; align-items: center; height: 100%; gap: 1.2cqw; }
-  .neg { justify-content: flex-end; border-right: .3cqw solid var(--ink); padding-right: 0; }
+  .neg { justify-content: flex-end; border-right: .2cqw solid var(--ink); padding-right: 0; }
   .pos { padding-left: 0; }
-  .neg i, .pos i { display: block; height: 3.2cqw; }
+  .neg i, .pos i { display: block; height: 2.6cqw; }
   .neg i { background: var(--accent); }
-  .pos i { background: var(--ink); }
-  .neg .num { font-size: 4cqw; color: var(--accent); }
-  .pos .num { font-size: 4cqw; }
+  .pos i { background: var(--ink-2); }
+  .neg .num { font-size: 2.8cqw; color: var(--accent); }
+  .pos .num { font-size: 2.8cqw; }
   .div-foot { display: grid; grid-template-columns: 18cqw 26cqw 1fr; margin-top: 1cqw; font-size: 1.45cqw; color: var(--ink-2); }
   .div-foot span:nth-child(2) { text-align: right; padding-right: 1.4cqw; }
   .div-foot span:nth-child(3) { padding-left: 1.4cqw; }
 
   /* Body: two ladders */
-  .body-head { margin: 3cqw 0 1.2cqw; }
-  .body-head h2 { font-size: 3.2cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+  .ladders { margin-top: 2.6cqw; }
   .ladders { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; align-items: start; }
-  .lad-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: .4cqw; }
-  .lad-head span:last-child { color: var(--ink-3); }
+  .lad-head { display: flex; justify-content: space-between; border-top: .15cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: .4cqw; color: var(--ink-3); }
   .rung { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .8cqw 0 .7cqw; border-bottom: .12cqw solid var(--rule); }
   .rung h3 { font-size: 1.95cqw; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
   .rung h3 small { font-size: 1.4cqw; font-weight: 500; color: var(--ink-3); margin-left: .6cqw; }
-  .rung .num { font-size: 3.2cqw; }
+  .rung .num { font-size: 2.4cqw; }
   .rung .bar { grid-column: 1 / -1; height: .6cqw; background: rgba(17,17,17,.08); margin-top: .7cqw; }
   .rung .bar i { display: block; height: 100%; background: var(--ink); }
-  .rung.low h3, .rung.low .num { color: var(--accent); }
+  .rung.low .num { color: var(--accent); }
   .take { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1cqw; }
   .rung.low .bar i { background: var(--accent); }
 
   /* Apply */
   .apply { margin-top: 2.4cqw; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; }
-  .sec-head span:last-child { color: var(--accent); }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.3cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.95cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -92,17 +93,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> BenchFlow &amp; 30+ labs</span><span>06 / 38 · skillsbench.ai</span></div>
 
-    <h1>Skills an agent writes itself <em>make it worse.</em></h1>
+    <h1>Skills an agent writes for itself lower its pass rate. <em>Skills written by people raise it.</em></h1>
     <p class="lede"><strong>SkillsBench.</strong> Curated skills lifted all 30 setups, by 5.3–25.3 points.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Agents can load “skills”: short how-to notes for a task. Notes written by people help every agent tested; notes an agent writes for itself make it worse than none. Short and focused works best.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Agents can load “skills”: short how-to notes for a task. This benchmark tests which notes help: who writes them, how many, and how long.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>write skills, playbooks or instruction files for agents like Claude Code.</p>
         <p><span class="label">Skip it if you</span>use agents as they come and never write instructions for them.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="div-head label"><span>Model</span><span class="l">← Self-written skills</span><span class="r">Curated skills → <small>pts vs. no skills</small></span></div>
     <div class="rows" role="img" aria-label="Change in pass rate versus no skills. Claude Opus 4.7: self-written minus 8.1, curated plus 18.2. GPT-5.5: minus 11.3, plus 19.7. Gemini 3.1 Pro: minus 11.5, plus 24.8.">
@@ -123,10 +126,9 @@
       </div>
     </div>
     
-    <div class="body-head"><h2>What a skill that helps looks like</h2></div>
     <div class="ladders">
       <section>
-        <div class="lad-head label"><span>How many per task</span><span>Gain, pts</span></div>
+        <div class="lad-head label"><span>Helpful skills: how many per task</span><span>Gain, pts</span></div>
         <div class="rung"><h3>2 or 3 skills</h3><span class="num">+19.0</span></div>
         <div class="rung"><h3>1 skill</h3><span class="num">+18.0</span></div>
         <div class="rung low"><h3>4 or more</h3><span class="num">+10.1</span></div>
@@ -144,10 +146,10 @@
     <div class="apply">
       <div class="sec-head label"><span>Apply at work</span><span>Designing agent skills</span></div>
       <ol>
-        <li><span class="num">01</span><h3>Keep a person as the author.</h3><p>Experts write and review them; the agent may draft, not ship.</p></li>
-        <li><span class="num">02</span><h3>Scope 2–3 skills per task.</h3><p>Route by task type instead of loading the whole library.</p></li>
-        <li><span class="num">03</span><h3>Set a length budget.</h3><p>Write a skill template that stops before “comprehensive.”</p></li>
-        <li><span class="num">04</span><h3>A/B every skill before launch.</h3><p>Same tasks, with and without it. Ship only measured gains.</p></li>
+        <li><span class="num">01</span><h3>Keep people as authors.</h3><p>The agent may draft a skill, not ship it.</p></li>
+        <li><span class="num">02</span><h3>Scope 2–3 skills per task.</h3><p>Route by task type, not the whole library.</p></li>
+        <li><span class="num">03</span><h3>Set a length budget.</h3><p>A template that stops before “comprehensive.”</p></li>
+        <li><span class="num">04</span><h3>A/B every skill.</h3><p>Same tasks, with and without. Ship measured gains.</p></li>
       </ol>
     </div>
 
@@ -155,9 +157,9 @@
       <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
       <ol>
         <li><b><span class="num out">01</span>Thin buckets.</b><p>The comprehensive row rests on 5 tasks.</p></li>
-        <li><b><span class="num out">02</span>Three harnesses.</b><p>Self-written skills were tested only in makers’ own tools.</p></li>
-        <li><b><span class="num out">03</span>Thin on security.</b><p>87 tasks across 8 domains; ours are a sliver.</p></li>
-        <li><b><span class="num out">04</span>Pass/fail only.</b><p>Tests score the outcome, not how the agent got there.</p></li>
+        <li><b><span class="num out">02</span>Three harnesses.</b><p>Each model ran in its maker’s tool.</p></li>
+        <li><b><span class="num out">03</span>Thin on security.</b><p>87 tasks, 8 domains; security is a sliver.</p></li>
+        <li><b><span class="num out">04</span>Pass/fail only.</b><p>Scores the outcome, not the path.</p></li>
       </ol>
     </div>
 

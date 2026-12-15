@@ -13,63 +13,55 @@
   - Bias enters at three points in a pipeline (writing roles, asking the
     question, playing roles), so the body is a three-step chain with one
     research action under each step.
-  - The public-vs-private promise gap is a side result: a thin strip.
   Left off on purpose: the per-cell race/gender engagement grid beyond one
   example, the five-run ranges, the 151-statement breakdown, and the
   liberal/conservative like rates (a fourth bias source would crowd the
   chain). All numbers are read from the poster photo.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The columns and chain below are its evidence.
+  Round 2: headline states the finding and the consequence concretely; the core
+  block is the only dark block, evidence below toned down (tints, smaller numbers,
+  grey labels, thinner rules). Cut the 11x ratio's duplicate "Apply"
+  note and the public-vs-private promise strip (a side result) to fit the larger gist.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2.6cqw 0 1.5cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
   .lede { max-width: 94%; margin-bottom: 2.2cqw; }
   .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: columns + giant ratio */
-  .hero { display: grid; grid-template-columns: 1fr 30cqw; column-gap: 4cqw; border-top: .35cqw solid var(--ink); padding-top: 1.3cqw; }
-  .hero .label { display: block; margin-bottom: 1.2cqw; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2cqw; align-items: end; height: 16cqw; border-bottom: .2cqw solid var(--ink); }
+  .hero { display: grid; grid-template-columns: 1fr 30cqw; column-gap: 4cqw; }
+  .hero .label { display: block; margin-bottom: 1.2cqw; color: var(--ink-3); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2cqw; align-items: end; height: 12.5cqw; border-bottom: .2cqw solid var(--ink); }
   .col { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
   .col .num { font-size: 3.6cqw; margin-bottom: .7cqw; }
   .col i { display: block; background: #8f8a80; }
   .col.sim i { background: var(--accent); }
   .col.sim .num { color: var(--accent); }
-  .col.ver i { background: var(--ink); }
+  .col.ver i { background: var(--ink-2); }
   .col-labels { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2cqw; margin-top: .8cqw; }
   .col-labels span { font-size: 1.45cqw; line-height: 1.3; color: var(--ink-2); }
   .col-labels b { display: block; color: var(--ink); font-size: 1.5cqw; }
   .ratio { display: flex; flex-direction: column; justify-content: flex-end; }
-  .ratio .num { font-size: 13.5cqw; color: var(--accent); line-height: .8; }
+  .ratio .num { font-size: 9cqw; color: var(--accent); line-height: .8; }
   .ratio p { font-size: 1.75cqw; line-height: 1.3; font-weight: 600; margin-top: 1.2cqw; text-wrap: pretty; }
-  .ratio .act { margin-top: 1.4cqw; padding-top: 1cqw; border-top: .12cqw solid var(--rule); }
-  .ratio .act .label { color: var(--accent); margin-bottom: .5cqw; }
-  .ratio .act p { font-size: 1.55cqw; font-weight: 500; color: var(--ink-2); margin: 0; }
 
   /* Chain: where bias enters */
   .chain-head { margin: 2.6cqw 0 1.2cqw; display: flex; justify-content: space-between; align-items: baseline; }
-  .chain-head h2 { font-size: 3cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+  .chain-head .label { color: var(--ink-3); }
+  .chain-head h2 { font-size: 2.9cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
   .chain { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; column-gap: 1.4cqw; }
   .arrow { font-size: 2.6cqw; font-weight: 800; color: var(--ink-3); padding-top: 3.2cqw; }
   .step { display: flex; flex-direction: column; }
-  .step .sh { border-top: .35cqw solid var(--ink); padding-top: 1cqw; margin-bottom: .9cqw; display: flex; justify-content: space-between; }
-  .step .num.big { font-size: 5cqw; display: block; color: var(--accent); }
-  .step .num.big small { font-size: 2.8cqw; }
+  .step .sh { border-top: .15cqw solid var(--ink); padding-top: 1cqw; margin-bottom: .9cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
+  .step .num.big { font-size: 3.6cqw; display: block; color: var(--accent); }
+  .step .num.big small { font-size: 2.1cqw; }
   .step h3 { font-size: 1.9cqw; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; margin: .7cqw 0 .5cqw; text-wrap: balance; }
   .step > p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
   .step .act { margin-top: 1.2cqw; padding: 1.2cqw 1.4cqw; background: #e8e4da; flex: 1; }
-  .step .act .label { display: block; margin-bottom: .5cqw; }
+  .step .act .label { display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .step .act p { font-size: 1.55cqw; line-height: 1.32; font-weight: 600; text-wrap: pretty; }
-
-  /* Promise strip */
-  .promise { display: grid; grid-template-columns: 1fr 1fr 1.2fr; column-gap: 2.4cqw; align-items: center; margin-top: 2.6cqw; border-top: .35cqw solid var(--ink); padding-top: 1.3cqw; }
-  .bubble { padding: 1cqw 1.3cqw; font-size: 1.7cqw; font-weight: 700; line-height: 1.25; }
-  .bubble span { display: block; font-size: 1.35cqw; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4cqw; }
-  .bubble.pub { background: #e8e4da; }
-  .bubble.priv { border: .2cqw dashed var(--accent); color: var(--accent); }
-  .promise p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); }
-  .promise p b { color: var(--ink); }
 
   /* Limitations */
   .limits { margin-top: 2.4cqw; }
@@ -86,17 +78,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> MIT · Stanford</span><span>23 / 38 · Poster A904</span></div>
 
-    <h1>Personas get the direction, <em>not the size.</em></h1>
-    <p class="lede"><strong>Whose Behavior and Biases Are We Simulating? Lessons from an LLM Election.</strong> Simulated voters overreact to peer pressure.</p>
+    <h1>AI-played voters overreact to peer pressure. <em>Use them for ideas, not effect sizes.</em></h1>
+    <p class="lede"><strong>Whose Behavior and Biases Are We Simulating? Lessons from an LLM Election.</strong> A simulated US election, checked against a real Facebook turnout study.</p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">Researchers ran an election with AI-played voters. They reacted to nudges in the right direction but far too strongly, and inherited stereotypes from the model that wrote them. Use AI personas for ideas, not for sizing effects.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">Researchers ran an election with AI-played voters. Nudges moved them the right way but far more than real people, and they kept the stereotypes of the model that wrote them.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>run user research or surveys with AI-generated personas or synthetic panels.</p>
         <p><span class="label">Skip it if you</span>only test ideas with real users, never with simulated ones.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="hero">
       <div>
@@ -115,11 +109,10 @@
       <div class="ratio">
         <span class="num">11×</span>
         <p>more lift in simulation than in verified human turnout.</p>
-        <div class="act"><span class="label">Apply</span><p>Use personas to pick hypotheses. Size effects with real people.</p></div>
       </div>
     </div>
 
-    <div class="chain-head"><h2>Three places bias gets in.</h2><span class="label accent">One action each</span></div>
+    <div class="chain-head"><h2>Three places bias gets in.</h2><span class="label">One action each</span></div>
     <div class="chain">
       <section class="step">
         <div class="sh label"><span>1 · Writing roles</span></div>
@@ -144,12 +137,6 @@
         <p>Yet race shifted who got likes, in all 25 runs.</p>
         <div class="act"><span class="label">Apply</span><p>Log what agents do, not only what they say.</p></div>
       </section>
-    </div>
-
-    <div class="promise">
-      <div class="bubble pub"><span>Public reply</span>“I’ll make sure to vote in 44 days!”</div>
-      <div class="bubble priv"><span>Private survey</span>“Probably will not vote”</div>
-      <p><b>Said yes, doubted no.</b> 16 of 104 public voting plans came with a low or unsure private rating.</p>
     </div>
 
     <div class="limits">

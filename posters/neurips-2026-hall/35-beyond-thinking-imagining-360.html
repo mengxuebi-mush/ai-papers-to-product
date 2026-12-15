@@ -11,25 +11,28 @@
     guidance. Only the structured layout guess beats the agent alone; every
     other kind of hint makes it worse. So the hero is ranked bar rows with a
     dashed "alone" line, losses in red, the winner filled black.
-  - The core idea is a contrast in process: thinking alone repeats itself for
-    10 steps, while imagine-then-act splits a suggester from a decider. Drawn
-    as two columns: a looped step strip (struck through) vs. a two-box loop.
+  - The problem is shown as one example: thinking alone repeats itself for
+    10 steps (a looped step strip beside the struck-through thought).
+  - Round 2: headline states the problem and the fix concretely. The
+    imaginator -> actor boxes were cut: the core block now says the fix. "What
+    this paper is about" is the only dark block; the winning rung is a tint.
   - Breadth and data numbers go in one thin strip; apply and limits are rows.
   Left off on purpose: the per-model dumbbell chart (11 models x 2 tasks, too
   many numbers; only the range of HOS gains is kept), the "fewer steps"
   histogram (no readable values), path-search numbers, and the in-the-wild
   examples (qualitative). No arXiv ID was printed; the poster's print ID is used.
-  "In plain words" sits above the hero: the argument without numbers, and who
+  "What this paper is about" sits above the hero: the argument without numbers, and who
   should or shouldn't read on. The guidance ladder below is its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
-  h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 82%; margin-bottom: 2.2cqw; }
-  .gist { margin-bottom: 2.6cqw; }
+  h1 { font-size: 6.6cqw; line-height: 1; margin: 2.6cqw 0 1.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  /* The dark core block and the evidence divider come from poster.css. */
+  .gist { margin-bottom: 3.2cqw; }
 
   /* Hero: guidance ladder */
-  .ladder-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: .6cqw; }
+  .ladder-head { display: flex; justify-content: space-between; color: var(--ink-3); border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: .6cqw; }
   .ladder-head span:last-child { color: var(--ink-3); }
   .ladder { position: relative; }
   .rung { display: grid; grid-template-columns: 22cqw 1fr 8cqw 7cqw; column-gap: 1.4cqw; align-items: center; padding: .45cqw 1.4cqw; border-bottom: .12cqw solid var(--rule); }
@@ -37,48 +40,31 @@
   .rung .track { position: relative; height: 2.2cqw; }
   .rung .track i { position: absolute; left: 0; top: 0; bottom: 0; background: #bdb8ad; }
   .rung .track::after { content: ""; position: absolute; left: 68.6%; top: -.45cqw; bottom: -.45cqw; border-left: .22cqw dashed var(--ink); }
-  .rung .num { font-size: 3cqw; text-align: right; }
-  .rung .d { font-size: 2cqw; font-weight: 800; text-align: right; letter-spacing: -.02em; }
+  .rung .num { font-size: 2.2cqw; text-align: right; }
+  .rung .d { font-size: 1.6cqw; font-weight: 800; text-align: right; letter-spacing: -.02em; }
   .rung.base .track i { background: var(--ink-3); }
   .rung.base .d { color: var(--ink-3); font-size: 1.4cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .rung.loss .num, .rung.loss .d { color: var(--accent); }
   .rung.loss .track i { background: rgba(224,48,30,.55); }
-  .rung.win { background: var(--ink); color: var(--paper); margin-top: .4cqw; padding: .8cqw 1.4cqw; border: 0; }
-  .rung.win .track i { background: var(--paper); }
-  .rung.win .track::after { border-color: var(--accent-on-dark); }
+  .rung.win { background: #e8e4da; color: var(--ink); margin-top: .4cqw; padding: .8cqw 1.4cqw; border: 0; }
+  .rung.win .track i { background: var(--ink-2); }
   .rung.win h3 { font-size: 2.1cqw; font-weight: 800; }
-  .rung.win .num { font-size: 3.8cqw; }
+  .rung.win .num { font-size: 2.8cqw; }
   .ladder-cap { font-size: 1.5cqw; color: var(--ink-2); margin-top: 1cqw; line-height: 1.35; }
   .ladder-cap b { color: var(--accent); }
 
   /* Middle: two processes */
-  .mid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4cqw; margin-top: 2.1cqw; }
-  .mid section { display: flex; flex-direction: column; }
-  .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
-  .before .sec-head { border-color: var(--accent); color: var(--accent); }
-  .mid h2 { font-size: 2.6cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.1cqw; }
+  .mid { margin-top: 1.8cqw; }
+  .before-body { display: grid; grid-template-columns: .9fr 1.3fr; column-gap: 4cqw; align-items: start; }
+  .sec-head { border-top: .15cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.1cqw; display: flex; justify-content: space-between; color: var(--ink-3); }
+  .mid h2 { font-size: 2.2cqw; font-weight: 800; letter-spacing: -.025em; line-height: 1.05; margin-bottom: 1.1cqw; }
   .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5cqw; }
   .loop span { font-size: 1.4cqw; font-weight: 700; padding: .9cqw .4cqw; text-align: center; background: #e8e4da; color: var(--ink-2); }
   .loop span.x { background: none; border: .2cqw dashed var(--accent); color: var(--accent); }
-  .thought { margin-top: 1.2cqw; padding: 1.1cqw 1.4cqw; border-left: .5cqw solid var(--accent); background: #f6dcd6; }
+  .thought { padding: 1.1cqw 1.4cqw; border-left: .5cqw solid var(--accent); background: #f6dcd6; }
   .thought .label { display: block; color: var(--accent); margin-bottom: .5cqw; }
   .thought q { font-size: 1.85cqw; font-weight: 700; line-height: 1.25; quotes: "“" "”"; text-decoration: line-through; text-decoration-color: var(--accent); }
   .thought p { font-size: 1.45cqw; color: var(--ink-2); margin-top: .5cqw; line-height: 1.35; }
-
-  .note { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); margin-top: 1.2cqw; }
-  .pair { display: grid; grid-template-columns: 1fr 2.4cqw 1fr; align-items: stretch; }
-  .box { padding: 1.1cqw 1.3cqw; }
-  .box b { display: block; font-size: 2cqw; font-weight: 800; letter-spacing: -.01em; margin-bottom: .4cqw; }
-  .box p { font-size: 1.45cqw; line-height: 1.35; }
-  .box.imag { background: #e8e4da; }
-  .box.imag p { color: var(--ink-2); }
-  .box.actor { background: var(--ink); color: var(--paper); }
-  .box.actor p { color: rgba(243,240,232,.78); }
-  .pair .arr { display: flex; align-items: center; justify-content: center; font-size: 2cqw; font-weight: 800; color: var(--accent); }
-  .layout { margin-top: 1cqw; font-size: 1.45cqw; line-height: 1.55; }
-  .layout div { display: grid; grid-template-columns: 9.5cqw 1fr; border-bottom: .12cqw solid var(--rule); padding: .3cqw 0; }
-  .layout span:first-child { font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; font-size: 1.35cqw; }
-  .layout .chk span:last-child { color: var(--accent); font-weight: 700; }
 
   /* Strip: breadth + data */
   .strip { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 3cqw; margin-top: 2.4cqw; border-top: .12cqw solid var(--rule); padding-top: 1.3cqw; }
@@ -88,10 +74,9 @@
   .strip p { font-size: 1.45cqw; line-height: 1.3; color: var(--ink-2); margin-top: .5cqw; }
 
   /* Apply */
-  .apply { margin-top: 2cqw; }
-  .apply .sec-head span:last-child { color: var(--accent); }
+  .apply { margin-top: 1.8cqw; }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
-  .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
+  .apply li .num { font-size: 2.2cqw; display: block; margin-bottom: .5cqw; color: var(--ink-3); }
   .apply h3 { font-size: 1.9cqw; font-weight: 800; line-height: 1.12; letter-spacing: -.01em; margin-bottom: .6cqw; text-wrap: balance; }
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
@@ -110,17 +95,19 @@
   <main class="poster"><div class="sheet">
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Texas A&amp;M · Adobe</span><span>35 / 38 · Poster PA-149744</span></div>
 
-    <h1>Imagine the room first, <em>then look.</em></h1>
-    <p class="lede"><strong>Beyond Thinking: Imagining in 360° for Humanoid Visual Search.</strong> An imagined layout beats thinking alone.</p>
+    <h1>Robots searching a room think in circles. <em>Have a second model guess the layout.</em></h1>
+    <p class="lede"><strong>Beyond Thinking: Imagining in 360° for Humanoid Visual Search.</strong></p>
 
     <section class="gist">
-      <span class="label">In plain words</span>
-      <p class="gist-text">A robot searching a room sees only part of it at once, and thinking harder just sends it in circles. A second model that guesses the unseen layout, as text, helps it choose where to look; most other hints hurt.</p>
+      <span class="label">What this paper is about</span>
+      <p class="gist-text">A robot sees only part of a room at once. A helper model writes a text guess of what’s out of view, so the robot knows where to turn. Most other hints made search worse.</p>
       <div class="fit">
         <p><span class="label">Useful if you</span>build agents that act with partial information, like robots or screen-navigating assistants.</p>
         <p><span class="label">Skip it if you</span>need results on real robots; tests use fixed panoramas and head turns only.</p>
       </div>
     </section>
+
+    <p class="ev label">The evidence</p>
 
     <div class="ladder-head label"><span>Same agent, different guidance</span><span>Object search · success %</span></div>
     <div class="ladder" role="img" aria-label="HVS-3B alone 48.04%. Random suggestions 20.83, pixel imagination 46.17, imaginator without layout 41.00, imaginator with layout 62.75.">
@@ -135,24 +122,16 @@
     <div class="mid">
       <section class="before">
         <div class="sec-head label"><span>Before</span><span>Thinking alone</span></div>
-        <h2>It reasons in circles.</h2>
-        <div class="loop"><span>90°</span><span>270°</span><span>0°</span><span>180°</span><span class="x">270° ↺</span></div>
-        <div class="thought">
-          <span class="label">Steps 1–10 · then “not found”</span>
-          <q>There is no visible pink suitcase in this view.</q>
+        <div class="before-body">
+          <div><h2>It reasons in circles.</h2>
+          <div class="loop"><span>90°</span><span>270°</span><span>0°</span><span>180°</span><span class="x">270° ↺</span></div></div>
+          <div class="thought">
+            <span class="label">Steps 1–10 · then “not found”</span>
+            <q>There is no visible pink suitcase in this view.</q>
+          </div>
         </div>
       </section>
 
-      <section class="after">
-        <div class="sec-head label"><span>After</span><span>Imagine, then act</span></div>
-        <h2>One suggests, one decides.</h2>
-        <div class="pair">
-          <div class="box imag"><b>Imaginator</b><p>Lists what it saw and guesses the rest</p></div>
-          <div class="arr">→</div>
-          <div class="box actor"><b>Actor</b><p>Picks where to turn, or submits</p></div>
-        </div>
-        <p class="note">Trained on ~20k panoramas, auto-labeled. No chain-of-thought labels needed.</p>
-      </section>
     </div>
 
 
