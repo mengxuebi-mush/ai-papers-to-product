@@ -16,6 +16,8 @@
     boundary, and the validation-error loop going back to the model.
   - The per-task extra cost is a secondary strip of six numbers, keeping the
     one task where direct access was cheaper (−4%) in plain view.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The charts below are the evidence for it.
   Left off: per-task token totals in thousands (the six % deltas carry the
   point; totals appear once in the hero), the CEP equation (not needed to act
   on the finding), and the token-weighting formula (named in the caption).
@@ -24,7 +26,8 @@
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.8cqw; margin: 2.2cqw 0 1.2cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: face-off */
   .faceoff { display: grid; grid-template-columns: 1.25fr 1fr 1fr; }
@@ -83,15 +86,13 @@
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.5cqw 0 1.6cqw; }
+  .limits { margin-top: 1.5cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
   .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
   .limits p { font-size: 1.4cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -99,7 +100,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> CMU, Lawrence Livermore</span><span>14 / 38 · ML × OR Workshop</span></div>
 
     <h1>Give the model tools, <em>not your code.</em></h1>
-    <p class="lede"><strong>LLMs + Optimization for Interactive Power Systems Planning.</strong> Analysts run grid-planning what-ifs in plain language, through validated MCP tools.</p>
+    <p class="lede"><strong>LLMs + Optimization for Interactive Power Systems Planning.</strong> Same answers, lower cost, no new code.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Grid planners want to ask what-if questions in plain language. Rather than letting the AI edit the planning code, this paper gives it a few checked tools. Answers stay correct, cost less, and no new code needs review.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>decide how an AI assistant should call your product’s features or APIs.</p>
+        <p><span class="label">Skip it if you</span>build agents whose job is to write new code.</p>
+      </div>
+    </section>
 
     <div class="faceoff" role="table" aria-label="MCP tools vs direct codebase access, six tasks, Claude Opus 5">
       <div class="h m label">Six tasks · Claude Opus 5</div>
@@ -164,15 +174,6 @@
         <li><b>Inside the tools.</b><p>Off-tool questions untested.</p></li>
         <li><b>Build cost unknown.</b><p>Tool-writing effort unreported.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Tools are the interface</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>What if a question needs a new tool?</h3><p>Does the agent say so, or improvise?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>How long did the tools take?</h3><p>After how many reruns does it pay off?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Why did one task flip?</h3><p>What made direct access cheaper there?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

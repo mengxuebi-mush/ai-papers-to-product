@@ -15,6 +15,8 @@
   - Results are before/after pairs on five tasks with mixed directions
     (accuracy up, cost down): drawn as rows "baseline -> EoM", the EoM number
     big and black, the direction noted per row.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The chain and results below are its evidence.
   - The ablation is a ranking: four bars with the complete-agent line marked,
     each removed part named in plain words.
   Left out: the easy-to-hard MATH curves (no readable values), the CloudCast
@@ -24,7 +26,8 @@
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.4cqw; }
+  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: the chain */
   .chain-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.1cqw; margin-bottom: 1.2cqw; }
@@ -78,7 +81,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -86,8 +89,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -95,7 +96,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Harvard · MIT · Kempner</span><span>30 / 38 · arXiv 2606.02859</span></div>
 
     <h1>Small specialists beat <em>do-everything agents.</em></h1>
-    <p class="lede"><strong>Economy of Minds.</strong> Agents bid for the right to act and pay each other for credit. No central controller decides who acts, or who stays.</p>
+    <p class="lede"><strong>Economy of Minds.</strong> Beats all-tool agents on five tasks, no controller.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Instead of one agent that does everything, many narrow agents bid to take each step and pay the helpers before them. Agents that earn get copied; ones that go broke get replaced. No manager needed, and the team does better.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>design multi-agent products and decide which agents to keep, split or retire.</p>
+        <p><span class="label">Skip it if you</span>use a single assistant and don't orchestrate several agents.</p>
+      </div>
+    </section>
 
     <div class="chain-head"><span class="label">Highest bid acts · payments flow back</span><span class="label">Amounts illustrative</span></div>
     <div class="chain" role="img" aria-label="Task: R&D share of revenue. Edgar finds the filing and pays 0.2 to the environment; Parse pays 0.4 to Edgar; Retrieve pays 0.6 to Parse; Answer pays 0.8 to Retrieve and earns reward 1.0 for a correct answer. Each agent nets +0.2.">
@@ -172,14 +182,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Markets instead of managers</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>What does an auction cost?</h3><p>Extra tokens and latency per step?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Can people set the rules?</h3><p>Could an operator tune rent, bids or vetoes?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Does it work in live systems?</h3><p>What if the population keeps evolving after deployment?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

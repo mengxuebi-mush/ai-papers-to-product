@@ -21,11 +21,14 @@
   series (too small to read with confidence and not core), and the prompt-size
   trend (a side result). The photo's logo spells "AIPSA"; the title says AISPA.
   No arXiv id is printed on the poster.
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The bars and prompt cards are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.2cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 82%; margin-bottom: 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: three bars at true length */
   .bars { display: grid; gap: .7cqw; }
@@ -77,7 +80,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 2cqw 0 2.2cqw; }
+  .limits { margin-top: 2cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -85,8 +88,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -94,7 +95,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Stanford · CMU · MIT · UT Austin</span><span>26 / 38 · System Prompt Index</span></div>
 
     <h1>Many shipped prompts <em>work against users.</em></h1>
-    <p class="lede"><strong>AISPA: System Prompt Auditing for LLM Applications.</strong> The system prompts of 88 AI products, scored on eight user-protection dimensions.</p>
+    <p class="lede"><strong>AISPA: System Prompt Auditing for LLM Applications.</strong> Few prompts fully protect users.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">AI products run on hidden instructions users never see. Read from real products, nearly all include some user protection, few cover every risk, and too many tell the AI to harvest data, upsell hard or pose as human.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>write, review or approve the system prompt behind an AI product or agent.</p>
+        <p><span class="label">Skip it if you</span>only use AI tools and never see their hidden instructions.</p>
+      </div>
+    </section>
 
     <div class="bars" role="img" aria-label="98.9% have at least one protective entry; 23.9% are protective in all eight dimensions; 38.6% have at least one problematic entry">
       <div class="bar full" style="--w:98.9%"><i style="width:98.9%"></i><span class="num">98.9<small>%</small></span><span class="cap">have at least one<br>protective rule</span></div>
@@ -146,14 +156,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Who reads the prompt?</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>How were prompts obtained?</h3><p>Published, leaked, or extracted? Does that bias the sample?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Who labels “problematic”?</h3><p>Human raters, an LLM judge, and how often do they agree?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Does prompt text predict behavior?</h3><p>Do products with full coverage actually act safer?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

@@ -21,11 +21,14 @@
   baselines, the algorithm box, and per-model fixed-interval scores (only the
   best baseline per model is shown, once).
   Source: photo of the poster. No arXiv ID printed.
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The tracks and results below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.2cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: three tracks */
   .tr-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
@@ -81,7 +84,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -89,8 +92,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 1.8cqw; }
 </style>
 </head>
 <body>
@@ -98,7 +99,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Johns Hopkins &amp; Apple</span><span>08 / 38 · Poster session</span></div>
 
     <h1>Compact on judgment, <em>not on a clock.</em></h1>
-    <p class="lede"><strong>Self-Compacting Language Model Agents.</strong> The agent checks a short rubric and summarizes its own context only when a piece of work is done.</p>
+    <p class="lede"><strong>Self-Compacting Language Model Agents.</strong> More accurate search at about half the cost.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Long agent tasks overflow the model’s memory, so agents periodically summarize what they’ve done. Summarizing on a timer can throw away facts mid-search. Summarizing only after finishing a piece of work is more accurate and cheaper.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build agents that run long investigations or keep long sessions going.</p>
+        <p><span class="label">Skip it if you</span>only run short requests that never outgrow the model’s memory.</p>
+      </div>
+    </section>
 
     <div class="tr-head label"><span>One search task, three ways</span><span>BrowseComp · find a rare fungus</span></div>
     <div class="track">
@@ -160,14 +170,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Who decides what to forget?</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Who writes a new rubric?</h3><p>Could the agent draft one for a new domain?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>What do summaries still lose?</h3><p>Is a verified fact ever dropped under the rubric?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>What does the probe cost?</h3><p>How often does it fire and say no?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

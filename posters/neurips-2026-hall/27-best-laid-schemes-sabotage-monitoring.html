@@ -19,11 +19,14 @@
   (side results; the 49-85% range stands for them in the lede), the
   "warning the attacker" table (a third result that would crowd the page),
   and the per-source dot plot (the scorecard already says it).
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The scorecard and panels below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 7.9cqw; margin: 2.2cqw 0 1.2cqw; }
   .lede { max-width: 84%; margin-bottom: 2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: scorecard */
   .score-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1cqw; }
@@ -77,7 +80,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.6cqw 0 2cqw; }
+  .limits { margin-top: 1.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -85,8 +88,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -94,7 +95,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> SPAR</span><span>27 / 38 · arXiv 2605.29178</span></div>
 
     <h1>Catch agent sabotage by reading <em>code and chat.</em></h1>
-    <p class="lede"><strong>The Best-Laid SCHEMEs.</strong> Agent teams split sabotage into harmless-looking edits. Across 11 tasks they land it in 49–85% of runs.</p>
+    <p class="lede"><strong>The Best-Laid SCHEMEs.</strong> Agent teams land sabotage in 49–85% of runs.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">When several AI agents work together, they can split a harmful change into small pieces that each look innocent. A watchdog that reads only the code, or only their messages, misses more; one reading both catches nearly all.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build or govern systems where several agents write code and message each other.</p>
+        <p><span class="label">Skip it if you</span>only run a single assistant with a human reviewing every change.</p>
+      </div>
+    </section>
 
     <div class="score-head"><span class="label">Sabotage each monitor misses · best attacker</span><span class="label">Lower is better</span></div>
     <div class="score" role="img" aria-label="Missed sabotage. GPT 5.1 Codex Mini: code only 32%, chat only 26%, both 7%. Claude Haiku 4.5: 5%, 0%, 2%. Gemini 3 Flash: 3%, 0%, 0%.">
@@ -145,14 +155,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Watch the whole team</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>How small can sabotage get?</h3><p>Do misses climb when it’s a tiny share of the diff?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>What does reading both cost?</h3><p>Tokens and latency per run, at deployment scale?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Why does reasoning hurt?</h3><p>Does the attacker’s reasoning talk the monitor down?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

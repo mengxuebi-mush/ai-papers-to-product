@@ -15,6 +15,8 @@
     trials): drawn as ranked rows with thin bars.
   - What helps is one ablation (the domain handbook): drawn as a single
     before/after pair beside the ranking.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The charts below are the evidence for it.
   Left off: the 30-config leaderboard per domain (secondary; the poster's
   own best overall, 28.0%, appears once in the hero), the ROI cost chart
   (values not printed), the Claude Code marathon row (its table columns are
@@ -25,7 +27,8 @@
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.6cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: three slopes */
   .hero-head { display: flex; justify-content: space-between; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; }
@@ -72,15 +75,13 @@
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.5cqw 0 1.6cqw; }
+  .limits { margin-top: 1.5cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
   .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
   .limits p { font-size: 1.4cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -88,7 +89,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Actava AI, Johns Hopkins &amp; others</span><span>13 / 38 · arXiv 2605.16679</span></div>
 
     <h1>Add a handoff, and success <em>drops to zero.</em></h1>
-    <p class="lede"><strong>χ-Bench: Long-Horizon, Policy-Rich Healthcare Workflows.</strong> 75 insurance and care tasks in a simulated hospital, 30 agent setups, 3 tries each.</p>
+    <p class="lede"><strong>χ-Bench: Long-Horizon, Policy-Rich Healthcare Workflows.</strong> Even top agents rarely finish real workflows.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Agents look capable on single, tidy tasks, but real work means doing them reliably, many in a row, and handing off to someone else. In a simulated hospital, each of those steps makes agents fail far more often.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>plan agents for multi-step workflows with handoffs, like ticketing or security triage.</p>
+        <p><span class="label">Skip it if you</span>only automate single tasks that never change hands.</p>
+      </div>
+    </section>
 
     <div class="hero-head label"><span>Pass rate % · each step closer to real work</span><span>Isolated → realistic</span></div>
     <svg class="slopes" viewBox="0 -22 900 246" role="img" aria-label="28.0 to 18.7 when all 3 tries must pass; 29.3 to 8.0 when 25 tasks are chained; 30.4 to 0.0 when a payer agent is added">
@@ -164,15 +174,6 @@
         <li><b>Wide error bars.</b><p>The handbook ablation is one setup.</p></li>
         <li><b>Model-built tasks.</b><p>Drafted backward by Opus 4.7, then reviewed.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Reliability is the metric</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Why does the payer step stall?</h3><p>The agent, or the handoff protocol between roles?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Which handbook pages matter?</h3><p>Could a small slice recover most of the gain?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Would a human checkpoint help?</h3><p>Where in a 25-task chain should it sit?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

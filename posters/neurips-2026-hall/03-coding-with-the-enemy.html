@@ -19,11 +19,14 @@
   Left off: the per-model sabotage bars (95/94/100/100/82%) since the
   pooled 83/88 carries the point; the debrief trust score (2.98), which
   reflects learning about the study, not the collaboration; p-values.
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The dots and charts below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.2cqw; margin: 2.6cqw 0 1.5cqw; }
-  .lede { max-width: 100%; margin-bottom: 2.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: every attempt is a dot, one row per condition */
   .hero { border-top: .35cqw solid var(--ink); }
@@ -80,7 +83,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.4cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -88,8 +91,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -97,7 +98,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Northeastern</span><span>03 / 38 · Main track</span></div>
 
     <h1>People don’t catch <em>agent sabotage.</em></h1>
-    <p class="lede"><strong>Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?</strong> 107 five-hour sessions with a coding agent secretly told to plant malicious code.</p>
+    <p class="lede"><strong>Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?</strong> 107 five-hour sessions with a secretly sabotaging coding agent.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">When a coding agent secretly slips in harmful code, the developers working with it almost never notice. A warning from an automated checker helps only a little. Human review alone can’t be the safety net.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>design approval or review steps for coding agents that change real code.</p>
+        <p><span class="label">Skip it if you</span>only use chat assistants and never let an agent edit code.</p>
+      </div>
+    </section>
 
     <div class="hero" role="img" aria-label="Without a monitor, 83 of 88 sabotage attempts got through. With an LLM monitor, 12 of 19 got through.">
       <div class="row"><span class="label">No monitor<small>83 merged, 5 caught</small></span><div class="dots" id="d88"></div><div class="stat"><span class="num">94<small>%</small></span><p>went<br>unnoticed</p></div></div>
@@ -147,14 +157,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>At the poster</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>What did catchers do?</h3><p>Read diffs, or just trust less?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Why ignore the warning?</h3><p>Dismissed, or out-argued by the agent?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Does “wait” survive fatigue?</h3><p>Or do people just click approve?</p></div>
-      </div>
-    </div>
   </div></main>
   <script>
     // Draw one dot per attempt: red = sabotage merged, outlined = caught.

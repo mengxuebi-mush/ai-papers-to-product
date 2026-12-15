@@ -16,6 +16,8 @@
     (dropped). Drawn as two answer-twice rows, beside the conservation-law
     check that catches bugs both programs share.
   - Growth and the human check are secondary: a thin strip.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The charts below are the evidence for it.
   Left off: the per-model bar charts (values not printed on bars), +n operator
   counts per round, and the merchant toy tables for group_max/group_mean.
   "Correct ones rejected" is not reported for reward, self-consistency and
@@ -25,7 +27,8 @@
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.6cqw; margin: 2cqw 0 1.2cqw; }
-  .lede { max-width: 88%; margin-bottom: 1.8cqw; }
+  .lede { max-width: 100%; margin-bottom: 1.8cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: scorecard */
   .score { display: grid; grid-template-columns: 1fr 15cqw 15cqw; }
@@ -84,15 +87,13 @@
   .apply p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.4cqw 0 1.6cqw; }
+  .limits { margin-top: 1.4cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
   .limits b { display: block; font-size: 1.7cqw; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4cqw; }
   .limits p { font-size: 1.4cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -100,7 +101,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> PayPal AI</span><span>15 / 38 · CLEA Workshop</span></div>
 
     <h1>Answer it twice, and <em>no bug gets through.</em></h1>
-    <p class="lede"><strong>A Self-Improving Agent that Grows its Own DSL.</strong> No answer key: a new operator is kept only if two separate programs agree and conservation laws hold.</p>
+    <p class="lede"><strong>A Self-Improving Agent that Grows its Own DSL.</strong> Cross-checks stop every planted bug.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">An agent that answers data questions can teach itself new building blocks, but some will be quietly wrong. Here, a new block is kept only if two differently written answers agree and basic totals still add up.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build plain-language query features that must return exact numbers.</p>
+        <p><span class="label">Skip it if you</span>only need conversational answers, not exact figures.</p>
+      </div>
+    </section>
 
     <div class="score" role="table" aria-label="How many of 138 planted buggy operators each rule accepts">
       <div class="hd rule label">Rule for keeping a new operator</div>
@@ -175,15 +185,6 @@
         <li><b>Model-dependent.</b><p>Most of Gemma’s expressions fail to run.</p></li>
         <li><b>Planted bugs.</b><p>One small bug each; real bugs may differ.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Cross-check before you trust</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>What about operators with no law?</h3><p>Is agreement alone enough for those?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>What does writing it twice cost?</h3><p>Tokens and latency per accepted operator?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Two models instead of one?</h3><p>Would different authors share fewer bugs?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

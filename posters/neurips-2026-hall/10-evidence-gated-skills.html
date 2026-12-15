@@ -17,6 +17,8 @@
     up the evidence, keep at the first crossing. Drawn as a three-step flow,
     with a two-row face-off (keep-if-average-positive vs. the gate) across
     the three benchmarks.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The charts below are the evidence for it.
   Left off on purpose: the anytime-valid formula, the terminal-gate column
   (equal to the gate within ±0.01; kept as one line), and the per-bar
   execution-round chart except the intact pair. Note: on the photo the bar
@@ -28,6 +30,7 @@
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.2cqw; }
   .lede { max-width: 92%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .sec-head span:last-child { color: var(--ink-3); }
@@ -85,7 +88,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 2cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.1cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1cqw; }
@@ -93,8 +96,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 1.8cqw; }
 </style>
 </head>
 <body>
@@ -102,7 +103,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UMass, Harvard &amp; TikTok</span><span>10 / 38 · TTCL Workshop</span></div>
 
     <h1>Keep only skills that <em>prove they help.</em></h1>
-    <p class="lede"><strong>Learning What to Keep.</strong> A frozen agent stores procedures as goal-matched templates with slots, and admits one only when paired runs show a gain.</p>
+    <p class="lede"><strong>Learning What to Keep.</strong> Goal-matched skill templates, admitted only on evidence.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Agents that remember past work tend to hoard tricks, and some of them hurt. This paper saves each trick as a fill-in-the-blanks recipe tied to its goal, and keeps it only once side-by-side tests show it helps.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>curate a shared library of agent skills, playbooks or saved procedures.</p>
+        <p><span class="label">Skip it if you</span>use off-the-shelf assistants with no skill library.</p>
+      </div>
+    </section>
 
     <div class="hero">
       <section>
@@ -170,15 +180,6 @@
         <li><b><span class="num out">03</span>Costly runs.</b><p>Hundreds of paired runs per decision.</p></li>
         <li><b><span class="num out">04</span>Simulated worlds.</b><p>Apps and games, not enterprise data.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>What earns a place in the library?</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Can a skill be dropped?</h3><p>What retires a skill once the world changes?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Who checks the slots?</h3><p>How often are the LLM’s slots wrong?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Do reviews count?</h3><p>Could an expert’s vote count as evidence?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

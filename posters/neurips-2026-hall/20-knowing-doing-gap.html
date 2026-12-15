@@ -21,11 +21,14 @@
   Left off on purpose: the probe heatmaps and their layer / token axes,
   the Sankey flows and scatter plots (values too small to read reliably),
   and raw counts (percentages carry the same information).
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The grids and chain below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 86%; margin-bottom: 2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: two 2x2 grids */
   .hero-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
@@ -94,7 +97,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.6cqw 0 1.5cqw; }
+  .limits { margin-top: 1.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -102,8 +105,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.4cqw; padding-bottom: 2.8cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -111,7 +112,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Univ. of Maryland</span><span>20 / 38 · arXiv 2605.14038</span></div>
 
     <h1>Knowing a tool is needed <em>isn’t using it.</em></h1>
-    <p class="lede"><strong>Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap.</strong> Models know inside when a tool is needed, yet overuse and underuse it.</p>
+    <p class="lede"><strong>Model-Adaptive Tool Necessity Reveals the Knowing-Doing Gap.</strong></p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Models given a calculator or search often call it needlessly, or skip it when it’s needed. Inside, they usually know which; they slip when acting. So judge the tool call itself, not the reasoning.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>decide or test when an assistant should call a tool.</p>
+        <p><span class="label">Skip it if you</span>use assistants that have no tools at all.</p>
+      </div>
+    </section>
 
     <div class="hero-head"><span class="label">Needed? × Called? · 4,000 arithmetic questions</span><span class="label">Red = mismatch</span></div>
     <div class="grids">
@@ -157,7 +167,7 @@
           <div class="arrow bad">→<span>✗</span></div>
           <div class="link bad"><b>Acts</b><p>Call diverges</p></div>
         </div>
-        <p class="note">Most errors: <b>right cognition, wrong action.</b> The two signals sit near 90° apart.</p>
+        <p class="note">The “knows” and “acts” signals sit <b>near 90° apart.</b></p>
       </section>
     </div>
 
@@ -179,15 +189,6 @@
         <li><b><span class="num out">03</span>Ten-sample label.</b><p>“Needed” rests on 10 sampled runs.</p></li>
         <li><b><span class="num out">04</span>Diagnosis only.</b><p>No fix shown in the photographed part.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Mind the gap</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Probe as a gate?</h3><p>Use the internal “need” signal to decide the call?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Same gap at scale?</h3><p>Does it shrink for frontier or closed models?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Which error costs more?</h3><p>Should overuse and underuse be fixed differently?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

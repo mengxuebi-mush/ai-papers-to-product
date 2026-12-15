@@ -18,11 +18,14 @@
   example, the five-run ranges, the 151-statement breakdown, and the
   liberal/conservative like rates (a fourth bias source would crowd the
   chain). All numbers are read from the poster photo.
+  "In plain words" sits above the hero: the argument without numbers, and who
+  should or shouldn't read on. The columns and chain below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.6cqw; margin: 2.6cqw 0 1.5cqw; }
-  .lede { max-width: 94%; margin-bottom: 2.6cqw; }
+  .lede { max-width: 94%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: columns + giant ratio */
   .hero { display: grid; grid-template-columns: 1fr 30cqw; column-gap: 4cqw; border-top: .35cqw solid var(--ink); padding-top: 1.3cqw; }
@@ -69,7 +72,7 @@
   .promise p b { color: var(--ink); }
 
   /* Limitations */
-  .limits { margin: 2.4cqw 0 2.4cqw; }
+  .limits { margin-top: 2.4cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -77,8 +80,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.8cqw; padding-bottom: 3.2cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -86,7 +87,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> MIT · Stanford</span><span>23 / 38 · Poster A904</span></div>
 
     <h1>Personas get the direction, <em>not the size.</em></h1>
-    <p class="lede"><strong>Whose Behavior and Biases Are We Simulating? Lessons from an LLM Election.</strong> 20,000 LLM voters, a 30-day campaign.</p>
+    <p class="lede"><strong>Whose Behavior and Biases Are We Simulating? Lessons from an LLM Election.</strong> Simulated voters overreact to peer pressure.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Researchers ran an election with AI-played voters. They reacted to nudges in the right direction but far too strongly, and inherited stereotypes from the model that wrote them. Use AI personas for ideas, not for sizing effects.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>run user research or surveys with AI-generated personas or synthetic panels.</p>
+        <p><span class="label">Skip it if you</span>only test ideas with real users, never with simulated ones.</p>
+      </div>
+    </section>
 
     <div class="hero">
       <div>
@@ -145,21 +155,13 @@
     <div class="limits">
       <div class="label"><span>Limitations</span><span>Read the numbers with care</span></div>
       <ol>
-        <li><b><span class="num out">01</span>Generated turnout.</b><p>An agent’s answer, not a verified vote.</p></li>
+        <li><b><span class="num out">01</span>Stated turnout.</b><p>An agent’s answer, not a verified vote.</p></li>
         <li><b><span class="num out">02</span>One benchmark.</b><p>A single Facebook study, shown once on election day.</p></li>
         <li><b><span class="num out">03</span>Few models.</b><p>GPT-4.1 variants play; Claude writes stances.</p></li>
         <li><b><span class="num out">04</span>One setting.</b><p>A US election on one simulated network.</p></li>
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Synthetic panels, real stakes</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Can size be calibrated?</h3><p>Would a few real data points rescale the effects?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Does the writer matter?</h3><p>Does swapping the persona-writing model change the cast?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Promise or doubt?</h3><p>Which answer better predicts what an agent does?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

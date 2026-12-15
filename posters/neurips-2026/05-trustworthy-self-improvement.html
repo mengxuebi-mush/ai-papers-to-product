@@ -12,6 +12,8 @@
   - Greedy vs TRUST is a two-option face-off: three metric rows, TRUST's
     column filled black.
   - Why greedy fails is a chain of causes; TRUST is a gate with four checks.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The flip, face-off and gate below are its evidence.
   Left out on purpose: "+4 pt on validation" (4 up / 2 down of 40 is +5, so
   the counts are shown), "200-example validation sets" (conflicts with the
   40 used), "beats greedy everywhere" (the notes say 4 of 6 settings), and
@@ -20,7 +22,8 @@
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 7.8cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 82%; margin-bottom: 2.6cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: the flip */
   .flip { display: grid; grid-template-columns: 1fr 5cqw 1fr; align-items: stretch; }
@@ -56,7 +59,7 @@
   .face .hd.win { color: var(--paper); border-bottom-color: var(--ink); }
 
   /* Middle */
-  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.2cqw; }
+  .mid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 4cqw; margin-top: 2.8cqw; }
   .mid section { display: flex; flex-direction: column; }
   .sec-head { border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .sec-head span:last-child { color: var(--accent); }
@@ -70,16 +73,14 @@
   .causes p, .gate p { font-size: 1.5cqw; color: var(--ink-2); line-height: 1.3; }
   .causes b, .gate b { color: var(--ink); font-size: 1.7cqw; letter-spacing: -.01em; margin-right: .6cqw; }
 
-  .gate { list-style: none; display: grid; gap: .5cqw; }
-  .gate li { display: grid; grid-template-columns: 3cqw 1fr; column-gap: 1cqw; align-items: baseline; padding: .7cqw 1.2cqw; border-left: .5cqw solid var(--ink); background: #e8e4da; }
+  .gate { list-style: none; display: grid; gap: .4cqw; }
+  .gate li { display: grid; grid-template-columns: 3cqw 1fr; column-gap: 1cqw; align-items: baseline; padding: .5cqw 1.2cqw; border-left: .5cqw solid var(--ink); background: #e8e4da; }
   .gate .num { font-size: 2.4cqw; }
   .gate .llm { border-left-color: var(--accent); }
   .gate .llm em { font-style: normal; color: var(--accent); font-weight: 700; }
-  .budget { margin-top: 1cqw; font-size: 1.45cqw; color: var(--ink-2); line-height: 1.35; }
-  .budget b { color: var(--ink); }
 
   /* Apply */
-  .apply { margin-top: 2.2cqw; }
+  .apply { margin-top: 2.8cqw; }
   .apply .sec-head span:last-child { color: var(--accent); }
   .apply ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .apply li .num { font-size: 3cqw; display: block; margin-bottom: .5cqw; }
@@ -87,7 +88,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.6cqw 0 2cqw; }
+  .limits { margin-top: 1.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -95,8 +96,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -104,7 +103,16 @@
     <div class="top"><span>Agent Trust <span class="accent">/</span> NeurIPS 2026</span><span>05 / 08 · arXiv 2611.10787</span></div>
 
     <h1>Nearly half the upgrades <em>made it worse.</em></h1>
-    <p class="lede"><strong>Trustworthy Recursive Self-Improvement.</strong> Accept every change that scores higher, and luck passes for progress. TRUST caps how often.</p>
+    <p class="lede"><strong>Trustworthy Recursive Self-Improvement.</strong> Greedy acceptance mistakes luck for progress.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Agents that tune themselves keep any change that scores a bit higher on a small test. Often that’s luck, and the agent quietly gets worse. Requiring real evidence before accepting keeps bad changes rare.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build agents that tune themselves, or ship changes on small eval gains.</p>
+        <p><span class="label">Skip it if you</span>only change prompts by hand and test them on large, fresh sets.</p>
+      </div>
+    </section>
 
     <div class="flip">
       <div class="side">
@@ -139,14 +147,13 @@
 
       <section>
         <div class="sec-head label"><span>The fix</span><span>TRUST gate</span></div>
-        <h2>Accept only on evidence.</h2>
+        <h2>Bad accepts stay under budget.</h2>
         <ol class="gate">
           <li><span class="num">1</span><p><b>Sequential test</b>Stop early or sample more</p></li>
           <li class="llm"><span class="num">2</span><p><b>Budget per candidate</b>Set by an <em>LLM</em></p></li>
           <li><span class="num">3</span><p><b>Correct for reuse</b>Stricter each round</p></li>
           <li><span class="num">4</span><p><b>Allow small losses</b>If provably minor</p></li>
         </ol>
-        <p class="budget"><b>Guarantee:</b> harmful accepts stay under a budget you set.</p>
       </section>
     </div>
 
@@ -170,14 +177,6 @@
       </ol>
     </div>
 
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Evidence before acceptance</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>An LLM in the gate?</h3><p>Can a confident model talk it open?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>What does it cost?</h3><p>How many more samples or rounds than greedy?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>How to pick q?</h3><p>Is there a default that works across tasks?</p></div>
-      </div>
-    </div>
   </div></main>
 </body>
 </html>

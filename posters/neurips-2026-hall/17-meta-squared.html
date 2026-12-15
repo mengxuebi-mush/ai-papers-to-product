@@ -21,13 +21,16 @@
   Meta-Harness" deltas (the scatter already shows the same points), the
   bar chart in "Why Meta²?" (it repeats the table), and the full cost column
   as text (cost is the x position; only labeled points carry values).
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The scatters below are its evidence.
   The photo prints no arXiv or OpenReview id, so the top bar shows the
   project page instead.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.2cqw 0 1.3cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.2cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: two cost-vs-score scatters */
   .hero-head { display: flex; justify-content: space-between; align-items: baseline; border-top: .35cqw solid var(--ink); padding-top: 1.2cqw; margin-bottom: 1.2cqw; }
@@ -85,7 +88,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 1.8cqw; }
+  .limits { margin-top: 2.6cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -93,8 +96,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -102,7 +103,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> UMD · UW · UIUC</span><span>17 / 38 · meta-square.github.io</span></div>
 
     <h1>Agents fix their own harness <em>mid-run.</em></h1>
-    <p class="lede"><strong>Meta²: Reusable Knowledge for Online Harness Evolution.</strong> A Meta-Skill learned once offline guides every edit. No verifier at run time.</p>
+    <p class="lede"><strong>Meta²: Reusable Knowledge for Online Harness Evolution.</strong> Tops both coding benchmarks.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Coding agents work inside a setup of prompts, tools and notes. Meta² lets the agent adjust that setup mid-task, using lessons learned once beforehand. It scores higher than tuning the setup offline, and costs less.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build long-running agents that should adapt their own prompts or tools.</p>
+        <p><span class="label">Skip it if you</span>run short, one-shot prompts with no agent loop to tune.</p>
+      </div>
+    </section>
 
     <div class="hero-head"><span class="label">Score vs. full cost per evaluation</span><span class="label">GPT-5.6-Terra backbone</span></div>
     <div class="plots">
@@ -181,15 +191,6 @@
         <li><b><span class="num out">03</span>Not the cheapest.</b><p>The untuned seed costs far less per run.</p></li>
         <li><b><span class="num out">04</span>Offline verifier.</b><p>Best rules need verifier-informed runs.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Learn once, adapt every run</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>How often does it evolve?</h3><p>What share of checkpoints choose Evolve over Keep?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Does the skill travel?</h3><p>Would a coding Meta-Skill help ops or security tasks?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Can people edit it?</h3><p>Would a hand-curated Meta-Skill do better?</p></div>
-      </div>
     </div>
   </div></main>
 </body>

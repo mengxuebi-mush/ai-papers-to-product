@@ -1,6 +1,6 @@
 # Posters · NeurIPS 2026 agent trust papers
 
-One poster per paper, made to revisit before and during NeurIPS 2026 (Atlanta). Each covers the essence, the core idea, the limitations, how to apply it at work, and questions to ask the authors.
+One poster per paper, made to revisit before and during NeurIPS 2026 (Atlanta). Each opens with the paper’s argument in plain words and who should read it, followed by the evidence, how to apply it at work, and the limitations.
 
 All posters, this set included, are on the one posters page: **[`../index.html`](../index.html)**, grouped by topic with a list view. This folder's `index.html` forwards there.
 
@@ -17,6 +17,6 @@ All posters, this set included, are on the one posters page: **[`../index.html`]
 
 ## How the posters are built
 
-- `poster.css` holds only the shared base: the 2:3 sheet (24×36 in when printed), the top bar, headline, numerals and the dark question band.
+- `poster.css` holds only the shared base: the 2:3 sheet (24×36 in when printed), the top bar, headline, numerals and the “In plain words” block.
 - Each poster lays itself out in its own `<style>` block, built from that paper's content: the shape of the main finding decides the hero, and each "apply" action sits next to the finding it comes from.
 - Figures come from my reading notes on each paper; check them against the original before you cite them.

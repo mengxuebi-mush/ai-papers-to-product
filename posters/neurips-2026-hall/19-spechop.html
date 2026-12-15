@@ -22,11 +22,14 @@
   printed), MuSiQue / DeepResearch values (same pattern as 2Wiki), and the
   latency-vs-compute curve for k threads (axis values too small to read).
   No arXiv / OpenReview id is printed on the photo.
+  - "In plain words" sits above the hero: the argument without numbers, and who
+    should or shouldn't read on. The timeline and tables below are its evidence.
 -->
 <style>
   .sheet { padding-top: 4.5cqw; }
   h1 { font-size: 8.4cqw; margin: 2.4cqw 0 1.4cqw; }
-  .lede { max-width: 86%; margin-bottom: 2.4cqw; }
+  .lede { max-width: 100%; margin-bottom: 2.2cqw; }
+  .gist { margin-bottom: 2.6cqw; }
 
   /* Hero: timeline + stats */
   .hero { display: grid; grid-template-columns: 1fr 19cqw; column-gap: 3cqw; border-top: .35cqw solid var(--ink); padding-top: 1.4cqw; }
@@ -95,7 +98,7 @@
   .apply p { font-size: 1.5cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
   /* Limitations */
-  .limits { margin: 1.8cqw 0 1.8cqw; }
+  .limits { margin-top: 1.8cqw; }
   .limits .label { color: var(--ink-3); margin-bottom: 1.2cqw; display: flex; justify-content: space-between; }
   .limits ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2.6cqw; }
   .limits li { border-top: .12cqw solid var(--rule); padding-top: 1.1cqw; }
@@ -103,8 +106,6 @@
   .limits .num { font-size: 2.4cqw; margin-right: .8cqw; -webkit-text-stroke-width: .16cqw; }
   .limits p { font-size: 1.45cqw; line-height: 1.38; color: var(--ink-2); text-wrap: pretty; }
 
-  .band { margin-top: auto; padding-top: 2.6cqw; padding-bottom: 3cqw; }
-  .band-head { margin-bottom: 2cqw; }
 </style>
 </head>
 <body>
@@ -112,7 +113,16 @@
     <div class="top"><span>NeurIPS 2026 <span class="accent">/</span> Univ. of Maryland</span><span>19 / 38 · Agent latency</span></div>
 
     <h1>Guess the tool’s answer, <em>verify it later.</em></h1>
-    <p class="lede"><strong>SpecHop: Continuous Speculation for Multi-Hop Retrieval Agents.</strong> A fast guesser predicts search results so the agent never sits idle.</p>
+    <p class="lede"><strong>SpecHop: Continuous Speculation for Multi-Hop Retrieval Agents.</strong> Faster, same accuracy.</p>
+
+    <section class="gist">
+      <span class="label">In plain words</span>
+      <p class="gist-text">Research agents spend most of their time waiting on web searches. SpecHop has a quick model guess each result so work goes on, then checks it against the real one. Answers come sooner, just as accurate.</p>
+      <div class="fit">
+        <p><span class="label">Useful if you</span>build agents that chain several slow searches per answer.</p>
+        <p><span class="label">Skip it if you</span>make one quick lookup, or call tools that change data.</p>
+      </div>
+    </section>
 
     <div class="hero">
       <div class="clock" role="img" aria-label="Illustration: the standard agent waits for four sequential tool calls; SpecHop overlaps them using guessed results and finishes sooner">
@@ -175,15 +185,6 @@
         <li><b><span class="num out">03</span>Read-only tools.</b><p>Search and retrieval; tools with side effects untested.</p></li>
         <li><b><span class="num out">04</span>“Up to” 40%.</b><p>Smaller guessers give far smaller gains.</p></li>
       </ol>
-    </div>
-
-    <div class="band">
-      <div class="band-head label"><span>Ask the authors</span><span>Don’t make the agent wait</span></div>
-      <div class="qs">
-        <div class="q"><span class="qn">Q1</span><h3>Write actions?</h3><p>Can you speculate past a tool that changes state?</p></div>
-        <div class="q"><span class="qn">Q2</span><h3>Show users guesses?</h3><p>Does showing speculative steps build or erode trust?</p></div>
-        <div class="q"><span class="qn">Q3</span><h3>Cache or small model?</h3><p>Which guesser wins on real, repeated workloads?</p></div>
-      </div>
     </div>
   </div></main>
 </body>
