@@ -45,6 +45,14 @@ body {
   padding: 5.5cqw 5.5cqw 4.5cqw;
 }
 
+/* Credit footer: "Made with /paper-poster skill by …". Sits in the sheet's bottom margin, so it never changes a poster's fit.
+   Bookends the top bar: a hairline instead of the heavy rule, quiet grey, with the skill name set as the command you type. */
+.poster { position: relative; }
+.credit { position: absolute; left: 5.5cqw; right: 5.5cqw; bottom: 1.1cqw; display: flex; align-items: baseline; gap: .6cqw;
+  border-top: .12cqw solid var(--rule); padding-top: .7cqw; font-size: 1.35cqw; line-height: 1; color: var(--ink-3); }
+.credit b { color: var(--ink); font-weight: 600; }
+.credit code { font: 600 1.25cqw/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); background: #e8e4da; padding: .12cqw .5cqw; }
+
 .top {
   display: flex; justify-content: space-between; align-items: baseline;
   font-size: 1.5cqw; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;

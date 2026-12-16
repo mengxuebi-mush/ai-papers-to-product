@@ -130,3 +130,13 @@ Each poster's paper title (the bold start of the lede) now links to the paper, m
 **Not linked:** 23, "Whose Behavior and Biases Are We Simulating?", because no public copy of the paper was found yet.
 
 **Trimmed:** the ↗ pushed five ledes onto an extra line at laptop size, so each lost a few words: 05, 19, 21, 26 and 34.
+
+## Credit footer on every poster (2026-12-16)
+
+Every poster ends with one quiet line: "Made with `/paper-poster` skill by **Mengxue Bi**". A hairline above it echoes the heavy rule under the top bar. The skill name is set in monospace, like the command you type, and it and the name are black on a grey line. The style lives in each set's `poster.css`.
+
+**Why:** credit the skill that made the posters, without competing with the paper.
+
+**How it fits:** the footer sits in the sheet's bottom margin (absolutely positioned), so adding it changed no poster's layout. All 42 still pass the strict fit check.
+
+**Not linked:** the paper-poster repo is private. Link the skill name if the repo goes public.
