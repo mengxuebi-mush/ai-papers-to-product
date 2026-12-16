@@ -120,3 +120,13 @@ Selective Prediction, KEEL and Don't Just Trust Your Memory lost their stars. Th
 
 **Kept:** the posters' printed numbers (01–38, from the earlier ranking), because changing them would break links.
 
+
+## 2026-12-16: Every poster links to its paper
+
+Each poster's paper title (the bold start of the lede) now links to the paper, marked with a small red ↗. The link goes to arXiv where the paper is there, and to OpenReview otherwise. The posters page's list view uses the same links. SkillsBench, Selective Prediction and Meta² now link to their arXiv papers instead of their project sites.
+
+**Why:** the posters are study notes, so the original paper should be one click away.
+
+**Not linked:** 23, "Whose Behavior and Biases Are We Simulating?", because no public copy of the paper was found yet.
+
+**Trimmed:** the ↗ pushed five ledes onto an extra line at laptop size, so each lost a few words: 05, 19, 21, 26 and 34.
